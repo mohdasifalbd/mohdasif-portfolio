@@ -153,6 +153,18 @@ export interface PublicSection {
   updatedBy: string
 }
 
+export interface PublicNavItem {
+  id: string
+  key: string
+  label: string
+  path: string
+  description: string
+  displayOrder: number
+  isEnabled: boolean
+  publicationStatus: PublicSectionPublicationStatus
+  isDraftModified?: boolean
+}
+
 export interface PublicationHistoryItem {
   id: string
   sectionId?: string
@@ -168,6 +180,12 @@ export interface PublicationHistoryItem {
     | 'delete'
     | 'toggle_enabled'
     | 'reorder'
+    | 'nav_toggle'
+    | 'nav_reorder'
+    | 'nav_publish'
+    | 'nav_show_all'
+    | 'nav_hide_all'
+    | 'nav_reset'
   previousValue?: string
   newValue?: string
   performedBy: string
@@ -177,6 +195,7 @@ export interface PublicationHistoryItem {
 
 export interface PublicWebsiteState {
   sections: PublicSection[]
+  navItems?: PublicNavItem[]
   lastPublishedAt?: string
   publishedVersion: number
 }

@@ -21,12 +21,14 @@ import {
   FileText,
   Sparkles,
   ArrowLeft,
+  Navigation,
+  Lock,
 } from 'lucide-react'
 import { useCmsData } from '../context/CmsDataContext'
 import { useAdminAuth } from '../context/AdminAuthContext'
 import { useToast } from '../components/Toast'
 import { ConfirmModal } from '../components/ConfirmModal'
-import type { PublicSection } from '../types'
+import type { PublicSection, PublicNavItem } from '../types'
 
 export const PublicWebsiteManagement: React.FC = () => {
   const {
@@ -43,13 +45,22 @@ export const PublicWebsiteManagement: React.FC = () => {
     createCustomSection,
     deleteCustomSection,
     setActiveTab,
+    navItems,
+    hasNavDraftChanges,
+    toggleNavItemEnabled,
+    reorderNavItems,
+    showAllNavItems,
+    hideAllNavItems,
+    resetNavItemsToDefault,
+    publishNavigation,
+    discardNavigationDraft,
   } = useCmsData()
 
   const { user } = useAdminAuth()
   const { showToast } = useToast()
 
   // State management
-  const [activeSubTab, setActiveSubTab] = useState<'visibility' | 'preview' | 'history'>('visibility')
+  const [activeSubTab, setActiveSubTab] = useState<'visibility' | 'navigation' | 'preview' | 'history'>('visibility')
   const [searchQuery, setSearchQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState<string>('All')
   const [statusFilter, setStatusFilter] = useState<string>('All')
@@ -106,6 +117,114 @@ export const PublicWebsiteManagement: React.FC = () => {
     (s) => s.publicationStatus === 'draft' || JSON.stringify(s.draftContent) !== JSON.stringify(s.publishedContent)
   ).length
   const hiddenCount = publicSections.filter((s) => !s.isEnabled || s.publicationStatus === 'disabled').length
+
+  // Navigation Quick Stats
+  const totalNavCount = navItems.length
+  const liveNavCount = navItems.filter((n) => n.isEnabled).length
+  const hiddenNavCount = navItems.filter((n) => !n.isEnabled).length
+
+  // Navigation Handlers
+  const handleToggleNav = (item: PublicNavItem) => {
+    try {
+      if (item.key === 'home') {
+        showToast('info', 'Action Restricted', 'The Home tab cannot be disabled because the root homepage must remain accessible at "/".')
+        return
+      }
+      const nextState = !item.isEnabled
+      toggleNavItemEnabled(item.id, nextState)
+      showToast(
+        'info',
+        nextState ? 'Tab Enabled in Draft' : 'Tab Hidden in Draft',
+        `"${item.label}" is ${nextState ? 'now visible' : 'hidden'} in draft. Publish changes to update the live public site.`
+      )
+    } catch (err: unknown) {
+      showToast('error', 'Toggle Failed', err instanceof Error ? err.message : 'Failed to toggle navigation item')
+    }
+  }
+
+  const handleMoveNavOrder = (item: PublicNavItem, direction: 'up' | 'down') => {
+    const currentIndex = navItems.findIndex((n) => n.id === item.id)
+    if (currentIndex === -1) return
+    const targetIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1
+    if (targetIndex < 0 || targetIndex >= navItems.length) return
+
+    const newNav = [...navItems]
+    const [moved] = newNav.splice(currentIndex, 1)
+    newNav.splice(targetIndex, 0, moved)
+
+    const orderedIds = newNav.map((n) => n.id)
+    reorderNavItems(orderedIds)
+    showToast('info', 'Order Updated', `Moved "${item.label}" ${direction}. Click Publish Navigation to apply live.`)
+  }
+
+  const handleShowAllNav = () => {
+    showAllNavItems()
+    showToast('success', 'All Tabs Enabled', 'All 12 navigation tabs have been enabled in draft.')
+  }
+
+  const handleHideAllNav = () => {
+    setConfirmModalConfig({
+      isOpen: true,
+      title: 'Hide All Public Navigation Tabs?',
+      message:
+        'Warning: This action will hide all public navigation links from both desktop and mobile menus, except the Home tab. The root homepage will remain fully functional and accessible at "/". Are you sure you wish to proceed?',
+      confirmText: 'Hide All Except Home',
+      isDestructive: true,
+      action: () => {
+        hideAllNavItems()
+        showToast('info', 'Navigation Hidden', 'All tabs except Home have been hidden in draft. Click Publish Navigation to apply live.')
+      },
+    })
+  }
+
+  const handleResetNavToDefault = () => {
+    setConfirmModalConfig({
+      isOpen: true,
+      title: 'Reset Navigation to Baseline Defaults?',
+      message:
+        'This will reset all 12 navigation items to their default baseline ordering and enable all tabs in draft. Are you sure you want to reset?',
+      confirmText: 'Reset to Defaults',
+      isDestructive: false,
+      action: () => {
+        resetNavItemsToDefault()
+        showToast('info', 'Navigation Reset', 'Navigation tabs reset to defaults in draft.')
+      },
+    })
+  }
+
+  const handleDiscardNavDraft = () => {
+    setConfirmModalConfig({
+      isOpen: true,
+      title: 'Discard Navigation Draft Changes?',
+      message:
+        'Any unpublished draft modifications to navigation visibility and ordering will be discarded and reset to the currently published live navigation.',
+      confirmText: 'Discard Draft',
+      isDestructive: true,
+      action: () => {
+        discardNavigationDraft()
+        showToast('info', 'Draft Discarded', 'Unpublished navigation draft changes have been discarded.')
+      },
+    })
+  }
+
+  const handlePublishNav = () => {
+    setConfirmModalConfig({
+      isOpen: true,
+      title: 'Publish Navigation Changes to Live Site?',
+      message:
+        'This will immediately publish the proposed navigation tab visibility and ordering to the public website. Desktop visitors, mobile visitors, and public sitemaps will immediately reflect these changes. Proceed?',
+      confirmText: 'Publish Navigation Live',
+      isDestructive: false,
+      action: async () => {
+        try {
+          await publishNavigation('Published navigation tab visibility and ordering')
+          showToast('success', 'Published Live', 'Navigation changes are now active on the public website!')
+        } catch (err: unknown) {
+          showToast('error', 'Publish Failed', err instanceof Error ? err.message : 'Failed to publish navigation')
+        }
+      },
+    })
+  }
 
   // Filtered sections
   const filteredSections = useMemo(() => {
@@ -527,7 +646,25 @@ export const PublicWebsiteManagement: React.FC = () => {
       </div>
 
       {/* Sub-Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+        <button
+          onClick={() => setActiveSubTab('navigation')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeSubTab === 'navigation'
+              ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+              : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+          }`}
+        >
+          <Navigation className="w-4 h-4" />
+          <span>Public Navigation Tabs</span>
+          <span className="px-1.5 py-0.2 rounded-md bg-slate-800 text-[10px] text-slate-300">
+            {liveNavCount}/{totalNavCount} Visible
+          </span>
+          {hasNavDraftChanges && (
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" title="Draft changes pending publication" />
+          )}
+        </button>
+
         <button
           onClick={() => setActiveSubTab('visibility')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -537,7 +674,7 @@ export const PublicWebsiteManagement: React.FC = () => {
           }`}
         >
           <Globe className="w-4 h-4" />
-          <span>Visibility & Content Management</span>
+          <span>Visibility &amp; Content Management</span>
           <span className="px-1.5 py-0.2 rounded-md bg-slate-800 text-[10px] text-slate-300">
             {filteredSections.length}
           </span>
@@ -553,7 +690,7 @@ export const PublicWebsiteManagement: React.FC = () => {
         >
           <Eye className="w-4 h-4" />
           <span>Public Preview</span>
-          {draftPendingCount > 0 && (
+          {(draftPendingCount > 0 || hasNavDraftChanges) && (
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
           )}
         </button>
@@ -573,6 +710,260 @@ export const PublicWebsiteManagement: React.FC = () => {
           </span>
         </button>
       </div>
+
+      {/* SUB-TAB 0: PUBLIC NAVIGATION MANAGEMENT */}
+      {activeSubTab === 'navigation' && (
+        <div className="space-y-5">
+          {/* Top Control Header Card */}
+          <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-wider mb-1">
+                  <Navigation className="w-4 h-4" />
+                  <span>Public Navigation Governance</span>
+                </div>
+                <h2 className="text-xl font-bold text-white tracking-tight">
+                  Public Website Navigation Tabs
+                </h2>
+                <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  Show or hide individual navigation tabs, reorder menu items, and preview changes without modifying source code.
+                  Disabled tabs are suppressed from desktop &amp; mobile menus, removed from internal search, blocked from direct access, and excluded from the public sitemap.
+                </p>
+              </div>
+
+              {/* Status & Quick Actions */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleShowAllNav}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all shadow-sm"
+                  title="Enable all 12 navigation tabs in draft"
+                >
+                  <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Show All</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleHideAllNav}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all shadow-sm"
+                  title="Hide all navigation tabs except Home (Home must remain at '/')"
+                >
+                  <Power className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Hide All</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleResetNavToDefault}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-all shadow-sm"
+                  title="Reset all tabs to default order and enabled state"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Reset to Default</span>
+                </button>
+
+                {hasNavDraftChanges && (
+                  <button
+                    type="button"
+                    onClick={handleDiscardNavDraft}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all shadow-sm"
+                    title="Discard pending draft navigation changes"
+                  >
+                    <X className="w-3.5 h-3.5 text-slate-400" />
+                    <span>Discard Draft</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSubTab('preview')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-800/60 transition-all shadow-sm"
+                  title="Preview proposed navigation on public site"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Preview Proposed</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePublishNav}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-lg ${
+                    hasNavDraftChanges
+                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-900/30'
+                      : 'bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 hover:text-white'
+                  }`}
+                  title="Publish navigation changes live to public visitors"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Publish Navigation</span>
+                  {hasNavDraftChanges && (
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Metrics Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800/80">
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800/60">
+                <span className="text-[10px] font-mono uppercase text-slate-400">Total Configured Tabs</span>
+                <div className="text-xl font-bold text-white mt-0.5">{totalNavCount}</div>
+                <span className="text-[10px] text-slate-500">Core navigation routes</span>
+              </div>
+              <div className="p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/20">
+                <span className="text-[10px] font-mono uppercase text-emerald-400">Live Visible</span>
+                <div className="text-xl font-bold text-emerald-300 mt-0.5">{liveNavCount}</div>
+                <span className="text-[10px] text-emerald-400/70">Rendered in menu</span>
+              </div>
+              <div className="p-3 rounded-xl bg-rose-950/20 border border-rose-500/20">
+                <span className="text-[10px] font-mono uppercase text-rose-400">Hidden / Disabled</span>
+                <div className="text-xl font-bold text-rose-300 mt-0.5">{hiddenNavCount}</div>
+                <span className="text-[10px] text-rose-400/70">Suppressed &amp; blocked</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800/60">
+                <span className="text-[10px] font-mono uppercase text-slate-400">Status</span>
+                <div className="text-xs font-bold text-white mt-1.5 flex items-center gap-1.5">
+                  {hasNavDraftChanges ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" /> Draft Modified
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Published (Live)
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] text-slate-500">Source: Local CMS / D1 Ready</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Items List */}
+          <div className="space-y-3">
+            {navItems.map((item, index) => {
+              const isFirst = index === 0
+              const isLast = index === navItems.length - 1
+              const isHome = item.key === 'home'
+
+              return (
+                <div
+                  key={item.id}
+                  className={`p-4 sm:p-5 rounded-2xl border transition-all ${
+                    item.isEnabled
+                      ? 'bg-slate-900/90 border-slate-800 hover:border-slate-700 shadow-md'
+                      : 'bg-slate-950/70 border-slate-800/50 opacity-75'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    {/* Left: Reorder Controls + Info */}
+                    <div className="flex items-start sm:items-center gap-3.5">
+                      {/* Reorder Buttons */}
+                      <div className="flex sm:flex-col gap-1 items-center shrink-0">
+                        <button
+                          type="button"
+                          disabled={isFirst}
+                          onClick={() => handleMoveNavOrder(item, 'up')}
+                          className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent transition-colors"
+                          title="Move Up in Menu"
+                        >
+                          <ArrowUp className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isLast}
+                          onClick={() => handleMoveNavOrder(item, 'down')}
+                          className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-20 disabled:hover:bg-transparent transition-colors"
+                          title="Move Down in Menu"
+                        >
+                          <ArrowDown className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      {/* Order Badge */}
+                      <div className="w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-center font-mono text-xs font-bold text-slate-400 shrink-0">
+                        #{item.displayOrder}
+                      </div>
+
+                      {/* Tab Identity & Details */}
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-base font-bold text-white tracking-tight">{item.label}</h3>
+                          <span className="font-mono text-[11px] text-cyan-400 bg-cyan-950/50 px-2 py-0.5 rounded-md border border-cyan-800/40">
+                            {item.path}
+                          </span>
+                          {isHome && (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-md border border-slate-700">
+                              <Lock className="w-3 h-3 text-cyan-400" />
+                              Root Homepage
+                            </span>
+                          )}
+                          {item.isDraftModified ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                              Draft Modified
+                            </span>
+                          ) : item.isEnabled ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              Published Live
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                              Disabled / Hidden
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-slate-400 mt-1 max-w-xl">{item.description}</p>
+                      </div>
+                    </div>
+
+                    {/* Right: Toggle Switch & Preview Action */}
+                    <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-11 sm:pl-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800">
+                      {/* Preview Option */}
+                      <a
+                        href={`${item.path}?previewMode=draft`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800 transition-colors"
+                        title={`Preview ${item.label} in draft mode`}
+                      >
+                        <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Preview</span>
+                      </a>
+
+                      {/* Visibility Toggle Switch */}
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs text-slate-400 font-medium">
+                          {item.isEnabled ? 'Visible' : 'Hidden'}
+                        </span>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={item.isEnabled}
+                            disabled={isHome}
+                            onChange={() => handleToggleNav(item)}
+                            className="sr-only peer"
+                            aria-label={`Toggle visibility for ${item.label}`}
+                          />
+                          <div
+                            className={`w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all ${
+                              isHome
+                                ? 'opacity-60 cursor-not-allowed peer-checked:bg-cyan-700'
+                                : 'peer-checked:bg-cyan-600 hover:peer-checked:bg-cyan-500'
+                            }`}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* SUB-TAB 1: VISIBILITY MANAGEMENT */}
       {activeSubTab === 'visibility' && (

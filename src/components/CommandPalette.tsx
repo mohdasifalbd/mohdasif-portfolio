@@ -29,6 +29,7 @@ interface CommandItem {
   icon: React.ReactNode;
   action: () => void;
   keywords?: string[];
+  navKey?: string;
 }
 
 interface CommandPaletteProps {
@@ -36,6 +37,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   theme: 'dark' | 'light';
   toggleTheme: () => void;
+  activeNavKeys?: Set<string>;
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
@@ -43,6 +45,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   theme,
   toggleTheme,
+  activeNavKeys,
 }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -81,6 +84,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Compass className="w-4 h-4 text-blue-400" />,
       action: () => { navigate('/'); onClose(); },
       keywords: ['start', 'main', 'landing', 'root'],
+      navKey: 'home',
     },
     {
       id: 'nav-journey',
@@ -90,6 +94,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Layers className="w-4 h-4 text-emerald-400" />,
       action: () => { navigate('/journey'); onClose(); },
       keywords: ['career', 'experience', 'incidents', 'timeline', 'rca'],
+      navKey: 'journey',
     },
     {
       id: 'nav-skills',
@@ -99,6 +104,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Cpu className="w-4 h-4 text-cyan-400" />,
       action: () => { navigate('/skills'); onClose(); },
       keywords: ['technologies', 'tools', 'active directory', 'windows', 'm365', 'powershell', 'diagrams'],
+      navKey: 'skills',
     },
     {
       id: 'nav-achievements',
@@ -108,6 +114,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Award className="w-4 h-4 text-amber-400" />,
       action: () => { navigate('/achievements'); onClose(); },
       keywords: ['certifications', 'awards', 'milestones', 'credentials'],
+      navKey: 'achievements',
     },
     {
       id: 'nav-blog',
@@ -117,6 +124,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <BookOpen className="w-4 h-4 text-indigo-400" />,
       action: () => { navigate('/blog'); onClose(); },
       keywords: ['articles', 'guides', 'runbooks', 'posts', 'tutorials'],
+      navKey: 'blog',
     },
     {
       id: 'nav-resume',
@@ -126,6 +134,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <FileText className="w-4 h-4 text-sky-400" />,
       action: () => { navigate('/resume'); onClose(); },
       keywords: ['cv', 'curriculum', 'pdf', 'profile'],
+      navKey: 'resume',
     },
     {
       id: 'nav-contact',
@@ -135,6 +144,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Mail className="w-4 h-4 text-rose-400" />,
       action: () => { navigate('/contact'); onClose(); },
       keywords: ['email', 'linkedin', 'location', 'message', 'inquiry'],
+      navKey: 'contact',
     },
 
     // Actions
@@ -260,16 +270,35 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   // Filter commands
   const filteredCommands = useMemo(() => {
-    if (!query.trim()) return commands;
+    let list = commands;
+    if (activeNavKeys) {
+      list = list.filter((cmd) => {
+        if (cmd.category === 'Navigation' && cmd.navKey) {
+          if (cmd.navKey === 'journey') {
+            return activeNavKeys.has('journey') || activeNavKeys.has('experience');
+          }
+          if (cmd.navKey === 'skills') {
+            return activeNavKeys.has('skills') || activeNavKeys.has('projects');
+          }
+          if (cmd.navKey === 'achievements') {
+            return activeNavKeys.has('achievements') || activeNavKeys.has('certifications');
+          }
+          return activeNavKeys.has(cmd.navKey);
+        }
+        return true;
+      });
+    }
+
+    if (!query.trim()) return list;
     const q = query.toLowerCase().trim();
-    return commands.filter((cmd) => {
+    return list.filter((cmd) => {
       const matchTitle = cmd.title.toLowerCase().includes(q);
       const matchSubtitle = cmd.subtitle?.toLowerCase().includes(q) ?? false;
       const matchCategory = cmd.category.toLowerCase().includes(q);
       const matchKeywords = cmd.keywords?.some((k) => k.toLowerCase().includes(q)) ?? false;
       return matchTitle || matchSubtitle || matchCategory || matchKeywords;
     });
-  }, [commands, query]);
+  }, [commands, query, activeNavKeys]);
 
   // Handle keyboard navigation inside palette
   useEffect(() => {

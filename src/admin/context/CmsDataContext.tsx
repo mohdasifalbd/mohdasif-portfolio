@@ -6,6 +6,7 @@ import type {
   PublicSection,
   PublicationHistoryItem,
   PublicSectionContent,
+  PublicNavItem,
 } from '../types'
 import { cmsStorage } from '../services/cmsStorageService'
 
@@ -48,6 +49,17 @@ interface CmsDataContextType {
     content?: PublicSectionContent
   }) => PublicSection
   deleteCustomSection: (id: string) => boolean
+  // Public Navigation Visibility Management Actions
+  navItems: PublicNavItem[]
+  publishedNavItems: PublicNavItem[]
+  hasNavDraftChanges: boolean
+  toggleNavItemEnabled: (idOrKey: string, isEnabled: boolean) => PublicNavItem
+  reorderNavItems: (orderedIds: string[]) => PublicNavItem[]
+  showAllNavItems: () => PublicNavItem[]
+  hideAllNavItems: () => PublicNavItem[]
+  resetNavItemsToDefault: () => PublicNavItem[]
+  publishNavigation: (notes?: string) => Promise<PublicNavItem[]>
+  discardNavigationDraft: () => void
 }
 
 const CmsDataContext = createContext<CmsDataContextType | undefined>(undefined)
@@ -59,6 +71,9 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [revisions, setRevisions] = useState<CmsRevision[]>(() => cmsStorage.getRevisions())
   const [publicSections, setPublicSections] = useState<PublicSection[]>(() => cmsStorage.getPublicSections(true))
   const [publicationHistory, setPublicationHistory] = useState<PublicationHistoryItem[]>(() => cmsStorage.getPublicationHistory())
+  const [navItems, setNavItems] = useState<PublicNavItem[]>(() => cmsStorage.getNavItems(true))
+  const [publishedNavItems, setPublishedNavItems] = useState<PublicNavItem[]>(() => cmsStorage.getNavItems(false))
+  const [hasNavDraftChanges, setHasNavDraftChanges] = useState<boolean>(() => cmsStorage.hasNavigationDraftChanges())
   const [activeTab, setActiveTab] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search)
@@ -77,6 +92,9 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setRevisions(cmsStorage.getRevisions())
     setPublicSections(cmsStorage.getPublicSections(true))
     setPublicationHistory(cmsStorage.getPublicationHistory())
+    setNavItems(cmsStorage.getNavItems(true))
+    setPublishedNavItems(cmsStorage.getNavItems(false))
+    setHasNavDraftChanges(cmsStorage.hasNavigationDraftChanges())
   }, [])
 
   useEffect(() => {
@@ -187,6 +205,48 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return result
   }
 
+  // Navigation handlers
+  const toggleNavItemEnabled = (idOrKey: string, isEnabled: boolean) => {
+    const result = cmsStorage.toggleNavItemEnabled(idOrKey, isEnabled)
+    refreshData()
+    return result
+  }
+
+  const reorderNavItems = (orderedIds: string[]) => {
+    const result = cmsStorage.reorderNavItems(orderedIds)
+    refreshData()
+    return result
+  }
+
+  const showAllNavItems = () => {
+    const result = cmsStorage.showAllNavItems()
+    refreshData()
+    return result
+  }
+
+  const hideAllNavItems = () => {
+    const result = cmsStorage.hideAllNavItems()
+    refreshData()
+    return result
+  }
+
+  const resetNavItemsToDefault = () => {
+    const result = cmsStorage.resetNavItemsToDefault()
+    refreshData()
+    return result
+  }
+
+  const publishNavigation = async (notes?: string) => {
+    const result = await cmsStorage.publishNavigation(notes)
+    refreshData()
+    return result
+  }
+
+  const discardNavigationDraft = () => {
+    cmsStorage.discardNavigationDraft()
+    refreshData()
+  }
+
   return (
     <CmsDataContext.Provider
       value={{
@@ -218,6 +278,16 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         discardSectionDraft,
         createCustomSection,
         deleteCustomSection,
+        navItems,
+        publishedNavItems,
+        hasNavDraftChanges,
+        toggleNavItemEnabled,
+        reorderNavItems,
+        showAllNavItems,
+        hideAllNavItems,
+        resetNavItemsToDefault,
+        publishNavigation,
+        discardNavigationDraft,
       }}
     >
       {children}

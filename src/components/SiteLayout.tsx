@@ -4,18 +4,21 @@ import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck, Mail, Linkedin, Search }
 import { siteMeta } from '../data/site'
 import { CommandPalette } from './CommandPalette'
 
-const navItems = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Journey', path: '/journey' },
-  { label: 'Skills', path: '/skills' },
-  { label: 'Achievements', path: '/achievements' },
-  { label: 'Blog', path: '/blog' },
-  { label: 'Resume', path: '/resume' },
-  { label: 'Contact', path: '/contact' },
-]
+import { usePublicContent } from '../hooks/usePublicContent'
+import { defaultNavItems } from '../admin/services/defaultContent'
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
+  const content = usePublicContent()
+  const rawNavItems = content.publicWebsite?.navItems || defaultNavItems
+  const activeNavItems = rawNavItems
+    .filter((item) => item.isEnabled)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+
+  const isNavKeyEnabled = (key: string) => {
+    const item = rawNavItems.find((n) => n.key === key)
+    return item ? item.isEnabled : true
+  }
+
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('asif_portfolio_theme')
@@ -90,9 +93,9 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main Navigation">
-          {navItems.map(({ label, path }) => (
+          {activeNavItems.map(({ id, label, path }) => (
             <NavLink
-              key={path}
+              key={id}
               to={path}
               end={path === '/'}
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
@@ -185,9 +188,9 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <nav className="mobile-links" aria-label="Mobile links">
-              {navItems.map(({ label, path }) => (
+              {activeNavItems.map(({ id, label, path }) => (
                 <NavLink
-                  key={path}
+                  key={id}
                   to={path}
                   end={path === '/'}
                   className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
@@ -246,19 +249,19 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
               <div className="footer-col">
                 <span className="footer-col-title">Navigation</span>
                 <ul>
-                  <li><Link to="/about">About Me</Link></li>
-                  <li><Link to="/journey">Career Journey</Link></li>
-                  <li><Link to="/skills">Technical Skills</Link></li>
-                  <li><Link to="/achievements">Achievements</Link></li>
+                  {isNavKeyEnabled('about') && <li><Link to="/about">About Me</Link></li>}
+                  {(isNavKeyEnabled('journey') || isNavKeyEnabled('experience')) && <li><Link to="/journey">Career Journey</Link></li>}
+                  {(isNavKeyEnabled('skills') || isNavKeyEnabled('projects')) && <li><Link to="/skills">Technical Skills</Link></li>}
+                  {(isNavKeyEnabled('achievements') || isNavKeyEnabled('certifications')) && <li><Link to="/achievements">Achievements</Link></li>}
                 </ul>
               </div>
 
               <div className="footer-col">
                 <span className="footer-col-title">Resources</span>
                 <ul>
-                  <li><Link to="/blog">Technical Notes</Link></li>
-                  <li><Link to="/resume">Resume &amp; CV</Link></li>
-                  <li><Link to="/contact">Get in Touch</Link></li>
+                  {isNavKeyEnabled('blog') && <li><Link to="/blog">Technical Notes</Link></li>}
+                  {isNavKeyEnabled('resume') && <li><Link to="/resume">Resume &amp; CV</Link></li>}
+                  {isNavKeyEnabled('contact') && <li><Link to="/contact">Get in Touch</Link></li>}
                 </ul>
               </div>
 
@@ -311,6 +314,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         onClose={() => setIsCommandPaletteOpen(false)}
         theme={theme}
         toggleTheme={toggleTheme}
+        activeNavKeys={new Set(activeNavItems.map((n) => n.key))}
       />
     </div>
   )

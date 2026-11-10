@@ -6,8 +6,10 @@ import type {
   PublicSection,
   PublicationHistoryItem,
   PublicSectionContent,
+  PublicNavItem,
+  PublicSectionPublicationStatus,
 } from '../types'
-import { defaultCmsContent } from './defaultContent'
+import { defaultCmsContent, defaultNavItems } from './defaultContent'
 
 const STORAGE_KEYS = {
   PUBLISHED: 'mohdasif_cms_published_v1',
@@ -17,6 +19,9 @@ const STORAGE_KEYS = {
   STATUS: 'mohdasif_cms_status_v1',
   PUBLIC_SECTIONS: 'mohdasif_cms_public_sections_v1',
   PUBLICATION_HISTORY: 'mohdasif_cms_publication_history_v1',
+  NAV_ITEMS: 'mohdasif_cms_nav_published_v1',
+  NAV_DRAFT: 'mohdasif_cms_nav_draft_v1',
+  NAV_STATUS: 'mohdasif_cms_nav_status_v1',
 }
 
 const DEFAULT_ADMIN: AdminUser = {
@@ -108,7 +113,10 @@ class CmsStorageService {
         this.initStorage()
         return defaultCmsContent
       }
-      return JSON.parse(raw)
+      const parsed: CmsFullContent = JSON.parse(raw)
+      parsed.publicWebsite = parsed.publicWebsite || { sections: [], publishedVersion: 1 }
+      parsed.publicWebsite.navItems = this.getNavItems(false)
+      return parsed
     } catch {
       return defaultCmsContent
     }
@@ -122,7 +130,10 @@ class CmsStorageService {
         this.initStorage()
         return defaultCmsContent
       }
-      return JSON.parse(raw)
+      const parsed: CmsFullContent = JSON.parse(raw)
+      parsed.publicWebsite = parsed.publicWebsite || { sections: [], publishedVersion: 1 }
+      parsed.publicWebsite.navItems = this.getNavItems(true)
+      return parsed
     } catch {
       return defaultCmsContent
     }
@@ -130,7 +141,10 @@ class CmsStorageService {
 
   public hasDraftChanges(): boolean {
     if (!this.isBrowser()) return false
-    return localStorage.getItem(STORAGE_KEYS.STATUS) === 'draft_modified'
+    return (
+      localStorage.getItem(STORAGE_KEYS.STATUS) === 'draft_modified' ||
+      localStorage.getItem(STORAGE_KEYS.NAV_STATUS) === 'draft_modified'
+    )
   }
 
   public saveDraft<K extends keyof CmsFullContent>(moduleKey: K, data: CmsFullContent[K]): void {
@@ -150,6 +164,7 @@ class CmsStorageService {
     const published = this.getPublishedContent()
     localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(published))
     localStorage.setItem(STORAGE_KEYS.STATUS, 'clean')
+    this.discardNavigationDraft()
     this.notifyUpdate()
   }
 
@@ -157,6 +172,19 @@ class CmsStorageService {
   public publish(changeSummary: string): CmsRevision {
     if (!this.isBrowser()) {
       throw new Error('Storage unavailable')
+    }
+
+    // Auto-promote any pending draft navigation
+    if (this.hasNavigationDraftChanges()) {
+      const draftNav = this.getNavItems(true)
+      const publishedNav = draftNav.map((n) => ({
+        ...n,
+        publicationStatus: (n.isEnabled ? 'published' : 'unpublished') as PublicSectionPublicationStatus,
+        isDraftModified: false,
+      }))
+      localStorage.setItem(STORAGE_KEYS.NAV_ITEMS, JSON.stringify(publishedNav))
+      localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(publishedNav))
+      localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'clean')
     }
 
     const draft = this.getDraftContent()
@@ -205,6 +233,12 @@ class CmsStorageService {
     localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(targetRev.snapshot))
     localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(targetRev.snapshot))
     localStorage.setItem(STORAGE_KEYS.STATUS, 'clean')
+
+    if (targetRev.snapshot.publicWebsite?.navItems) {
+      localStorage.setItem(STORAGE_KEYS.NAV_ITEMS, JSON.stringify(targetRev.snapshot.publicWebsite.navItems))
+      localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(targetRev.snapshot.publicWebsite.navItems))
+      localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'clean')
+    }
 
     // Record rollback event in revision history
     const rollbackRevision: CmsRevision = {
@@ -255,6 +289,232 @@ class CmsStorageService {
     this.saveDraft('resume', metadata)
 
     return metadata
+  }
+
+  // --- Public Navigation Visibility & Ordering Engine ---
+  public getNavItems(includeDraft: boolean = true): PublicNavItem[] {
+    if (!this.isBrowser()) return defaultNavItems
+    try {
+      const key = includeDraft ? STORAGE_KEYS.NAV_DRAFT : STORAGE_KEYS.NAV_ITEMS
+      const raw = localStorage.getItem(key)
+      if (!raw) {
+        this.initStorage()
+        const fallback = localStorage.getItem(key)
+        return fallback ? JSON.parse(fallback) : defaultNavItems
+      }
+      const items: PublicNavItem[] = JSON.parse(raw)
+      return items.sort((a, b) => a.displayOrder - b.displayOrder)
+    } catch {
+      return defaultNavItems
+    }
+  }
+
+  public toggleNavItemEnabled(idOrKey: string, isEnabled: boolean, performedBy?: string): PublicNavItem {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+    const items = this.getNavItems(true)
+    const idx = items.findIndex((n) => n.id === idOrKey || n.key === idOrKey)
+    if (idx === -1) throw new Error(`Navigation item not found: ${idOrKey}`)
+
+    const current = items[idx]
+    if (current.key === 'home' && !isEnabled) {
+      throw new Error('The Home navigation tab cannot be disabled because the root homepage must remain accessible at "/".')
+    }
+
+    const previousState = current.isEnabled ? 'enabled' : 'disabled'
+    const newState = isEnabled ? 'enabled' : 'disabled'
+
+    const updated: PublicNavItem = {
+      ...current,
+      isEnabled,
+      publicationStatus: 'draft',
+      isDraftModified: true,
+    }
+
+    items[idx] = updated
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(items))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'draft_modified')
+
+    this.logPublicationAction(
+      'nav_toggle',
+      undefined,
+      `${current.label} (${previousState})`,
+      `${current.label} (${newState})`,
+      `Toggled navigation visibility for "${current.label}" to ${newState}`,
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return updated
+  }
+
+  public reorderNavItems(orderedIds: string[], performedBy?: string): PublicNavItem[] {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+    const items = this.getNavItems(true)
+
+    const updated = items.map((item) => {
+      const newIndex = orderedIds.indexOf(item.id)
+      return {
+        ...item,
+        displayOrder: newIndex !== -1 ? newIndex + 1 : item.displayOrder,
+        publicationStatus: 'draft' as const,
+        isDraftModified: true,
+      }
+    })
+
+    updated.sort((a, b) => a.displayOrder - b.displayOrder)
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(updated))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'draft_modified')
+
+    this.logPublicationAction(
+      'nav_reorder',
+      undefined,
+      'custom_order',
+      orderedIds.join(','),
+      'Reordered public navigation items',
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return updated
+  }
+
+  public showAllNavItems(performedBy?: string): PublicNavItem[] {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+    const items = this.getNavItems(true)
+
+    const updated = items.map((item) => ({
+      ...item,
+      isEnabled: true,
+      publicationStatus: 'draft' as const,
+      isDraftModified: true,
+    }))
+
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(updated))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'draft_modified')
+
+    this.logPublicationAction(
+      'nav_show_all',
+      undefined,
+      'mixed',
+      'all_enabled',
+      'Enabled all public navigation items in draft',
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return updated
+  }
+
+  public hideAllNavItems(performedBy?: string): PublicNavItem[] {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+    const items = this.getNavItems(true)
+
+    // Hide all items EXCEPT 'home' so the root homepage continues working at '/'
+    const updated = items.map((item) => {
+      if (item.key === 'home') {
+        return item
+      }
+      return {
+        ...item,
+        isEnabled: false,
+        publicationStatus: 'draft' as const,
+        isDraftModified: true,
+      }
+    })
+
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(updated))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'draft_modified')
+
+    this.logPublicationAction(
+      'nav_hide_all',
+      undefined,
+      'mixed',
+      'all_hidden_except_home',
+      'Hid all public navigation items except Home in draft',
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return updated
+  }
+
+  public resetNavItemsToDefault(performedBy?: string): PublicNavItem[] {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+
+    const resetItems = defaultNavItems.map((item) => ({
+      ...item,
+      publicationStatus: 'draft' as const,
+      isDraftModified: true,
+    }))
+
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(resetItems))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'draft_modified')
+
+    this.logPublicationAction(
+      'nav_reset',
+      undefined,
+      'custom',
+      'defaults',
+      'Reset public navigation tabs to baseline defaults',
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return resetItems
+  }
+
+  public async publishNavigation(notes?: string, performedBy?: string): Promise<PublicNavItem[]> {
+    if (!this.isBrowser()) throw new Error('Storage unavailable')
+    const draftItems = this.getNavItems(true)
+
+    const publishedItems = draftItems.map((item) => ({
+      ...item,
+      publicationStatus: (item.isEnabled ? 'published' : 'unpublished') as PublicSectionPublicationStatus,
+      isDraftModified: false,
+    }))
+
+    localStorage.setItem(STORAGE_KEYS.NAV_ITEMS, JSON.stringify(publishedItems))
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(publishedItems))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'clean')
+
+    // Also synchronize into published full content
+    try {
+      const pubRaw = localStorage.getItem(STORAGE_KEYS.PUBLISHED)
+      if (pubRaw) {
+        const full = JSON.parse(pubRaw)
+        full.publicWebsite = full.publicWebsite || {}
+        full.publicWebsite.navItems = publishedItems
+        localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(full))
+      }
+    } catch {
+      // ignore
+    }
+
+    this.logPublicationAction(
+      'nav_publish',
+      undefined,
+      'draft',
+      'published',
+      notes || 'Published navigation visibility configuration live',
+      performedBy
+    )
+
+    this.notifyUpdate()
+    return publishedItems
+  }
+
+  public discardNavigationDraft(): PublicNavItem[] {
+    if (!this.isBrowser()) return defaultNavItems
+    const published = this.getNavItems(false)
+    localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(published))
+    localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'clean')
+    this.notifyUpdate()
+    return published
+  }
+
+  public hasNavigationDraftChanges(): boolean {
+    if (!this.isBrowser()) return false
+    return localStorage.getItem(STORAGE_KEYS.NAV_STATUS) === 'draft_modified'
   }
 
   // --- Public Website Management Module ---
@@ -659,7 +919,7 @@ class CmsStorageService {
   }
 
   // --- Public API & Data Isolation Engine ---
-  public getPublicWebsiteContent(): { sections: PublicSection[]; version: number; publishedAt: string } {
+  public getPublicWebsiteContent(): { sections: PublicSection[]; navItems: PublicNavItem[]; version: number; publishedAt: string } {
     // Strictly isolate: only enabled sections with verified publishedContent are returned
     const allSections = this.getPublicSections(false)
     const approvedSections = allSections
@@ -679,8 +939,11 @@ class CmsStorageService {
         }
       })
 
+    const publishedNav = this.getNavItems(false)
+
     return {
       sections: approvedSections,
+      navItems: publishedNav,
       version: 1,
       publishedAt: new Date().toISOString(),
     }
@@ -743,6 +1006,15 @@ class CmsStorageService {
         JSON.stringify(defaultCmsContent.publicWebsite.sections)
       )
     }
+    if (!localStorage.getItem(STORAGE_KEYS.NAV_ITEMS)) {
+      localStorage.setItem(STORAGE_KEYS.NAV_ITEMS, JSON.stringify(defaultNavItems))
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.NAV_DRAFT)) {
+      localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(defaultNavItems))
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.NAV_STATUS)) {
+      localStorage.setItem(STORAGE_KEYS.NAV_STATUS, 'clean')
+    }
     if (!localStorage.getItem(STORAGE_KEYS.PUBLICATION_HISTORY)) {
       const initialAudit: PublicationHistoryItem = {
         id: 'audit-init-001',
@@ -766,6 +1038,45 @@ class CmsStorageService {
       }
       localStorage.setItem(STORAGE_KEYS.REVISIONS, JSON.stringify([initialRev]))
     }
+  }
+
+  // --- Dynamic Sitemap Generation ---
+  public getSitemapXml(includeDraft: boolean = false): string {
+    const navItems = this.getNavItems(includeDraft)
+    const baseUrl = 'https://mohdasif.co.in'
+    const today = new Date().toISOString().split('T')[0]
+
+    const routeConfig: Record<string, { priority: string; changefreq: string; keys: string[] }> = {
+      '/': { priority: '1.0', changefreq: 'weekly', keys: ['home'] },
+      '/about': { priority: '0.8', changefreq: 'monthly', keys: ['about', 'education'] },
+      '/journey': { priority: '0.8', changefreq: 'monthly', keys: ['journey', 'experience'] },
+      '/skills': { priority: '0.9', changefreq: 'monthly', keys: ['skills', 'projects'] },
+      '/achievements': { priority: '0.7', changefreq: 'monthly', keys: ['achievements', 'certifications'] },
+      '/blog': { priority: '0.8', changefreq: 'weekly', keys: ['blog'] },
+      '/resume': { priority: '0.8', changefreq: 'monthly', keys: ['resume'] },
+      '/contact': { priority: '0.7', changefreq: 'monthly', keys: ['contact'] },
+    }
+
+    const enabledUrls = Object.entries(routeConfig).filter(([, cfg]) => {
+      if (cfg.keys.includes('home')) return true
+      return cfg.keys.some((k) => {
+        const item = navItems.find((n) => n.key === k)
+        return item ? item.isEnabled : false
+      })
+    })
+
+    const urlTags = enabledUrls
+      .map(
+        ([path, cfg]) => `  <url>
+    <loc>${baseUrl}${path === '/' ? '/' : path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${cfg.changefreq}</changefreq>
+    <priority>${cfg.priority}</priority>
+  </url>`
+      )
+      .join('\n')
+
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlTags}\n</urlset>`
   }
 }
 

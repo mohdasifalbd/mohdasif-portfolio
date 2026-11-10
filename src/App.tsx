@@ -16,6 +16,29 @@ import { ToastProvider } from './admin/components/Toast'
 import AdminLogin from './admin/pages/AdminLogin'
 import AdminDashboard from './admin/pages/AdminDashboard'
 
+import { usePublicContent } from './hooks/usePublicContent'
+import { defaultNavItems } from './admin/services/defaultContent'
+
+interface GuardedRouteProps {
+  element: React.ReactElement
+  navKeys: string[]
+}
+
+function GuardedRoute({ element, navKeys }: GuardedRouteProps) {
+  const content = usePublicContent()
+  const navItems = content.publicWebsite?.navItems || defaultNavItems
+  const isAccessible = navKeys.some((k) => {
+    const item = navItems.find((n) => n.key === k)
+    return item ? item.isEnabled : true
+  })
+
+  if (!isAccessible) {
+    return <NotFound />
+  }
+
+  return element
+}
+
 export default function App() {
   const location = useLocation()
   const isAdminRoute = location.pathname.startsWith('/admin')
@@ -33,15 +56,15 @@ export default function App() {
             <SiteLayout>
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/journey" element={<Journey />} />
-                <Route path="/skills" element={<Skills />} />
-                <Route path="/projects" element={<Navigate to="/skills" replace />} />
-                <Route path="/achievements" element={<Achievements />} />
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="/contact" element={<Contact />} />
+                <Route path="/about" element={<GuardedRoute element={<About />} navKeys={['about', 'education']} />} />
+                <Route path="/journey" element={<GuardedRoute element={<Journey />} navKeys={['journey', 'experience']} />} />
+                <Route path="/skills" element={<GuardedRoute element={<Skills />} navKeys={['skills', 'projects']} />} />
+                <Route path="/projects" element={<GuardedRoute element={<Navigate to="/skills" replace />} navKeys={['projects', 'skills']} />} />
+                <Route path="/achievements" element={<GuardedRoute element={<Achievements />} navKeys={['achievements', 'certifications']} />} />
+                <Route path="/blog" element={<GuardedRoute element={<Blog />} navKeys={['blog']} />} />
+                <Route path="/blog/:slug" element={<GuardedRoute element={<BlogPost />} navKeys={['blog']} />} />
+                <Route path="/resume" element={<GuardedRoute element={<Resume />} navKeys={['resume']} />} />
+                <Route path="/contact" element={<GuardedRoute element={<Contact />} navKeys={['contact']} />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </SiteLayout>

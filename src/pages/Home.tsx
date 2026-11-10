@@ -32,6 +32,7 @@ import {
   achievements,
 } from '../data/site'
 import { cmsStorage } from '../admin/services/cmsStorageService'
+import { defaultNavItems } from '../admin/services/defaultContent'
 import { usePublicContent } from '../hooks/usePublicContent'
 
 export default function Home() {
@@ -49,6 +50,12 @@ export default function Home() {
       window.removeEventListener('cms-content-updated', handleStorage)
     }
   }, [])
+
+  const navItems = content.publicWebsite?.navItems || defaultNavItems
+  const isNavKeyEnabled = (key: string) => {
+    const item = navItems.find((n) => n.key === key)
+    return item ? item.isEnabled : true
+  }
 
   const publishedKeys = new Set(publicContent.sections.map((s) => s.sectionKey))
   const announcementsSection = publicContent.sections.find((s) => s.sectionKey === 'announcements')
@@ -103,18 +110,24 @@ export default function Home() {
             <p className="hero-lead">{content.profile?.bioSummary || siteMeta.bioSummary}</p>
 
             <div className="hero-actions">
-              <Link className="button button-primary hero-btn-gradient" to="/skills">
-                <span>Explore Technical Skills</span>
-                <ArrowUpRight size={17} />
-              </Link>
-              <Link className="button button-outline" to="/resume">
-                <FileText size={16} />
-                <span>Download Verified CV</span>
-              </Link>
-              <Link className="button button-ghost" to="/about">
-                <span>About Background</span>
-                <ArrowDownRight size={16} />
-              </Link>
+              {isNavKeyEnabled('skills') && (
+                <Link className="button button-primary hero-btn-gradient" to="/skills">
+                  <span>Explore Technical Skills</span>
+                  <ArrowUpRight size={17} />
+                </Link>
+              )}
+              {isNavKeyEnabled('resume') && (
+                <Link className="button button-outline" to="/resume">
+                  <FileText size={16} />
+                  <span>Download Verified CV</span>
+                </Link>
+              )}
+              {isNavKeyEnabled('about') && (
+                <Link className="button button-ghost" to="/about">
+                  <span>About Background</span>
+                  <ArrowDownRight size={16} />
+                </Link>
+              )}
             </div>
 
             {/* Quick connectivity channels */}
@@ -129,14 +142,16 @@ export default function Home() {
               >
                 <Linkedin size={17} />
               </a>
-              <Link
-                to="/contact"
-                className="channel-link-btn"
-                title="Direct Secure Inquiry"
-                aria-label="Direct Secure Inquiry"
-              >
-                <Mail size={17} />
-              </Link>
+              {isNavKeyEnabled('contact') && (
+                <Link
+                  to="/contact"
+                  className="channel-link-btn"
+                  title="Direct Secure Inquiry"
+                  aria-label="Direct Secure Inquiry"
+                >
+                  <Mail size={17} />
+                </Link>
+              )}
               <a
                 href="#powershell-terminal-section"
                 className="channel-link-btn"
@@ -259,56 +274,58 @@ export default function Home() {
       )}
 
       {/* Core Technical Domains Section */}
-      <section className="content-section" aria-label="Core Technical Domains">
-        <Container size="default">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">RESUME COMPETENCIES</span>
-              <h2 className="heading-title">
-                Technical Domains<span>.</span>
-              </h2>
-              <p className="section-subtext">
-                Hands-on operational skills across Windows workstations, Active Directory, M365, networking, and ITSM.
-              </p>
+      {(isNavKeyEnabled('skills') || isNavKeyEnabled('projects')) && (
+        <section className="content-section" aria-label="Core Technical Domains">
+          <Container size="default">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">RESUME COMPETENCIES</span>
+                <h2 className="heading-title">
+                  Technical Domains<span>.</span>
+                </h2>
+                <p className="section-subtext">
+                  Hands-on operational skills across Windows workstations, Active Directory, M365, networking, and ITSM.
+                </p>
+              </div>
+              <Link className="text-link" to="/skills">
+                <span>Explore all skills</span>
+                <ArrowUpRight size={16} />
+              </Link>
             </div>
-            <Link className="text-link" to="/skills">
-              <span>Explore all skills</span>
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
 
-          <div className="skills-category-grid">
-            {categories.slice(0, 4).map((cat, idx) => {
-              const Icon = iconMap[cat.iconName] || Laptop
-              return (
-                <div className="skill-cat-card" key={cat.title}>
-                  <div className="cat-card-header">
-                    <div className="cat-icon-box">
-                      <Icon size={22} />
-                    </div>
-                    <div>
-                      <span className="cat-index">DOMAIN 0{idx + 1}</span>
-                      <h3 className="cat-title">{cat.title}</h3>
-                    </div>
-                  </div>
-                  <p className="cat-desc">{cat.description}</p>
-                  <div className="skill-item-list">
-                    {cat.skills.slice(0, 3).map((s) => (
-                      <div className="skill-item-row" key={s.name}>
-                        <div className="skill-item-info">
-                          <span className="skill-name">{s.name}</span>
-                          <span className="skill-detail">{s.detail}</span>
-                        </div>
-                        <span className="level-pill level-core-expertise">{s.level}</span>
+            <div className="skills-category-grid">
+              {categories.slice(0, 4).map((cat, idx) => {
+                const Icon = iconMap[cat.iconName] || Laptop
+                return (
+                  <div className="skill-cat-card" key={cat.title}>
+                    <div className="cat-card-header">
+                      <div className="cat-icon-box">
+                        <Icon size={22} />
                       </div>
-                    ))}
+                      <div>
+                        <span className="cat-index">DOMAIN 0{idx + 1}</span>
+                        <h3 className="cat-title">{cat.title}</h3>
+                      </div>
+                    </div>
+                    <p className="cat-desc">{cat.description}</p>
+                    <div className="skill-item-list">
+                      {cat.skills.slice(0, 3).map((s) => (
+                        <div className="skill-item-row" key={s.name}>
+                          <div className="skill-item-info">
+                            <span className="skill-name">{s.name}</span>
+                            <span className="skill-detail">{s.detail}</span>
+                          </div>
+                          <span className="level-pill level-core-expertise">{s.level}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )
-            })}
-          </div>
-        </Container>
-      </section>
+                )
+              })}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Interactive Simulated PowerShell Terminal */}
       <section className="content-section" id="powershell-terminal-section" aria-label="Simulated Administrator Terminal">
@@ -318,90 +335,94 @@ export default function Home() {
       </section>
 
       {/* Professional Journey Overview */}
-      <section className="content-section" aria-label="Career Journey Overview">
-        <Container size="default">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">CAREER OVERVIEW</span>
-              <h2 className="heading-title">
-                Professional Journey<span>.</span>
-              </h2>
-              <p className="section-subtext">
-                Verified employment tenures at Prose Technologies India Pvt Ltd and Excel IT Services Pvt Ltd in Pune.
-              </p>
-            </div>
-            <Link className="text-link" to="/journey">
-              <span>Full timeline</span>
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          <div className="journey-summary-grid">
-            {milestones.map((item, idx) => (
-              <div className="journey-summary-card" key={idx}>
-                <div className="milestone-badge-row">
-                  <span className="period-pill">{item.period}</span>
-                  {item.isVerified && (
-                    <span className="verified-pill">
-                      <CheckCircle2 size={12} /> Verified
-                    </span>
-                  )}
-                </div>
-                <h3 className="milestone-title">{item.title}</h3>
-                <span className="milestone-scope">{item.scope}</span>
-                <p className="milestone-summary">{item.summary}</p>
-                <div className="milestone-tech-pills">
-                  {item.technologies.slice(0, 5).map((tech) => (
-                    <span key={tech} className="mini-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+      {(isNavKeyEnabled('journey') || isNavKeyEnabled('experience')) && (
+        <section className="content-section" aria-label="Career Journey Overview">
+          <Container size="default">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">CAREER OVERVIEW</span>
+                <h2 className="heading-title">
+                  Professional Journey<span>.</span>
+                </h2>
+                <p className="section-subtext">
+                  Verified employment tenures at Prose Technologies India Pvt Ltd and Excel IT Services Pvt Ltd in Pune.
+                </p>
               </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+              <Link className="text-link" to="/journey">
+                <span>Full timeline</span>
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+
+            <div className="journey-summary-grid">
+              {milestones.map((item, idx) => (
+                <div className="journey-summary-card" key={idx}>
+                  <div className="milestone-badge-row">
+                    <span className="period-pill">{item.period}</span>
+                    {item.isVerified && (
+                      <span className="verified-pill">
+                        <CheckCircle2 size={12} /> Verified
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="milestone-title">{item.title}</h3>
+                  <span className="milestone-scope">{item.scope}</span>
+                  <p className="milestone-summary">{item.summary}</p>
+                  <div className="milestone-tech-pills">
+                    {item.technologies.slice(0, 5).map((tech) => (
+                      <span key={tech} className="mini-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Selected Achievements & Education Section */}
-      <section className="content-section surface-band" aria-label="Selected Achievements and Education">
-        <Container size="default">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">CREDENTIALS &amp; QUALIFICATIONS</span>
-              <h2 className="heading-title">
-                Verified Qualifications<span>.</span>
-              </h2>
-              <p className="section-subtext">
-                Formal technical certification from Jetking Infotrain, university degree, and enterprise SLA milestones.
-              </p>
-            </div>
-            <Link className="text-link" to="/achievements">
-              <span>All qualifications</span>
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          <div className="achievements-preview-grid">
-            {achievements.map((ach, idx) => (
-              <div className="achievement-preview-card" key={idx}>
-                <div className="ach-card-top">
-                  <div className="ach-icon-circle">
-                    <Award size={20} className="text-cyan" />
-                  </div>
-                  <span className="status-chip chip-verified">{ach.verifiedStatus}</span>
-                </div>
-                <h3 className="ach-title">{ach.title}</h3>
-                <span className="ach-issuer">{ach.issuer}</span>
-                <p className="ach-desc">{ach.description}</p>
+      {(isNavKeyEnabled('achievements') || isNavKeyEnabled('certifications') || isNavKeyEnabled('education')) && (
+        <section className="content-section surface-band" aria-label="Selected Achievements and Education">
+          <Container size="default">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">CREDENTIALS &amp; QUALIFICATIONS</span>
+                <h2 className="heading-title">
+                  Verified Qualifications<span>.</span>
+                </h2>
+                <p className="section-subtext">
+                  Formal technical certification from Jetking Infotrain, university degree, and enterprise SLA milestones.
+                </p>
               </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+              <Link className="text-link" to="/achievements">
+                <span>All qualifications</span>
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+
+            <div className="achievements-preview-grid">
+              {achievements.map((ach, idx) => (
+                <div className="achievement-preview-card" key={idx}>
+                  <div className="ach-card-top">
+                    <div className="ach-icon-circle">
+                      <Award size={20} className="text-cyan" />
+                    </div>
+                    <span className="status-chip chip-verified">{ach.verifiedStatus}</span>
+                  </div>
+                  <h3 className="ach-title">{ach.title}</h3>
+                  <span className="ach-issuer">{ach.issuer}</span>
+                  <p className="ach-desc">{ach.description}</p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* About Philosophy Band (Governed by Public Website Management) */}
-      {publishedKeys.has('about') && (
+      {publishedKeys.has('about') && isNavKeyEnabled('about') && (
         <section className="about-band" aria-label="About Philosophy">
           <Container size="default" className="about-band-inner">
             <div className="about-symbol">
@@ -445,7 +466,7 @@ export default function Home() {
       ))}
 
       {/* Stay Connected / Contact CTA (Governed by Public Website Management) */}
-      {publishedKeys.has('contact') && (
+      {publishedKeys.has('contact') && isNavKeyEnabled('contact') && (
         <section className="closing-section" aria-label="Contact Call to Action">
           <Container size="narrow">
             <span className="eyebrow">START A CONVERSATION</span>
