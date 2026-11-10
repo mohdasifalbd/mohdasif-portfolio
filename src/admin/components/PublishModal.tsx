@@ -150,20 +150,28 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
   }
 
   return (
-    <div className="fixed inset-0 z-[9990] flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-2xl w-full shadow-2xl relative overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-[9990] flex items-start sm:items-center justify-center p-2 sm:p-4 md:p-6 bg-slate-950/85 backdrop-blur-md animate-in fade-in overflow-y-auto">
+      <div
+        className="bg-slate-900 border border-slate-700/80 rounded-2xl sm:rounded-3xl max-w-3xl w-full shadow-2xl relative overflow-hidden flex flex-col my-auto"
+        style={{
+          maxHeight: '90vh',
+          height: '90vh',
+          minHeight: 0,
+          overflow: 'hidden',
+        }}
+      >
         {/* Glow ambient accent */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Modal Header */}
-        <div className="p-5 sm:p-6 pb-4 border-b border-slate-800 flex items-start justify-between relative z-10 shrink-0">
+        <div className="p-4 sm:p-6 pb-4 border-b border-slate-800 flex items-start justify-between relative z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 text-cyan-400 border border-cyan-500/30 rounded-2xl shadow-inner">
-              <Rocket className="w-6 h-6" />
+            <div className="p-2.5 sm:p-3 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 text-cyan-400 border border-cyan-500/30 rounded-2xl shadow-inner shrink-0">
+              <Rocket className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">Granular Publication Console</h3>
+                <h3 className="text-base sm:text-xl font-bold text-white tracking-tight">Granular Publication Console</h3>
                 <span className="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-[10px] font-mono text-cyan-300 font-semibold">
                   v{nextVersion}
                 </span>
@@ -176,7 +184,7 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
 
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-slate-800 transition-colors shrink-0"
+            className="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -184,11 +192,11 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="px-5 sm:px-6 pt-4 pb-2 flex items-center gap-2 border-b border-slate-800/80 bg-slate-950/40 shrink-0">
+        <div className="px-4 sm:px-6 pt-3 pb-2 flex items-center gap-2 border-b border-slate-800/80 bg-slate-950/40 shrink-0">
           <button
             type="button"
             onClick={() => setPublishMode('selective')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               publishMode === 'selective'
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -204,7 +212,7 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
           <button
             type="button"
             onClick={() => setPublishMode('all')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               publishMode === 'all'
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -216,7 +224,10 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="overflow-y-auto p-5 sm:p-6 space-y-4 flex-1 custom-scrollbar">
+        <div
+          className="overflow-y-auto min-h-0 p-4 sm:p-6 space-y-4 flex-1 custom-scrollbar"
+          style={{ minHeight: 0, overflowY: 'auto' }}
+        >
           {publishMode === 'selective' ? (
             <div className="space-y-4">
               {/* Filter & Search Bar */}
