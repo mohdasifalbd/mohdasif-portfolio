@@ -30,47 +30,54 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context
 
   try {
-    // If Cloudflare D1 is bound
+    // If Cloudflare D1 is bound, attempt to read live synchronized sections
     if (env.DB) {
-      const stmt = env.DB.prepare(
-        `SELECT id, section_key, title, description, category, display_order, published_content_json, updated_at
-         FROM public_sections
-         WHERE is_enabled = 1 AND publication_status = 'published'
-         ORDER BY display_order ASC`
-      )
-      const { results } = await stmt.all<PublicSectionRow>()
-      const approvedSections = (results || []).map((row) => ({
-        id: row.id,
-        sectionKey: row.section_key,
-        title: row.title,
-        description: row.description,
-        category: row.category,
-        displayOrder: row.display_order,
-        isEnabled: true,
-        publicationStatus: 'published',
-        content: JSON.parse(row.published_content_json || '{}'),
-        updatedAt: row.updated_at,
-      }))
+      try {
+        const stmt = env.DB.prepare(
+          `SELECT id, section_key, title, description, category, display_order, published_content_json, updated_at
+           FROM public_sections
+           WHERE is_enabled = 1 AND publication_status = 'published'
+           ORDER BY display_order ASC`
+        )
+        const { results } = await stmt.all<PublicSectionRow>()
+        if (results && results.length > 0) {
+          const approvedSections = results.map((row) => ({
+            id: row.id,
+            sectionKey: row.section_key,
+            title: row.title,
+            description: row.description,
+            category: row.category,
+            displayOrder: row.display_order,
+            isEnabled: true,
+            publicationStatus: 'published',
+            content: JSON.parse(row.published_content_json || '{}'),
+            updatedAt: row.updated_at,
+          }))
 
-      return new Response(
-        JSON.stringify({
-          success: true,
-          data: {
-            sections: approvedSections,
-            count: approvedSections.length,
-            version: 1,
-            publishedAt: new Date().toISOString(),
-          },
-        }),
-        {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Cache-Control': 'public, max-age=60, s-maxage=300',
-            'Access-Control-Allow-Origin': '*',
-          },
+          return new Response(
+            JSON.stringify({
+              success: true,
+              data: {
+                sections: approvedSections,
+                count: approvedSections.length,
+                version: 1,
+                publishedAt: new Date().toISOString(),
+              },
+            }),
+            {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/json',
+                'Cache-Control': 'public, max-age=60, s-maxage=300',
+                'Access-Control-Allow-Origin': '*',
+              },
+            }
+          )
         }
-      )
+      } catch (dbErr) {
+        // Prevent raw SQL/D1 error leakage to clients; fallback gracefully to verified static published baseline
+        console.warn('D1 query uninitialized or failed, serving verified static baseline')
+      }
     }
 
     // Default static fallback when running in local development mode without D1 binding
@@ -142,7 +149,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     return new Response(
       JSON.stringify({
         success: false,
-        error: err instanceof Error ? err.message : 'Internal Server Error',
+        error: 'Internal Server Error',
       }),
       {
         status: 500,
