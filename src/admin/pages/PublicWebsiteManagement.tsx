@@ -968,6 +968,29 @@ export const PublicWebsiteManagement: React.FC = () => {
       {/* SUB-TAB 1: VISIBILITY MANAGEMENT */}
       {activeSubTab === 'visibility' && (
         <div className="space-y-4">
+          {/* Section vs Navigation Scope Guidance Banner */}
+          <div className="p-4 rounded-2xl bg-cyan-950/30 border border-cyan-800/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 mt-0.5 sm:mt-0 shrink-0">
+                <Globe className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-xs font-bold text-white">Homepage Section Content & Optional Modules</h4>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Managing on-page blocks. Optional modules (Team, Announcements, Documents) are disabled by default to focus on your verified experience.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveSubTab('navigation')}
+              className="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all shrink-0"
+            >
+              <Navigation className="w-3.5 h-3.5" />
+              <span>Manage 12 Navigation Tabs</span>
+            </button>
+          </div>
+
           {/* Filter Bar */}
           <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
             <div className="relative w-full md:w-72">
