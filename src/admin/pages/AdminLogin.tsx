@@ -117,24 +117,6 @@ export default function AdminLogin() {
               </div>
             )}
 
-            {/* Local Development Credentials Helper */}
-            <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs flex items-center justify-between">
-              <div>
-                <span className="text-slate-400">Password: </span>
-                <code className="text-cyan-300 font-mono font-medium select-all">Admin@MohdAsif2026!</code>
-                <span className="text-slate-500 text-[10px] block mt-0.5">or simply <code className="text-cyan-400">admin</code></span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setPassword('Admin@MohdAsif2026!')
-                  setError(null)
-                }}
-                className="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 transition-all font-medium text-[11px] shrink-0"
-              >
-                Autofill
-              </button>
-            </div>
 
             <button
               type="submit"
