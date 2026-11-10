@@ -246,8 +246,11 @@ export const ProjectsEditor: React.FC = () => {
 
       {/* Edit / Create Modal */}
       {editingIdx !== null && (
-        <div className="fixed inset-0 z-[9990] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[9990] flex items-start sm:items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in overflow-y-auto">
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl my-auto custom-scrollbar"
+            style={{ maxHeight: '90vh' }}
+          >
             <h3 className="text-base font-bold text-white mb-4">
               {editingIdx === -1 ? 'Add Project Case' : 'Edit Project Case'}
             </h3>

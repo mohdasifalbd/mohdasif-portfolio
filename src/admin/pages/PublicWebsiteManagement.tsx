@@ -1432,8 +1432,11 @@ export const PublicWebsiteManagement: React.FC = () => {
 
       {/* MODAL 1: ADD CUSTOM SECTION */}
       {isAddCustomModalOpen && (
-        <div className="fixed inset-0 z-[9990] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full shadow-2xl p-6 relative">
+        <div className="fixed inset-0 z-[9990] flex items-start sm:items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in overflow-y-auto">
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full shadow-2xl p-6 relative my-auto custom-scrollbar"
+            style={{ maxHeight: '90vh' }}
+          >
             <button
               onClick={() => setIsAddCustomModalOpen(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg"
@@ -1564,8 +1567,11 @@ export const PublicWebsiteManagement: React.FC = () => {
 
       {/* MODAL 2: EDIT SECTION CONTENT MODAL */}
       {editingSection && editFormData && (
-        <div className="fixed inset-0 z-[9990] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in overflow-y-auto">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[9990] flex items-start sm:items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in overflow-y-auto">
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto my-auto custom-scrollbar"
+            style={{ maxHeight: '90vh' }}
+          >
             <button
               onClick={() => {
                 setEditingSection(null)
