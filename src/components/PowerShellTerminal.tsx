@@ -82,12 +82,14 @@ export function PowerShellTerminal() {
     },
   ])
 
-  const terminalEndRef = useRef<HTMLDivElement>(null)
+  const terminalBodyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (typeof terminalEndRef.current?.scrollIntoView === 'function') {
-      terminalEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    // Only auto-scroll inside the terminal container itself when user has actually run commands
+    // NEVER scroll the outer window on initial page load
+    if (history.length > 1 && terminalBodyRef.current) {
+      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight
     }
   }, [history])
 
@@ -332,6 +334,7 @@ export function PowerShellTerminal() {
 
       {/* Terminal Output Body */}
       <div
+        ref={terminalBodyRef}
         className="terminal-body"
         onClick={() => inputRef.current?.focus()}
         tabIndex={0}
@@ -348,7 +351,6 @@ export function PowerShellTerminal() {
             <div className="terminal-output-content">{item.output}</div>
           </div>
         ))}
-        <div ref={terminalEndRef} />
       </div>
 
       {/* Terminal Input Bar */}
