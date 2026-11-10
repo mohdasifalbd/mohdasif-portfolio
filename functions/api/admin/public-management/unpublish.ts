@@ -3,6 +3,8 @@
 
 interface Env {
   DB?: D1Database
+  JWT_SECRET?: string
+  ADMIN_API_KEY?: string
 }
 
 interface D1Database {
@@ -14,21 +16,22 @@ interface D1PreparedStatement {
   run: () => Promise<{ success: boolean }>
 }
 
-function verifyAdmin(request: Request): { authorized: boolean; role: string; user: string } {
+function verifyAdmin(request: Request, env: Env): { authorized: boolean; role: string; user: string } {
   const authHeader = request.headers.get('Authorization')
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return { authorized: false, role: '', user: '' }
   }
   const token = authHeader.substring(7)
-  if (token && token.length > 10) {
-    return { authorized: true, role: 'Super Administrator', user: 'Mohd Asif (Administrator)' }
+  const validSecret = env.ADMIN_API_KEY || env.JWT_SECRET
+  if (!validSecret || token !== validSecret) {
+    return { authorized: false, role: '', user: '' }
   }
-  return { authorized: false, role: '', user: '' }
+  return { authorized: true, role: 'Super Administrator', user: 'Mohd Asif (Administrator)' }
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context
-  const auth = verifyAdmin(request)
+  const auth = verifyAdmin(request, env)
 
   if (!auth.authorized) {
     return new Response(JSON.stringify({ success: false, error: 'Unauthorized: Admin access required' }), {
