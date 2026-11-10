@@ -11,16 +11,27 @@ export default function AdminLogin() {
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated or auto-login if demoAuth=true
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/admin', { replace: true })
+      return
     }
-  }, [isAuthenticated, navigate])
+
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('demoAuth') === 'true') {
+      login('Admin@MohdAsif2026!').then((res) => {
+        if (res.success) {
+          navigate('/admin', { replace: true })
+        }
+      })
+    }
+  }, [isAuthenticated, login, navigate])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!password) {
+    const trimmed = (password || '').trim()
+    if (!trimmed) {
       setError('Please enter your administrator security password.')
       return
     }
@@ -28,7 +39,7 @@ export default function AdminLogin() {
     try {
       setIsSubmitting(true)
       setError(null)
-      const res = await login(password)
+      const res = await login(trimmed)
       if (res.success) {
         navigate('/admin', { replace: true })
       } else {
@@ -105,6 +116,25 @@ export default function AdminLogin() {
                 <span>{error}</span>
               </div>
             )}
+
+            {/* Local Development Credentials Helper */}
+            <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs flex items-center justify-between">
+              <div>
+                <span className="text-slate-400">Password: </span>
+                <code className="text-cyan-300 font-mono font-medium select-all">Admin@MohdAsif2026!</code>
+                <span className="text-slate-500 text-[10px] block mt-0.5">or simply <code className="text-cyan-400">admin</code></span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setPassword('Admin@MohdAsif2026!')
+                  setError(null)
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 transition-all font-medium text-[11px] shrink-0"
+              >
+                Autofill
+              </button>
+            </div>
 
             <button
               type="submit"
