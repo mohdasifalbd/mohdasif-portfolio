@@ -8,6 +8,7 @@ import type {
   PublicSectionContent,
   PublicNavItem,
   PublicSectionPublicationStatus,
+  PublishableField,
 } from '../types'
 import { defaultCmsContent, defaultNavItems } from './defaultContent'
 
@@ -282,6 +283,339 @@ class CmsStorageService {
     localStorage.setItem(STORAGE_KEYS.STATUS, 'clean')
 
     // Append to revision history (newest first)
+    const updatedRevisions = [newRevision, ...revisions]
+    localStorage.setItem(STORAGE_KEYS.REVISIONS, JSON.stringify(updatedRevisions))
+    this.notifyUpdate()
+
+    return newRevision
+  }
+
+  // --- Granular Field-Level Publishing Engine ---
+  public getPublishableFields(): PublishableField[] {
+    const draft = this.getDraftContent()
+    const published = this.getPublishedContent()
+    const fields: PublishableField[] = []
+
+    const compare = (v1: unknown, v2: unknown) => JSON.stringify(v1) === JSON.stringify(v2)
+    const fmt = (val: unknown): string => {
+      if (typeof val === 'string') return val
+      if (typeof val === 'boolean') return val ? 'Enabled (Active)' : 'Disabled'
+      if (Array.isArray(val)) {
+        const samples = val
+          .map((v) => (typeof v === 'string' ? v : (v as { title?: string; name?: string; label?: string })?.title || (v as { name?: string })?.name || ''))
+          .filter(Boolean)
+          .slice(0, 3)
+          .join(', ')
+        return `${val.length} item(s)${samples ? ` [${samples}...]` : ''}`
+      }
+      if (typeof val === 'object' && val !== null) return JSON.stringify(val).slice(0, 75)
+      return String(val ?? '')
+    }
+
+    // 1. Profile Fields
+    const profileKeys: Array<{ key: keyof typeof draft.profile; label: string; desc: string }> = [
+      { key: 'brand', label: 'Brand Name', desc: 'Display brand title in navbar and footer' },
+      { key: 'monogram', label: 'Monogram Badge', desc: 'Initials badge (MA) across headers' },
+      { key: 'role', label: 'Primary Role Title', desc: 'Executive title in hero and meta tags' },
+      { key: 'tagline', label: 'Professional Tagline', desc: 'Hero subheading and career positioning' },
+      { key: 'experienceYears', label: 'Years of Experience', desc: 'Stat counter (5+ Years)' },
+      { key: 'bioSummary', label: 'Executive Bio Summary', desc: 'Lead overview paragraph' },
+      { key: 'location', label: 'Primary Location', desc: 'Geographic availability' },
+      { key: 'statusPillText', label: 'Availability Status Pill', desc: 'Real-time open-for-roles banner' },
+    ]
+
+    profileKeys.forEach(({ key, label, desc }) => {
+      fields.push({
+        id: `profile.${key}`,
+        sectionKey: 'profile',
+        sectionLabel: 'Profile & Brand',
+        fieldLabel: label,
+        description: desc,
+        isModified: !compare(draft.profile?.[key], published.profile?.[key]),
+        draftDisplay: fmt(draft.profile?.[key]),
+        publishedDisplay: fmt(published.profile?.[key]),
+      })
+    })
+
+    // 2. About Fields
+    const aboutKeys: Array<{ key: keyof typeof draft.about; label: string; desc: string }> = [
+      { key: 'summary', label: 'High-Level Professional Summary', desc: 'Executive summary narrative' },
+      { key: 'careerNarrative', label: 'Career Narrative Paragraphs', desc: '3 structured experience paragraphs' },
+      { key: 'strengths', label: 'Enterprise Core Strengths', desc: 'Key operational competencies list' },
+      { key: 'languages', label: 'Spoken Languages', desc: 'English, Hindi proficiency' },
+      { key: 'focusAreas', label: 'Architecture Focus Areas', desc: 'Highlighted core specialization pillars' },
+    ]
+
+    aboutKeys.forEach(({ key, label, desc }) => {
+      fields.push({
+        id: `about.${key}`,
+        sectionKey: 'about',
+        sectionLabel: 'About Us & Narrative',
+        fieldLabel: label,
+        description: desc,
+        isModified: !compare(draft.about?.[key], published.about?.[key]),
+        draftDisplay: fmt(draft.about?.[key]),
+        publishedDisplay: fmt(published.about?.[key]),
+      })
+    })
+
+    // 3. Work Experience
+    fields.push({
+      id: 'experience.all',
+      sectionKey: 'experience',
+      sectionLabel: 'Work Experience',
+      fieldLabel: 'Career Progression & Milestones',
+      description: 'Prose Technologies & Excel IT Services roles, dates, and SLA metrics',
+      isModified: !compare(draft.experience, published.experience),
+      draftDisplay: fmt(draft.experience),
+      publishedDisplay: fmt(published.experience),
+    })
+
+    // 4. Technical Skills
+    fields.push({
+      id: 'skills.all',
+      sectionKey: 'skills',
+      sectionLabel: 'Technical Skills',
+      fieldLabel: 'IT Infrastructure Skill Matrices',
+      description: 'Active Directory, M365, Hardware Diagnostics, Networking, ITSM, and Peripherals',
+      isModified: !compare(draft.skills, published.skills),
+      draftDisplay: fmt(draft.skills),
+      publishedDisplay: fmt(published.skills),
+    })
+
+    // 5. Certifications & Honors
+    fields.push({
+      id: 'certifications.all',
+      sectionKey: 'certifications',
+      sectionLabel: 'Certifications & Honors',
+      fieldLabel: 'Jetking & Milestone Certifications',
+      description: 'Jetking Hardware & Networking Engineer + Cloud V2 and SLA achievements',
+      isModified: !compare(draft.certifications, published.certifications),
+      draftDisplay: fmt(draft.certifications),
+      publishedDisplay: fmt(published.certifications),
+    })
+
+    // 6. Education
+    fields.push({
+      id: 'education.all',
+      sectionKey: 'education',
+      sectionLabel: 'Education',
+      fieldLabel: 'Academic & Technical Qualifications',
+      description: 'Jetking certified degree and formal higher secondary education',
+      isModified: !compare(draft.education, published.education),
+      draftDisplay: fmt(draft.education),
+      publishedDisplay: fmt(published.education),
+    })
+
+    // 7. Projects
+    fields.push({
+      id: 'projects.all',
+      sectionKey: 'projects',
+      sectionLabel: 'Projects & Infrastructure',
+      fieldLabel: 'Infrastructure Case Studies',
+      description: 'AD modernization, M365 migration, and OTRS ITSM workflow projects',
+      isModified: !compare(draft.projects, published.projects),
+      draftDisplay: fmt(draft.projects),
+      publishedDisplay: fmt(published.projects),
+    })
+
+    // 8. Resume Document
+    fields.push({
+      id: 'resume.all',
+      sectionKey: 'resume',
+      sectionLabel: 'Resume Document',
+      fieldLabel: 'Curriculum Vitae File & Metadata',
+      description: 'PDF download file, version tag, and last modified date',
+      isModified: !compare(draft.resume, published.resume),
+      draftDisplay: `${draft.resume?.filename} (${draft.resume?.versionTag})`,
+      publishedDisplay: `${published.resume?.filename} (${published.resume?.versionTag})`,
+    })
+
+    // 9. Contact Channels
+    const contactKeys: Array<{ key: keyof typeof draft.contact; label: string; desc: string }> = [
+      { key: 'email', label: 'Direct Email Address', desc: 'Direct communications channel' },
+      { key: 'linkedinUrl', label: 'LinkedIn Profile URL', desc: 'Verified professional profile' },
+      { key: 'location', label: 'Contact Location', desc: 'Primary geographic location' },
+      { key: 'availabilityNote', label: 'Availability & Response SLA', desc: 'Daily response note' },
+    ]
+    contactKeys.forEach(({ key, label, desc }) => {
+      fields.push({
+        id: `contact.${key}`,
+        sectionKey: 'contact',
+        sectionLabel: 'Contact Details',
+        fieldLabel: label,
+        description: desc,
+        isModified: !compare(draft.contact?.[key], published.contact?.[key]),
+        draftDisplay: fmt(draft.contact?.[key]),
+        publishedDisplay: fmt(published.contact?.[key]),
+      })
+    })
+
+    // 10. SEO
+    const seoKeys: Array<{ key: keyof typeof draft.seo; label: string; desc: string }> = [
+      { key: 'siteTitle', label: 'SEO Site Title', desc: 'Browser title template' },
+      { key: 'metaDescription', label: 'Meta Description', desc: 'Search engine snippet' },
+      { key: 'keywords', label: 'SEO Keywords', desc: 'Search engine ranking terms' },
+    ]
+    seoKeys.forEach(({ key, label, desc }) => {
+      fields.push({
+        id: `seo.${key}`,
+        sectionKey: 'seo',
+        sectionLabel: 'SEO & Metadata',
+        fieldLabel: label,
+        description: desc,
+        isModified: !compare(draft.seo?.[key], published.seo?.[key]),
+        draftDisplay: fmt(draft.seo?.[key]),
+        publishedDisplay: fmt(published.seo?.[key]),
+      })
+    })
+
+    // 11. Public Navigation Tabs (12 items)
+    const draftNav = this.getNavItems(true)
+    const pubNav = this.getNavItems(false)
+    draftNav.forEach((item) => {
+      const pubItem = pubNav.find((p) => p.id === item.id)
+      const isMod = !pubItem || pubItem.isEnabled !== item.isEnabled || pubItem.displayOrder !== item.displayOrder
+      fields.push({
+        id: `nav.${item.key}`,
+        sectionKey: 'navigation',
+        sectionLabel: 'Public Navigation Menu',
+        fieldLabel: `Navigation Tab: ${item.label}`,
+        description: `${item.path} · ${item.isEnabled ? 'Visible' : 'Hidden'} · Order #${item.displayOrder}`,
+        isModified: isMod,
+        draftDisplay: item.isEnabled ? `Enabled (Order #${item.displayOrder})` : 'Disabled / Hidden',
+        publishedDisplay: pubItem ? (pubItem.isEnabled ? `Enabled (Order #${pubItem.displayOrder})` : 'Disabled / Hidden') : 'Not Published',
+      })
+    })
+
+    // 12. Homepage Content Sections
+    const sections = this.getPublicSections(true)
+    sections.forEach((sec) => {
+      const isMod = JSON.stringify(sec.draftContent || {}) !== JSON.stringify(sec.publishedContent || {}) || sec.publicationStatus === 'draft'
+      fields.push({
+        id: `sec.${sec.sectionKey}`,
+        sectionKey: 'sections',
+        sectionLabel: 'Homepage Content Sections',
+        fieldLabel: `Section: ${sec.title}`,
+        description: `${sec.category} · Status: ${sec.publicationStatus}`,
+        isModified: isMod,
+        draftDisplay: sec.draftContent?.headline || 'Draft configured',
+        publishedDisplay: sec.publishedContent?.headline || 'No published headline',
+      })
+    })
+
+    return fields
+  }
+
+  public publishSelective(selectedFieldIds: string[], changeSummary: string): CmsRevision {
+    if (!this.isBrowser()) {
+      throw new Error('Storage unavailable')
+    }
+
+    if (!selectedFieldIds || selectedFieldIds.length === 0) {
+      throw new Error('Please select at least one field to publish.')
+    }
+
+    const draft = this.getDraftContent()
+    const published = this.getPublishedContent()
+
+    // Selective merge
+    selectedFieldIds.forEach((fieldId) => {
+      if (fieldId.startsWith('profile.')) {
+        const k = fieldId.replace('profile.', '') as keyof typeof draft.profile
+        if (draft.profile && k in draft.profile) {
+          published.profile[k] = draft.profile[k] as never
+        }
+      } else if (fieldId.startsWith('about.')) {
+        const k = fieldId.replace('about.', '') as keyof typeof draft.about
+        if (draft.about && k in draft.about) {
+          published.about[k] = JSON.parse(JSON.stringify(draft.about[k]))
+        }
+      } else if (fieldId === 'experience.all') {
+        published.experience = JSON.parse(JSON.stringify(draft.experience))
+      } else if (fieldId === 'skills.all') {
+        published.skills = JSON.parse(JSON.stringify(draft.skills))
+      } else if (fieldId === 'certifications.all') {
+        published.certifications = JSON.parse(JSON.stringify(draft.certifications))
+      } else if (fieldId === 'education.all') {
+        published.education = JSON.parse(JSON.stringify(draft.education))
+      } else if (fieldId === 'projects.all') {
+        published.projects = JSON.parse(JSON.stringify(draft.projects))
+      } else if (fieldId === 'resume.all') {
+        published.resume = JSON.parse(JSON.stringify(draft.resume))
+      } else if (fieldId.startsWith('contact.')) {
+        const k = fieldId.replace('contact.', '') as keyof typeof draft.contact
+        if (draft.contact && k in draft.contact) {
+          published.contact[k] = draft.contact[k] as never
+        }
+      } else if (fieldId.startsWith('seo.')) {
+        const k = fieldId.replace('seo.', '') as keyof typeof draft.seo
+        if (draft.seo && k in draft.seo) {
+          published.seo[k] = JSON.parse(JSON.stringify(draft.seo[k]))
+        }
+      } else if (fieldId.startsWith('nav.')) {
+        const navKey = fieldId.replace('nav.', '')
+        const draftNav = this.getNavItems(true)
+        const pubNav = this.getNavItems(false)
+        const dItem = draftNav.find((n) => n.key === navKey)
+        if (dItem) {
+          const idx = pubNav.findIndex((p) => p.id === dItem.id || p.key === navKey)
+          const promoted = {
+            ...dItem,
+            publicationStatus: (dItem.isEnabled ? 'published' : 'unpublished') as PublicSectionPublicationStatus,
+            isDraftModified: false,
+          }
+          if (idx !== -1) {
+            pubNav[idx] = promoted
+          } else {
+            pubNav.push(promoted)
+          }
+          localStorage.setItem(STORAGE_KEYS.NAV_ITEMS, JSON.stringify(pubNav))
+          dItem.isDraftModified = false
+          localStorage.setItem(STORAGE_KEYS.NAV_DRAFT, JSON.stringify(draftNav))
+        }
+      } else if (fieldId.startsWith('sec.')) {
+        const secKey = fieldId.replace('sec.', '')
+        const allSections = this.getPublicSections(true)
+        const sec = allSections.find((s) => s.sectionKey === secKey)
+        if (sec) {
+          sec.publishedContent = JSON.parse(JSON.stringify(sec.draftContent || sec.content))
+          sec.content = JSON.parse(JSON.stringify(sec.publishedContent))
+          sec.publicationStatus = 'published'
+          sec.updatedAt = new Date().toISOString()
+          localStorage.setItem(STORAGE_KEYS.PUBLIC_SECTIONS, JSON.stringify(allSections))
+        }
+      }
+    })
+
+    // Synchronize navItems in published content
+    published.publicWebsite = published.publicWebsite || { sections: [], publishedVersion: 1 }
+    published.publicWebsite.navItems = this.getNavItems(false)
+
+    // Save as active published content
+    localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(published))
+
+    // Check if remaining changes exist between draft and published
+    const draftWithoutNav = { ...draft, publicWebsite: undefined }
+    const pubWithoutNav = { ...published, publicWebsite: undefined }
+    const hasContentDiff = JSON.stringify(draftWithoutNav) !== JSON.stringify(pubWithoutNav)
+    const hasNavDiff = this.hasNavigationDraftChanges()
+    const hasRemainingChanges = hasContentDiff || hasNavDiff
+    localStorage.setItem(STORAGE_KEYS.STATUS, hasRemainingChanges ? 'draft_modified' : 'clean')
+
+    const revisions = this.getRevisions()
+    const nextVersion = revisions.length > 0 ? revisions[0].version + 1 : 1
+
+    const newRevision: CmsRevision = {
+      id: `rev-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+      version: nextVersion,
+      changeSummary: changeSummary.trim() || `Selective publication (v${nextVersion}): ${selectedFieldIds.length} field(s)`,
+      publishedAt: new Date().toISOString(),
+      publishedBy: this.getCurrentUser()?.displayName || 'Administrator',
+      snapshot: JSON.parse(JSON.stringify(published)),
+      publishedFields: selectedFieldIds,
+    }
+
     const updatedRevisions = [newRevision, ...revisions]
     localStorage.setItem(STORAGE_KEYS.REVISIONS, JSON.stringify(updatedRevisions))
     this.notifyUpdate()

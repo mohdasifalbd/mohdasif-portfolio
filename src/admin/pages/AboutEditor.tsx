@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { Info, Plus, Trash2, Save, RotateCcw, ArrowLeft } from 'lucide-react'
+import { Info, Plus, Trash2, Save, RotateCcw, ArrowLeft, Rocket } from 'lucide-react'
 import { useCmsData } from '../context/CmsDataContext'
 import { useToast } from '../components/Toast'
 import type { CmsAboutData } from '../types'
 
 export const AboutEditor: React.FC = () => {
-  const { draftContent, saveDraft, setActiveTab } = useCmsData()
+  const { draftContent, saveDraft, publishSelective, setActiveTab } = useCmsData()
   const { showToast } = useToast()
 
   const [formData, setFormData] = useState<CmsAboutData>({
@@ -89,6 +89,23 @@ export const AboutEditor: React.FC = () => {
     e.preventDefault()
     saveDraft('about', formData)
     showToast('success', 'About Section Saved', 'Draft changes stored in working copy.')
+  }
+
+  const handlePublishNow = async () => {
+    saveDraft('about', formData)
+    const aboutFieldIds = [
+      'about.summary',
+      'about.careerNarrative',
+      'about.strengths',
+      'about.languages',
+      'about.focusAreas',
+    ]
+    try {
+      await publishSelective(aboutFieldIds, 'Published About Us & narrative fields live')
+      showToast('success', 'About Section Published Live!', 'Your biography narrative and core strengths are now live.')
+    } catch (err: unknown) {
+      showToast('error', 'Publish Failed', err instanceof Error ? err.message : 'Publish failed')
+    }
   }
 
   return (
@@ -260,13 +277,22 @@ export const AboutEditor: React.FC = () => {
         </div>
 
         {/* Action Bar */}
-        <div className="flex items-center justify-end gap-3 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center gap-2"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-cyan-400" />
             <span>Save About Draft</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handlePublishNow}
+            className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <Rocket className="w-4 h-4" />
+            <span>Publish About Section Live</span>
           </button>
         </div>
       </form>

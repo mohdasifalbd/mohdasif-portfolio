@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { Save, User, RotateCcw, ArrowLeft } from 'lucide-react'
+import { Save, User, RotateCcw, ArrowLeft, Rocket } from 'lucide-react'
 import { useCmsData } from '../context/CmsDataContext'
 import { useToast } from '../components/Toast'
 import type { CmsProfileData } from '../types'
 
 export const ProfileEditor: React.FC = () => {
-  const { draftContent, saveDraft, setIsPreviewOpen, setActiveTab } = useCmsData()
+  const { draftContent, saveDraft, publishSelective, setIsPreviewOpen, setActiveTab } = useCmsData()
   const { showToast } = useToast()
 
   const [formData, setFormData] = useState<CmsProfileData>({
@@ -28,6 +28,26 @@ export const ProfileEditor: React.FC = () => {
   const handleReset = () => {
     setFormData({ ...draftContent.profile })
     showToast('info', 'Form Reset', 'Reverted unsaved edits back to previous draft state.')
+  }
+
+  const handlePublishNow = async () => {
+    saveDraft('profile', formData)
+    const profileFieldIds = [
+      'profile.brand',
+      'profile.monogram',
+      'profile.role',
+      'profile.tagline',
+      'profile.experienceYears',
+      'profile.bioSummary',
+      'profile.location',
+      'profile.statusPillText',
+    ]
+    try {
+      await publishSelective(profileFieldIds, 'Published Profile & Brand fields live')
+      showToast('success', 'Profile Published Live!', 'Your profile & identity updates are now live on the public site.')
+    } catch (err: unknown) {
+      showToast('error', 'Publish Failed', err instanceof Error ? err.message : 'Publish failed')
+    }
   }
 
   return (
@@ -213,13 +233,22 @@ export const ProfileEditor: React.FC = () => {
         </div>
 
         {/* Action Bar */}
-        <div className="flex items-center justify-end gap-3 pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-800">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center gap-2"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-cyan-400" />
             <span>Save Profile Draft</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handlePublishNow}
+            className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <Rocket className="w-4 h-4" />
+            <span>Publish Profile Section Live</span>
           </button>
         </div>
       </form>

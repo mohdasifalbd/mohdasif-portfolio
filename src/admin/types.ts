@@ -88,6 +88,17 @@ export interface CmsResumeMetadata {
   mimeType: string
 }
 
+export interface PublishableField {
+  id: string
+  sectionKey: string
+  sectionLabel: string
+  fieldLabel: string
+  description?: string
+  isModified: boolean
+  draftDisplay: string
+  publishedDisplay: string
+}
+
 export interface CmsRevision {
   id: string
   version: number
@@ -95,6 +106,7 @@ export interface CmsRevision {
   publishedAt: string
   publishedBy: string
   snapshot: CmsFullContent
+  publishedFields?: string[]
 }
 
 export interface CmsFullContent {

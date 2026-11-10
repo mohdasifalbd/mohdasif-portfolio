@@ -7,6 +7,7 @@ import type {
   PublicationHistoryItem,
   PublicSectionContent,
   PublicNavItem,
+  PublishableField,
 } from '../types'
 import { cmsStorage } from '../services/cmsStorageService'
 
@@ -22,6 +23,8 @@ interface CmsDataContextType {
   saveDraft: <K extends keyof CmsFullContent>(moduleKey: K, data: CmsFullContent[K]) => void
   discardDraft: () => void
   publish: (changeSummary: string) => Promise<CmsRevision>
+  publishSelective: (selectedFieldIds: string[], changeSummary: string) => Promise<CmsRevision>
+  getPublishableFields: () => PublishableField[]
   rollback: (revisionId: string) => Promise<boolean>
   uploadResume: (file: File) => Promise<CmsResumeMetadata>
   previewMode: 'draft' | 'published'
@@ -120,6 +123,16 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
     refreshData()
     return rev
   }
+
+  const publishSelective = async (selectedFieldIds: string[], changeSummary: string): Promise<CmsRevision> => {
+    const rev = cmsStorage.publishSelective(selectedFieldIds, changeSummary)
+    refreshData()
+    return rev
+  }
+
+  const getPublishableFields = useCallback((): PublishableField[] => {
+    return cmsStorage.getPublishableFields()
+  }, [])
 
   const rollback = async (revisionId: string): Promise<boolean> => {
     const success = cmsStorage.rollback(revisionId)
@@ -261,6 +274,8 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         saveDraft,
         discardDraft,
         publish,
+        publishSelective,
+        getPublishableFields,
         rollback,
         uploadResume,
         previewMode,
