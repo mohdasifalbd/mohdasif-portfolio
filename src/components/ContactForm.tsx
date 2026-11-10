@@ -1,0 +1,317 @@
+import React, { useState } from 'react'
+import { AlertCircle, CheckCircle2, Mail, Send, ShieldCheck } from 'lucide-react'
+import { siteMeta } from '../data/site'
+
+interface FormState {
+  name: string
+  email: string
+  subject: string
+  message: string
+  website_trap: string // honeypot
+}
+
+interface FormErrors {
+  name?: string
+  email?: string
+  subject?: string
+  message?: string
+}
+
+export function ContactForm() {
+  const [formData, setFormData] = useState<FormState>({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+    website_trap: '',
+  })
+
+  const [errors, setErrors] = useState<FormErrors>({})
+  const [touched, setTouched] = useState<Record<string, boolean>>({})
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'ready_to_send' | 'error'>('idle')
+  const [statusMessage, setStatusMessage] = useState<string>('')
+
+  const validate = (data: FormState): FormErrors => {
+    const errs: FormErrors = {}
+    if (!data.name.trim()) {
+      errs.name = 'Please provide your name.'
+    } else if (data.name.trim().length < 2) {
+      errs.name = 'Name must be at least 2 characters.'
+    }
+
+    if (!data.email.trim()) {
+      errs.email = 'Please provide your professional email address.'
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+      errs.email = 'Please provide a valid email address (e.g., name@domain.com).'
+    }
+
+    if (!data.subject.trim()) {
+      errs.subject = 'Please specify the subject of your inquiry.'
+    } else if (data.subject.trim().length < 4) {
+      errs.subject = 'Subject must be at least 4 characters.'
+    }
+
+    if (!data.message.trim()) {
+      errs.message = 'Please include a message describing your inquiry.'
+    } else if (data.message.trim().length < 15) {
+      errs.message = 'Message must be at least 15 characters.'
+    }
+
+    return errs
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+
+    if (touched[name]) {
+      const currentErrors = validate({ ...formData, [name]: value })
+      setErrors((prev) => ({ ...prev, [name]: currentErrors[name as keyof FormErrors] }))
+    }
+  }
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name } = e.target
+    setTouched((prev) => ({ ...prev, [name]: true }))
+    const currentErrors = validate(formData)
+    setErrors(currentErrors)
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    // Honeypot anti-spam check
+    if (formData.website_trap) {
+      setStatus('error')
+      setStatusMessage('Spam submission detected.')
+      return
+    }
+
+    const validationErrors = validate(formData)
+    setErrors(validationErrors)
+    setTouched({ name: true, email: true, subject: true, message: true })
+
+    if (Object.keys(validationErrors).length > 0) {
+      setStatus('error')
+      setStatusMessage('Please correct the highlighted fields before sending.')
+      return
+    }
+
+    setStatus('submitting')
+
+    // Construct genuine mailto link with encoded parameters
+    const mailtoUrl = `mailto:${siteMeta.emailPlaceholder}?subject=${encodeURIComponent(
+      `[Portfolio Inquiry] ${formData.subject}`
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    )}`
+
+    setTimeout(() => {
+      setStatus('ready_to_send')
+      setStatusMessage(
+        'Your message was validated successfully. Click the button below to dispatch it directly through your mail client.'
+      )
+      // Open mailto link
+      window.location.href = mailtoUrl
+    }, 600)
+  }
+
+  const handleReset = () => {
+    setFormData({ name: '', email: '', subject: '', message: '', website_trap: '' })
+    setErrors({})
+    setTouched({})
+    setStatus('idle')
+    setStatusMessage('')
+  }
+
+  return (
+    <div className="contact-card-box">
+      <div className="contact-form-header">
+        <div className="header-meta">
+          <span className="eyebrow">
+            <span className="status-dot" /> SECURE INQUIRY
+          </span>
+          <h3 className="form-heading">Send a Professional Message</h3>
+        </div>
+        <div className="security-badge">
+          <ShieldCheck size={16} />
+          <span>Client-Validated · No Data Leakage</span>
+        </div>
+      </div>
+
+      <p className="form-subtext">
+        For enterprise opportunities, infrastructure discussions, or technical inquiries. Messages are transmitted
+        directly to <strong className="text-white">{siteMeta.emailPlaceholder}</strong> without intermediate third-party tracking.
+      </p>
+
+      {status === 'ready_to_send' ? (
+        <div className="form-success-banner" role="status">
+          <CheckCircle2 size={24} className="banner-icon text-cyan" />
+          <div className="banner-content">
+            <h4>Inquiry Ready for Dispatch</h4>
+            <p>{statusMessage}</p>
+            <div className="success-actions">
+              <a
+                href={`mailto:${siteMeta.emailPlaceholder}?subject=${encodeURIComponent(
+                  `[Portfolio Inquiry] ${formData.subject}`
+                )}&body=${encodeURIComponent(
+                  `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+                )}`}
+                className="button button-primary"
+              >
+                <Mail size={16} /> Open in Email Client
+              </a>
+              <button type="button" className="button button-ghost" onClick={handleReset}>
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="contact-form" aria-label="Contact Mohd Asif">
+          {/* Honeypot field for anti-spam bots */}
+          <div style={{ display: 'none' }} aria-hidden="true">
+            <label htmlFor="website_trap">Leave this blank</label>
+            <input
+              type="text"
+              id="website_trap"
+              name="website_trap"
+              value={formData.website_trap}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
+          <div className="form-grid">
+            <div className="form-field">
+              <label htmlFor="contact_name" className="field-label">
+                Your Full Name <span className="req">*</span>
+              </label>
+              <input
+                id="contact_name"
+                name="name"
+                type="text"
+                className={`field-input ${errors.name && touched.name ? 'input-error' : ''}`}
+                placeholder="e.g. Sarah Jenkins"
+                value={formData.name}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.name && touched.name)}
+                aria-describedby={errors.name && touched.name ? 'name-error' : undefined}
+                required
+              />
+              {errors.name && touched.name && (
+                <span id="name-error" className="error-text" role="alert">
+                  <AlertCircle size={13} /> {errors.name}
+                </span>
+              )}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact_email" className="field-label">
+                Professional Email Address <span className="req">*</span>
+              </label>
+              <input
+                id="contact_email"
+                name="email"
+                type="email"
+                className={`field-input ${errors.email && touched.email ? 'input-error' : ''}`}
+                placeholder="e.g. s.jenkins@company.com"
+                value={formData.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.email && touched.email)}
+                aria-describedby={errors.email && touched.email ? 'email-error' : undefined}
+                required
+              />
+              {errors.email && touched.email && (
+                <span id="email-error" className="error-text" role="alert">
+                  <AlertCircle size={13} /> {errors.email}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="contact_subject" className="field-label">
+              Inquiry Subject <span className="req">*</span>
+            </label>
+            <input
+              id="contact_subject"
+              name="subject"
+              type="text"
+              className={`field-input ${errors.subject && touched.subject ? 'input-error' : ''}`}
+              placeholder="e.g. Senior IT Support / Infrastructure Engineering Opportunity"
+              value={formData.subject}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.subject && touched.subject)}
+              aria-describedby={errors.subject && touched.subject ? 'subject-error' : undefined}
+              required
+            />
+            {errors.subject && touched.subject && (
+              <span id="subject-error" className="error-text" role="alert">
+                <AlertCircle size={13} /> {errors.subject}
+              </span>
+            )}
+          </div>
+
+          <div className="form-field">
+            <div className="field-label-row">
+              <label htmlFor="contact_message" className="field-label">
+                Detailed Message <span className="req">*</span>
+              </label>
+              <span className="char-count">{formData.message.length} characters</span>
+            </div>
+            <textarea
+              id="contact_message"
+              name="message"
+              rows={5}
+              className={`field-textarea ${errors.message && touched.message ? 'input-error' : ''}`}
+              placeholder="Provide context regarding the role, technical scope, or collaboration inquiry..."
+              value={formData.message}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              aria-invalid={Boolean(errors.message && touched.message)}
+              aria-describedby={errors.message && touched.message ? 'message-error' : undefined}
+              required
+            />
+            {errors.message && touched.message && (
+              <span id="message-error" className="error-text" role="alert">
+                <AlertCircle size={13} /> {errors.message}
+              </span>
+            )}
+          </div>
+
+          {status === 'error' && statusMessage && (
+            <div className="form-error-banner" role="alert">
+              <AlertCircle size={16} />
+              <span>{statusMessage}</span>
+            </div>
+          )}
+
+          <div className="form-actions">
+            <button
+              type="submit"
+              className="button button-primary submit-btn"
+              disabled={status === 'submitting'}
+            >
+              {status === 'submitting' ? (
+                <span>Validating &amp; Preparing...</span>
+              ) : (
+                <>
+                  <span>Dispatch Inquiry</span>
+                  <Send size={15} />
+                </>
+              )}
+            </button>
+            <span className="form-privacy-note">
+              No telemetry, tracking pixels, or third-party cookies used.
+            </span>
+          </div>
+        </form>
+      )}
+    </div>
+  )
+}

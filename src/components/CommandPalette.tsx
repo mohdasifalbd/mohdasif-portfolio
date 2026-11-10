@@ -1,0 +1,441 @@
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Search,
+  X,
+  FileText,
+  Terminal,
+  Compass,
+  Moon,
+  Sun,
+  Mail,
+  Copy,
+  Check,
+  ShieldCheck,
+  Network,
+  Cpu,
+  Layers,
+  Award,
+  BookOpen,
+  ArrowRight,
+} from 'lucide-react';
+import { siteMeta } from '../data/site';
+
+interface CommandItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  category: 'Navigation' | 'Actions' | 'Architecture' | 'Case Studies' | 'Competencies';
+  icon: React.ReactNode;
+  action: () => void;
+  keywords?: string[];
+}
+
+interface CommandPaletteProps {
+  isOpen: boolean;
+  onClose: () => void;
+  theme: 'dark' | 'light';
+  toggleTheme: () => void;
+}
+
+export const CommandPalette: React.FC<CommandPaletteProps> = ({
+  isOpen,
+  onClose,
+  theme,
+  toggleTheme,
+}) => {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Focus input on open
+  useEffect(() => {
+    if (isOpen) {
+      setQuery('');
+      setSelectedIndex(0);
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 50);
+    }
+  }, [isOpen]);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(siteMeta.emailPlaceholder);
+    setCopiedEmail(true);
+    setTimeout(() => {
+      setCopiedEmail(false);
+      onClose();
+    }, 1200);
+  };
+
+  const commands: CommandItem[] = useMemo(() => [
+    // Navigation
+    {
+      id: 'nav-home',
+      title: 'Home',
+      subtitle: 'Executive overview, terminal, telemetry & infrastructure models',
+      category: 'Navigation',
+      icon: <Compass className="w-4 h-4 text-blue-400" />,
+      action: () => { navigate('/'); onClose(); },
+      keywords: ['start', 'main', 'landing', 'root'],
+    },
+    {
+      id: 'nav-journey',
+      title: 'Professional Journey & Incident RCA',
+      subtitle: 'Enterprise career timeline and anonymized Tier 2/3 RCA case studies',
+      category: 'Navigation',
+      icon: <Layers className="w-4 h-4 text-emerald-400" />,
+      action: () => { navigate('/journey'); onClose(); },
+      keywords: ['career', 'experience', 'incidents', 'timeline', 'rca'],
+    },
+    {
+      id: 'nav-skills',
+      title: 'Technical Skills & Ecosystem',
+      subtitle: 'Categorized IT infrastructure matrices, architecture diagrams & tools',
+      category: 'Navigation',
+      icon: <Cpu className="w-4 h-4 text-cyan-400" />,
+      action: () => { navigate('/skills'); onClose(); },
+      keywords: ['technologies', 'tools', 'active directory', 'windows', 'm365', 'powershell', 'diagrams'],
+    },
+    {
+      id: 'nav-achievements',
+      title: 'Achievements & Certifications',
+      subtitle: 'Verified credentials, operational milestones and technical recognitions',
+      category: 'Navigation',
+      icon: <Award className="w-4 h-4 text-amber-400" />,
+      action: () => { navigate('/achievements'); onClose(); },
+      keywords: ['certifications', 'awards', 'milestones', 'credentials'],
+    },
+    {
+      id: 'nav-blog',
+      title: 'Engineering Knowledge Hub',
+      subtitle: 'Technical runbooks, deep-dives, SOPs and copyable PowerShell scripts',
+      category: 'Navigation',
+      icon: <BookOpen className="w-4 h-4 text-indigo-400" />,
+      action: () => { navigate('/blog'); onClose(); },
+      keywords: ['articles', 'guides', 'runbooks', 'posts', 'tutorials'],
+    },
+    {
+      id: 'nav-resume',
+      title: 'Verified Resume',
+      subtitle: 'Executive summary, download options and operational achievements',
+      category: 'Navigation',
+      icon: <FileText className="w-4 h-4 text-sky-400" />,
+      action: () => { navigate('/resume'); onClose(); },
+      keywords: ['cv', 'curriculum', 'pdf', 'profile'],
+    },
+    {
+      id: 'nav-contact',
+      title: 'Contact & Secure Outreach',
+      subtitle: 'Direct professional channels, PGP public key and meeting protocol',
+      category: 'Navigation',
+      icon: <Mail className="w-4 h-4 text-rose-400" />,
+      action: () => { navigate('/contact'); onClose(); },
+      keywords: ['email', 'linkedin', 'location', 'message', 'inquiry'],
+    },
+
+    // Actions
+    {
+      id: 'action-theme',
+      title: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
+      subtitle: `Toggle the portfolio visual theme to ${theme === 'dark' ? 'Clean Enterprise Light' : 'High-Contrast Navy Dark'}`,
+      category: 'Actions',
+      icon: theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />,
+      action: () => { toggleTheme(); onClose(); },
+      keywords: ['theme', 'dark', 'light', 'mode', 'color'],
+    },
+    {
+      id: 'action-copy-email',
+      title: copiedEmail ? 'Email Copied to Clipboard!' : `Copy Email (${siteMeta.emailPlaceholder})`,
+      subtitle: 'Copy direct professional email address without launching mail client',
+      category: 'Actions',
+      icon: copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-blue-400" />,
+      action: copyEmail,
+      keywords: ['copy', 'email', 'contact', 'address'],
+    },
+    {
+      id: 'action-download-resume',
+      title: 'Download Executive Resume (PDF)',
+      subtitle: 'Download the verified senior IT infrastructure engineering resume',
+      category: 'Actions',
+      icon: <FileText className="w-4 h-4 text-cyan-400" />,
+      action: () => {
+        window.open('/resume', '_blank');
+        onClose();
+      },
+      keywords: ['download', 'resume', 'pdf', 'print'],
+    },
+    {
+      id: 'action-terminal',
+      title: 'Open Interactive PowerShell Terminal',
+      subtitle: 'Launch and scroll to the simulated enterprise administrative console',
+      category: 'Actions',
+      icon: <Terminal className="w-4 h-4 text-amber-400" />,
+      action: () => {
+        navigate('/');
+        setTimeout(() => {
+          const el = document.getElementById('powershell-terminal-section');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            const input = document.querySelector<HTMLInputElement>('.terminal-input');
+            input?.focus();
+          }
+        }, 150);
+        onClose();
+      },
+      keywords: ['terminal', 'cli', 'powershell', 'console', 'commands', 'audit'],
+    },
+
+    // Architecture Diagrams
+    {
+      id: 'diag-hybrid-ad',
+      title: 'Architecture: Hybrid Active Directory & Entra Connect',
+      subtitle: 'Multi-site forest synchronization, Kerberos auth and writeback topology',
+      category: 'Architecture',
+      icon: <Network className="w-4 h-4 text-blue-400" />,
+      action: () => {
+        navigate('/skills');
+        setTimeout(() => {
+          const el = document.getElementById('architecture-diagrams-section');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+        onClose();
+      },
+      keywords: ['active directory', 'hybrid', 'entra', 'kerberos', 'architecture', 'forest'],
+    },
+    {
+      id: 'diag-m365-security',
+      title: 'Architecture: M365 Zero-Trust Security Perimeter',
+      subtitle: 'Conditional Access, Defender for Endpoint & Exchange Online Protection',
+      category: 'Architecture',
+      icon: <ShieldCheck className="w-4 h-4 text-emerald-400" />,
+      action: () => {
+        navigate('/skills');
+        setTimeout(() => {
+          const el = document.getElementById('architecture-diagrams-section');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+        onClose();
+      },
+      keywords: ['m365', 'zero trust', 'defender', 'conditional access', 'exchange'],
+    },
+
+    // Case Studies
+    {
+      id: 'cs-kerberos',
+      title: 'Incident RCA: Multi-Domain Kerberos Clock Skew',
+      subtitle: 'Domain authentication failure across 140+ workstations after NTP drift',
+      category: 'Case Studies',
+      icon: <Layers className="w-4 h-4 text-rose-400" />,
+      action: () => {
+        navigate('/journey');
+        setTimeout(() => {
+          const el = document.getElementById('incident-case-studies-section');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+        onClose();
+      },
+      keywords: ['kerberos', 'clock skew', 'ntp', 'domain controller', 'event 5722'],
+    },
+    {
+      id: 'cs-dhcp',
+      title: 'Incident RCA: Factory Floor DHCP Scope Exhaustion',
+      subtitle: 'Rogue AP leak causing critical CMM machine connectivity dropouts',
+      category: 'Case Studies',
+      icon: <Layers className="w-4 h-4 text-amber-400" />,
+      action: () => {
+        navigate('/journey');
+        setTimeout(() => {
+          const el = document.getElementById('incident-case-studies-section');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+        onClose();
+      },
+      keywords: ['dhcp', 'exhaustion', 'cmm', 'factory', 'rogue ap', 'mac reservation'],
+    },
+  ], [navigate, onClose, theme, toggleTheme, copiedEmail]);
+
+  // Filter commands
+  const filteredCommands = useMemo(() => {
+    if (!query.trim()) return commands;
+    const q = query.toLowerCase().trim();
+    return commands.filter((cmd) => {
+      const matchTitle = cmd.title.toLowerCase().includes(q);
+      const matchSubtitle = cmd.subtitle?.toLowerCase().includes(q) ?? false;
+      const matchCategory = cmd.category.toLowerCase().includes(q);
+      const matchKeywords = cmd.keywords?.some((k) => k.toLowerCase().includes(q)) ?? false;
+      return matchTitle || matchSubtitle || matchCategory || matchKeywords;
+    });
+  }, [commands, query]);
+
+  // Handle keyboard navigation inside palette
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isOpen) return;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedIndex((prev) => (prev + 1) % (filteredCommands.length || 1));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedIndex((prev) => (prev - 1 + filteredCommands.length) % (filteredCommands.length || 1));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredCommands[selectedIndex]) {
+          filteredCommands[selectedIndex].action();
+        }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, filteredCommands, selectedIndex, onClose]);
+
+  // Reset selected index when query changes
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [query]);
+
+  // Scroll active item into view
+  useEffect(() => {
+    if (listRef.current) {
+      const activeEl = listRef.current.querySelector('[data-active="true"]');
+      if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+        activeEl.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }, [selectedIndex]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Executive Command Palette"
+    >
+      <div
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-700/60 bg-[#0c1322] text-slate-100 shadow-2xl shadow-blue-950/40"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Search Input Bar */}
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800 bg-[#090e1b]/90">
+          <Search className="w-5 h-5 text-blue-400 shrink-0" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search commands, runbooks, architecture diagrams, or jump to page..."
+            className="w-full bg-transparent text-sm sm:text-base text-slate-100 placeholder-slate-400 focus:outline-none"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="text-slate-400 hover:text-slate-200 p-1 rounded-md transition-colors"
+              aria-label="Clear search"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          ) : (
+            <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono tracking-wider font-semibold text-slate-400 bg-slate-800/80 rounded border border-slate-700">
+              ESC
+            </kbd>
+          )}
+        </div>
+
+        {/* Results List */}
+        <div
+          ref={listRef}
+          className="max-h-[60vh] sm:max-h-[420px] overflow-y-auto p-2 divide-y divide-slate-800/40"
+        >
+          {filteredCommands.length === 0 ? (
+            <div className="px-6 py-12 text-center text-slate-400">
+              <Search className="w-8 h-8 mx-auto text-slate-600 mb-2 stroke-1" />
+              <p className="text-sm font-medium text-slate-300">No matching enterprise resources found</p>
+              <p className="text-xs text-slate-500 mt-1">Try querying "AD", "Kerberos", "PowerShell", "Theme", or "Resume"</p>
+            </div>
+          ) : (
+            filteredCommands.map((cmd, idx) => {
+              const isSelected = idx === selectedIndex;
+              return (
+                <div
+                  key={cmd.id}
+                  data-active={isSelected}
+                  onClick={cmd.action}
+                  onMouseEnter={() => setSelectedIndex(idx)}
+                  className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all ${
+                    isSelected
+                      ? 'bg-blue-600/20 text-white border border-blue-500/30'
+                      : 'text-slate-300 hover:bg-slate-800/50 border border-transparent'
+                  }`}
+                >
+                  <div
+                    className={`p-2 rounded-lg shrink-0 mt-0.5 ${
+                      isSelected ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800/80 text-slate-300'
+                    }`}
+                  >
+                    {cmd.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-sm tracking-wide truncate text-slate-100">
+                        {cmd.title}
+                      </span>
+                      <span
+                        className={`text-[10px] uppercase font-mono px-2 py-0.5 rounded shrink-0 font-medium ${
+                          cmd.category === 'Navigation'
+                            ? 'bg-blue-900/40 text-blue-300 border border-blue-800/50'
+                            : cmd.category === 'Actions'
+                            ? 'bg-amber-900/40 text-amber-300 border border-amber-800/50'
+                            : cmd.category === 'Architecture'
+                            ? 'bg-cyan-900/40 text-cyan-300 border border-cyan-800/50'
+                            : 'bg-emerald-900/40 text-emerald-300 border border-emerald-800/50'
+                        }`}
+                      >
+                        {cmd.category}
+                      </span>
+                    </div>
+                    {cmd.subtitle && (
+                      <p className="text-xs text-slate-400 truncate mt-0.5">
+                        {cmd.subtitle}
+                      </p>
+                    )}
+                  </div>
+                  {isSelected && (
+                    <ArrowRight className="w-4 h-4 text-blue-400 shrink-0 self-center hidden sm:block animate-pulse" />
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Footer shortcuts hint */}
+        <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-800 bg-[#090e1b] text-[11px] text-slate-400 font-mono">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">↑</kbd>
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">↓</kbd>
+              <span className="ml-1 text-slate-400">Navigate</span>
+            </span>
+            <span className="flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">↵</kbd>
+              <span className="ml-1 text-slate-400">Execute</span>
+            </span>
+          </div>
+          <span className="text-slate-400 hidden sm:inline">Ctrl+K / Cmd+K</span>
+        </div>
+      </div>
+    </div>
+  );
+};
