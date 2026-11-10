@@ -41,6 +41,24 @@ describe('Private Admin CMS Suite', () => {
     })
   })
 
+  it('strictly rejects the deprecated simple password admin', async () => {
+    render(
+      <MemoryRouter initialEntries={['/admin/login']}>
+        <App />
+      </MemoryRouter>
+    )
+
+    const passwordInput = screen.getByPlaceholderText(/Enter administrator password/i)
+    const submitBtn = screen.getByRole('button', { name: /Authenticate Session/i })
+
+    fireEvent.change(passwordInput, { target: { value: 'admin' } })
+    fireEvent.click(submitBtn)
+
+    await waitFor(() => {
+      expect(screen.getByText(/Invalid administrator credentials/i)).toBeInTheDocument()
+    })
+  })
+
   it('successfully logs in with valid password and renders Admin Dashboard', async () => {
     render(
       <MemoryRouter initialEntries={['/admin/login']}>

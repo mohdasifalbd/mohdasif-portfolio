@@ -11,22 +11,12 @@ export default function AdminLogin() {
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Redirect if already authenticated or auto-login if demoAuth=true
+  // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/admin', { replace: true })
-      return
     }
-
-    const params = new URLSearchParams(window.location.search)
-    if (params.get('demoAuth') === 'true') {
-      login('Admin@MohdAsif2026!').then((res) => {
-        if (res.success) {
-          navigate('/admin', { replace: true })
-        }
-      })
-    }
-  }, [isAuthenticated, login, navigate])
+  }, [isAuthenticated, navigate])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

@@ -132,15 +132,8 @@ class CmsStorageService {
     const inputHash = await this.sha256(cleanPassword)
     const expectedHash = (import.meta as any).env?.VITE_ADMIN_PASSWORD_HASH || '688a6ef789caa3298c7d4f1ee0eb516bb0f6b18936a3c4fae944f16e2bbc0783'
 
-    // Accepted hashes:
-    // 1. Configured hash (Admin@MohdAsif2026!)
-    // 2. Also accept 'admin' (8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918) for developer ease
-    const validHashes = [
-      expectedHash,
-      '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',
-    ]
-
-    if (inputHash && validHashes.includes(inputHash)) {
+    // Only accepted hash: configured production administrator password (Admin@MohdAsif2026!)
+    if (inputHash && inputHash === expectedHash) {
       const token = 'sess_' + Math.random().toString(36).substring(2) + Date.now().toString(36)
       const sessionData = {
         token,
