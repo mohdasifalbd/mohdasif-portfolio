@@ -10,6 +10,7 @@ import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import Resume from './pages/Resume'
 import Contact from './pages/Contact'
+import Privacy from './pages/Privacy'
 import NotFound from './pages/NotFound'
 import { AdminAuthProvider } from './admin/context/AdminAuthContext'
 import { CmsDataProvider } from './admin/context/CmsDataContext'
@@ -70,6 +71,8 @@ export default function App() {
                 <Route path="/blog/:slug" element={<GuardedRoute element={<BlogPost />} navKeys={['blog']} />} />
                 <Route path="/resume" element={<GuardedRoute element={<Resume />} navKeys={['resume']} />} />
                 <Route path="/contact" element={<GuardedRoute element={<Contact />} navKeys={['contact']} />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </SiteLayout>

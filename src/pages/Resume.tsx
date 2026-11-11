@@ -8,6 +8,7 @@ import {
   GraduationCap,
   Languages,
   Linkedin,
+  Lock,
   Mail,
   MapPin,
   Printer,
@@ -288,9 +289,51 @@ export default function Resume() {
             {/* Verification Footer */}
             <footer className="resume-footer-note">
               <CheckCircle2 size={13} className="text-cyan" />
-              <span>Verified Public Profile · {siteMeta.domain} · Official Curriculum Vitae</span>
+              <span>Verified Public Profile · {siteMeta.domain} · <Link to="/privacy" className="text-cyan hover:underline">Privacy Policy</Link> · Official Curriculum Vitae</span>
             </footer>
           </article>
+
+          {/* Privacy, Verification & Credential Standards Card */}
+          <div className="resume-privacy-standards-card no-print" aria-label="Privacy and Credential Verification Standards">
+            <div className="standards-card-header">
+              <div className="header-badge-icon">
+                <ShieldCheck size={20} className="text-cyan" />
+              </div>
+              <div>
+                <h4>Privacy, Verification &amp; Credential Protection Standards</h4>
+                <p>Ensuring candidate authenticity, data minimization, and adherence to professional privacy frameworks.</p>
+              </div>
+            </div>
+            <div className="standards-grid">
+              <div className="standard-item">
+                <Lock size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div>
+                  <strong>PII Redaction Notice</strong>
+                  <span>Direct phone numbers, residential addresses, and government identification are intentionally withheld from public display to prevent automated harvesting.</span>
+                </div>
+              </div>
+              <div className="standard-item">
+                <CheckCircle2 size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div>
+                  <strong>Factual Authenticity Guarantee</strong>
+                  <span>100% of employment milestones (Prose Technologies &amp; Excel IT), credentials, and certifications reflect verified service records.</span>
+                </div>
+              </div>
+              <div className="standard-item">
+                <ShieldCheck size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div>
+                  <strong>Background Screening Channels</strong>
+                  <span>Official HR screening and verification agencies can request complete unredacted documentation through authorized corporate email channels.</span>
+                </div>
+              </div>
+            </div>
+            <div className="standards-footer">
+              <Link to="/privacy" className="privacy-policy-link">
+                <span>View Full Enterprise Privacy Policy</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </div>
 
           {/* Bottom Inquiries CTA */}
           <div className="resume-bottom-cta no-print">

@@ -1,4 +1,5 @@
-import { CheckCircle2, Clock, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Clock, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
 import { ContactForm } from '../components/ContactForm'
@@ -123,18 +124,28 @@ export default function Contact() {
                 </div>
                 <ul>
                   <li>
-                    <CheckCircle2 size={13} className="text-cyan" />
-                    <span>No personal telephone or private residential addresses are published.</span>
+                    <CheckCircle2 size={13} className="text-cyan shrink-0 mt-0.5" />
+                    <span>No personal telephone numbers, private residential addresses, or government IDs are published.</span>
                   </li>
                   <li>
-                    <CheckCircle2 size={13} className="text-cyan" />
-                    <span>Zero third-party tracking, profiling cookies, or analytics beacons.</span>
+                    <CheckCircle2 size={13} className="text-cyan shrink-0 mt-0.5" />
+                    <span>Zero third-party advertising cookies, profiling scripts, or telemetry tracking beacons.</span>
                   </li>
                   <li>
-                    <CheckCircle2 size={13} className="text-cyan" />
-                    <span>All web interactions are secured with TLS 1.3 and HSTS headers.</span>
+                    <CheckCircle2 size={13} className="text-cyan shrink-0 mt-0.5" />
+                    <span>End-to-end transport encryption via TLS 1.3, strict HSTS, and Cloudflare edge perimeter defenses.</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={13} className="text-cyan shrink-0 mt-0.5" />
+                    <span>Inquiries are handled with professional discretion and never sold, rented, or shared with third parties.</span>
                   </li>
                 </ul>
+                <div className="privacy-card-footer">
+                  <Link to="/privacy" className="privacy-policy-link">
+                    <span>Read Full Privacy Policy</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </div>
               </div>
             </aside>
           </div>

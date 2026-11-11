@@ -262,6 +262,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                   {isNavKeyEnabled('blog') && <li><Link to="/blog">Technical Notes</Link></li>}
                   {isNavKeyEnabled('resume') && <li><Link to="/resume">Resume &amp; CV</Link></li>}
                   {isNavKeyEnabled('contact') && <li><Link to="/contact">Get in Touch</Link></li>}
+                  <li><Link to="/privacy">Privacy Policy</Link></li>
                 </ul>
               </div>
 
@@ -301,6 +302,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
             <div className="footer-legal">
               <span>© {new Date().getFullYear()} Mohd Asif. All rights reserved.</span>
+              <span className="sep">·</span>
+              <Link to="/privacy" className="footer-legal-link">Privacy Policy</Link>
               <span className="sep">·</span>
               <span className="domain-label">mohdasif.co.in</span>
             </div>
