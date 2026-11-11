@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import type { AdminUser } from '../types'
 import { cmsStorage } from '../services/cmsStorageService'
 
@@ -6,29 +6,48 @@ interface AdminAuthContextType {
   user: AdminUser | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (password: string) => Promise<{ success: boolean; error?: string }>
+  login: (assertionToken?: string) => Promise<{ success: boolean; error?: string }>
   logout: () => void
+  checkSession: () => Promise<void>
 }
 
 const AdminAuthContext = createContext<AdminAuthContextType | undefined>(undefined)
 
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<AdminUser | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [user, setUser] = useState<AdminUser | null>(() => cmsStorage.getCurrentUser())
+  const [isLoading, setIsLoading] = useState(false)
 
-  useEffect(() => {
-    const activeUser = cmsStorage.getCurrentUser()
-    setUser(activeUser)
-    setIsLoading(false)
+  const checkSession = useCallback(async () => {
+    try {
+      const res = await cmsStorage.checkSession()
+      if (res.authenticated && res.user) {
+        setUser(res.user)
+      } else {
+        setUser(cmsStorage.getCurrentUser())
+      }
+    } catch {
+      setUser(cmsStorage.getCurrentUser())
+    } finally {
+      setIsLoading(false)
+    }
   }, [])
 
-  const login = async (password: string) => {
-    const result = await cmsStorage.login(password)
-    if (result.success && result.user) {
-      setUser(result.user)
-      return { success: true }
+  useEffect(() => {
+    checkSession()
+  }, [checkSession])
+
+  const login = async (assertionToken?: string) => {
+    setIsLoading(true)
+    try {
+      const result = await cmsStorage.login(assertionToken)
+      if (result.success && result.user) {
+        setUser(result.user)
+        return { success: true }
+      }
+      return { success: false, error: result.error || 'Authentication failed' }
+    } finally {
+      setIsLoading(false)
     }
-    return { success: false, error: result.error || 'Authentication failed' }
   }
 
   const logout = () => {
@@ -44,6 +63,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         isLoading,
         login,
         logout,
+        checkSession,
       }}
     >
       {children}

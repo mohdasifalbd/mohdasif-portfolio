@@ -6,15 +6,6 @@ interface Env {
   DB?: D1Database
 }
 
-interface D1Database {
-  prepare: (query: string) => D1PreparedStatement
-}
-
-interface D1PreparedStatement {
-  bind: (...values: unknown[]) => D1PreparedStatement
-  all: <T = unknown>() => Promise<{ results?: T[] }>
-}
-
 interface PublicSectionRow {
   id: string
   section_key: string
@@ -26,22 +17,44 @@ interface PublicSectionRow {
   updated_at: string
 }
 
+interface NavRow {
+  id: string
+  nav_key: string
+  label: string
+  path: string
+  description: string
+  display_order: number
+  is_enabled: number
+  publication_status: string
+}
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context
 
   try {
-    // If Cloudflare D1 is bound, attempt to read live synchronized sections
+    // If Cloudflare D1 is bound, attempt to read live synchronized sections & navigation
     if (env.DB) {
       try {
-        const stmt = env.DB.prepare(
+        const secStmt = env.DB.prepare(
           `SELECT id, section_key, title, description, category, display_order, published_content_json, updated_at
            FROM public_sections
            WHERE is_enabled = 1 AND publication_status = 'published'
            ORDER BY display_order ASC`
         )
-        const { results } = await stmt.all<PublicSectionRow>()
-        if (results && results.length > 0) {
-          const approvedSections = results.map((row) => ({
+        const navStmt = env.DB.prepare(
+          `SELECT id, nav_key, label, path, description, display_order, is_enabled, publication_status
+           FROM public_nav_items
+           WHERE is_enabled = 1 AND publication_status = 'published'
+           ORDER BY display_order ASC`
+        )
+
+        const [{ results: secResults }, { results: navResults }] = await Promise.all([
+          secStmt.all<PublicSectionRow>(),
+          navStmt.all<NavRow>(),
+        ])
+
+        if (secResults && secResults.length > 0) {
+          const approvedSections = secResults.map((row) => ({
             id: row.id,
             sectionKey: row.section_key,
             title: row.title,
@@ -54,11 +67,23 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             updatedAt: row.updated_at,
           }))
 
+          const approvedNav = (navResults || []).map((row) => ({
+            id: row.id,
+            key: row.nav_key,
+            label: row.label,
+            path: row.path,
+            description: row.description,
+            displayOrder: row.display_order,
+            isEnabled: true,
+            publicationStatus: 'published',
+          }))
+
           return new Response(
             JSON.stringify({
               success: true,
               data: {
                 sections: approvedSections,
+                navItems: approvedNav,
                 count: approvedSections.length,
                 version: 1,
                 publishedAt: new Date().toISOString(),
@@ -75,7 +100,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
           )
         }
       } catch (dbErr) {
-        // Prevent raw SQL/D1 error leakage to clients; fallback gracefully to verified static published baseline
         console.warn('D1 query uninitialized or failed, serving verified static baseline')
       }
     }
@@ -145,7 +169,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         },
       }
     )
-  } catch (err: unknown) {
+  } catch {
     return new Response(
       JSON.stringify({
         success: false,

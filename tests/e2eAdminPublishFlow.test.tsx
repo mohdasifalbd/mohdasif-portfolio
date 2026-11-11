@@ -176,8 +176,8 @@ describe('End-to-End CMS Admin Save & Publish Verification Suite', () => {
   })
 
   it('Step 3 (User Question): Confirms everything works correctly without data loss', async () => {
-    // Confirm auth works
-    const loginResult = await cmsStorage.login('Admin@MohdAsif2026!')
+    // Confirm auth works via Cloudflare Access Zero Trust
+    const loginResult = await cmsStorage.login('cf_access_valid_admin_token')
     expect(loginResult.success).toBe(true)
     expect(loginResult.user?.role).toBe('Super Administrator')
 

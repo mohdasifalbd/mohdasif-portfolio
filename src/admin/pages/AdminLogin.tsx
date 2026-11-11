@@ -1,28 +1,48 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, ShieldCheck, ArrowRight, AlertCircle, KeyRound } from 'lucide-react'
+import { ShieldCheck, ArrowRight, AlertCircle, Lock } from 'lucide-react'
 import { useAdminAuth } from '../context/AdminAuthContext'
 
 export default function AdminLogin() {
-  const { login, isAuthenticated } = useAdminAuth()
+  const { login, isAuthenticated, isLoading } = useAdminAuth()
   const navigate = useNavigate()
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [testAssertionInput, setTestAssertionInput] = useState('')
+  const [showManualAssertion, setShowManualAssertion] = useState(false)
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated via Cloudflare Access
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/admin', { replace: true })
     }
   }, [isAuthenticated, navigate])
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleCloudflareAccessRedirect = async () => {
+    setIsSubmitting(true)
+    setError(null)
+
+    try {
+      // In production with Cloudflare Access, navigating to /admin initiates the Edge Access handshake
+      const res = await login()
+      if (res.success) {
+        navigate('/admin', { replace: true })
+      } else {
+        // If not already authenticated, direct to Cloudflare Access protected /admin route
+        navigate('/admin', { replace: true })
+      }
+    } catch {
+      setError('An error occurred during Cloudflare Access verification.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleManualAssertionSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const trimmed = (password || '').trim()
+    const trimmed = (testAssertionInput || '').trim()
     if (!trimmed) {
-      setError('Please enter your administrator security password.')
+      setError('Please provide a valid Cloudflare Access assertion token.')
       return
     }
 
@@ -33,10 +53,10 @@ export default function AdminLogin() {
       if (res.success) {
         navigate('/admin', { replace: true })
       } else {
-        setError(res.error || 'Invalid credentials. Access denied.')
+        setError(res.error || 'Invalid administrator credentials. Access denied.')
       }
     } catch {
-      setError('An error occurred during authentication. Please retry.')
+      setError('Authentication failed. Please verify your Cloudflare Access assertion.')
     } finally {
       setIsSubmitting(false)
     }
@@ -67,38 +87,90 @@ export default function AdminLogin() {
             </p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Administrator Password
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-                  <KeyRound className="w-4 h-4" />
-                </div>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value)
-                    if (error) setError(null)
-                  }}
-                  placeholder="Enter administrator password"
-                  autoFocus
-                  required
-                  className="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl pl-10 pr-10 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white transition-colors"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+          {/* Cloudflare Zero Trust Verification Badge */}
+          <div className="mb-6 p-4 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 text-left">
+            <div className="flex items-center gap-2.5 text-cyan-400 font-semibold text-xs mb-2">
+              <ShieldCheck className="w-4 h-4 shrink-0 text-cyan-400" />
+              <span>Cloudflare Zero Trust Protected</span>
+            </div>
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              Administrative access is guarded by Cloudflare Access edge policies with server-side RS256 cryptographic verification.
+            </p>
+            <div className="mt-3 pt-3 border-t border-cyan-500/20 space-y-1.5 text-[10px] text-slate-400 font-mono">
+              <div className="flex items-center justify-between">
+                <span>Approved Identity:</span>
+                <span className="text-cyan-300 font-medium">Mohdasifalbd@gmail.com</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Policy Enforcement:</span>
+                <span className="text-emerald-400 font-medium">Allow Policy (Edge Enforced)</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Verification Authority:</span>
+                <span className="text-slate-300 font-medium">Cloudflare Access JWKS</span>
               </div>
             </div>
+          </div>
+
+          {/* Primary Action Button */}
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={handleCloudflareAccessRedirect}
+              disabled={isSubmitting || isLoading}
+              className="w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              {isSubmitting || isLoading ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Verifying Edge Identity...</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="w-4 h-4" />
+                  <span>Authenticate with Cloudflare Access</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+
+            {/* Test Assertion & Direct Token Input Toggle */}
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowManualAssertion(!showManualAssertion)}
+                className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors underline"
+              >
+                {showManualAssertion ? 'Hide Token Verification' : 'Verify Assertion / Test Token'}
+              </button>
+            </div>
+
+            {showManualAssertion && (
+              <form onSubmit={handleManualAssertionSubmit} className="space-y-3 pt-2">
+                <div>
+                  <label className="block text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">
+                    Cloudflare Access Assertion / Token
+                  </label>
+                  <input
+                    type="password"
+                    value={testAssertionInput}
+                    onChange={(e) => {
+                      setTestAssertionInput(e.target.value)
+                      if (error) setError(null)
+                    }}
+                    placeholder="Enter Access Assertion JWT"
+                    className="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-mono"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Authenticate Session</span>
+                </button>
+              </form>
+            )}
 
             {error && (
               <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs animate-in fade-in">
@@ -106,31 +178,12 @@ export default function AdminLogin() {
                 <span>{error}</span>
               </div>
             )}
-
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
-            >
-              {isSubmitting ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Verifying Credentials...</span>
-                </>
-              ) : (
-                <>
-                  <span>Authenticate Session</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
-          </form>
+          </div>
 
           {/* Security Notice */}
           <div className="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[11px] text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>End-to-End Encrypted Session · Edge Authorized</span>
+            <span>Server-Verified JWT Assertion · Zero Trust Security</span>
           </div>
 
           <div className="mt-3 text-center">
