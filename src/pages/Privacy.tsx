@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, ChevronRight, ExternalLink, Globe, Lock, Mail, MapPin, Server, Shield, User } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, ChevronRight, ExternalLink, Globe, Mail, MapPin, Shield, User } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
@@ -53,450 +53,166 @@ export default function Privacy() {
       <section className="content-section" aria-label="Privacy Policy Details">
         <Container size="narrow">
           <article className="privacy-doc-card">
-            {/* 1. Introduction */}
+            {/* 1. Overview & Portfolio Scope */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">01</span>
-                <h2>Introduction</h2>
+                <h2>Overview &amp; Portfolio Scope</h2>
               </div>
-              <p>Welcome to the official portfolio website of Mohd Asif.</p>
               <p>
-                Your privacy matters. This Privacy Policy explains what information may be collected when you visit this website, how that information is used, how it is protected, and what choices are available to you.
+                Welcome to the official portfolio website of <strong>Mohd Asif</strong> (<a href="https://mohdasif.co.in" className="text-cyan hover:underline">https://mohdasif.co.in</a>).
               </p>
               <p>
-                By using this website, you acknowledge the practices described in this Privacy Policy.
+                This website is an informational professional portfolio dedicated to showcasing enterprise infrastructure engineering capabilities, technical competencies, verified career milestones, and selected technical articles. It is designed for prospective employers, collaborators, and technology peers.
+              </p>
+              <p>
+                Your privacy is respected. This platform is not an e-commerce storefront, advertising network, or data aggregation service. We do not monetize personal data or run user profiling algorithms. By browsing this website, you acknowledge the transparent data practices described in this policy.
               </p>
             </div>
 
-            {/* 2. Information We Collect */}
+            {/* 2. Information We Collect & How It Is Used */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">02</span>
-                <h2>Information We Collect</h2>
+                <h2>Information We Collect &amp; How It Is Used</h2>
               </div>
-              <p>This website may process the following categories of information:</p>
-
-              <h3 className="privacy-subheading">A. Information you voluntarily provide</h3>
               <p>
-                When you contact me through the email address or contact options published on this website, you may voluntarily provide:
+                We minimize data processing to only what is strictly necessary for professional communication and secure edge website delivery:
               </p>
               <ul className="privacy-list">
                 <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Your name.</span>
+                  <strong>Voluntarily Provided Information:</strong> When you initiate contact via the <Link to="/contact" className="text-cyan hover:underline">Contact Form</Link> or direct email, you voluntarily provide your name, email address, message contents, and any professional documents (such as job descriptions or RFPs). This information is used solely to evaluate opportunities, respond to inquiries, and conduct professional correspondence. <em>(Please avoid submitting passwords, banking credentials, or sensitive personal data.)</em>
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Your email address.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>The contents of your message.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Any other information you choose to include.</span>
-                </li>
-              </ul>
-              <div className="privacy-warning-callout">
-                <Lock size={15} className="text-amber-400 shrink-0 mt-0.5" />
-                <span>Please avoid sending passwords, financial details, or other sensitive personal information.</span>
-              </div>
-
-              <h3 className="privacy-subheading">B. Automatically processed technical information</h3>
-              <p>
-                When you visit this website, its hosting and security infrastructure may process technical information such as:
-              </p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Internet Protocol (IP) address.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Browser and device information.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Operating system.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Requested page or URL.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Date and time of requests.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Referring website information, where available.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Security and traffic-related metadata.</span>
+                  <strong>Automatically Processed Technical Telemetry:</strong> When accessing this site, standard edge network metadata is processed by our global hosting provider (Cloudflare), including Internet Protocol (IP) addresses, browser and device user-agents, operating system identifiers, requested URLs, referring headers, and request timestamps. This telemetry is processed exclusively for HTTP traffic delivery, load balancing, server error diagnostics, and DDoS mitigation.
                 </li>
               </ul>
               <p>
-                This information may be processed for website delivery, performance, troubleshooting, and security.
+                Personal information is never processed or repurpose-harvested for unsolicited marketing, automated scoring, or unrelated commercial ventures.
               </p>
             </div>
 
-            {/* 3. How We Use Information */}
+            {/* 3. Cloudflare Edge Infrastructure & Zero Trust Security */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">03</span>
-                <h2>How We Use Information</h2>
+                <h2>Cloudflare Edge Infrastructure &amp; Zero Trust Security</h2>
               </div>
-              <p>Information may be used for the following purposes:</p>
+              <p>
+                This portfolio is architected on enterprise-grade edge infrastructure provided by <strong>Cloudflare, Inc.</strong>:
+              </p>
               <ul className="privacy-list">
                 <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To operate and maintain the website.</span>
+                  <strong>Cloudflare Pages:</strong> Global static hosting and content delivery network (CDN) ensuring fast, secure edge caching worldwide.
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To respond to professional enquiries.</span>
+                  <strong>Cloudflare D1:</strong> Serverless edge database storage for portfolio content, revision histories, and administrative settings.
                 </li>
                 <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To maintain website security.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To detect suspicious requests and prevent unauthorized access.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To troubleshoot errors and improve website performance.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To maintain the administration and publication of portfolio content.</span>
-                </li>
-              </ul>
-              <p>Personal information is not intentionally collected for unrelated purposes.</p>
-            </div>
-
-            {/* 4. Hosting and Third-Party Infrastructure */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">04</span>
-                <h2>Hosting and Third-Party Infrastructure</h2>
-              </div>
-              <p>This website uses services provided by Cloudflare, including:</p>
-              <ul className="privacy-list">
-                <li>
-                  <Server size={15} className="text-cyan shrink-0 mt-1" />
-                  <span><strong>Cloudflare Pages:</strong> Website hosting and global edge delivery.</span>
-                </li>
-                <li>
-                  <Server size={15} className="text-cyan shrink-0 mt-1" />
-                  <span><strong>Cloudflare D1:</strong> Storage of portfolio content, publication information, revision records, and administrative data.</span>
-                </li>
-                <li>
-                  <Server size={15} className="text-cyan shrink-0 mt-1" />
-                  <span><strong>Cloudflare Access:</strong> Protection of restricted administrative pages and authentication of authorized administrators.</span>
+                  <strong>Cloudflare Access:</strong> Protection of the restricted administrative console (<code>/admin</code>) via Zero Trust identity verification, mandatory multi-factor authentication (MFA), and server-side JSON Web Token (JWT) audience validation.
                 </li>
               </ul>
               <p>
-                These services may process technical information, security metadata, and authentication-related information as necessary to provide their services.
-              </p>
-              <p>
-                Cloudflare operates a global network. Relevant technical metadata may therefore be processed in locations outside India, subject to the provider's applicable privacy and data-handling practices.
-              </p>
-              <p>
-                For more information, visit:{' '}
+                Cloudflare operates an international network; technical routing metadata may be processed globally subject to Cloudflare's standards. Review their comprehensive practices at{' '}
                 <a
                   href="https://www.cloudflare.com/privacypolicy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-cyan hover:underline font-mono text-xs"
+                  className="inline-flex items-center gap-1 text-cyan hover:underline"
                 >
                   <span>https://www.cloudflare.com/privacypolicy/</span>
                   <ExternalLink size={12} />
-                </a>
+                </a>.
+              </p>
+              <p>
+                <strong>Cookies &amp; Local Storage:</strong> We do not deploy third-party advertising, cross-site behavioral tracking, or analytics cookies. We use only essential security tokens (e.g., Cloudflare Access session cookies for authenticated administrators) and local storage strictly to remember your interface preferences (such as Dark/Light theme).
+              </p>
+              <p>
+                <strong>Zero-Sale Guarantee:</strong> We never sell, rent, lease, or trade personal information to data brokers or third parties. Disclosures occur only if required by applicable legal process or to defend site security against malicious attacks.
               </p>
             </div>
 
-            {/* 5. Administrative Access and Security */}
+            {/* 4. Data Rights, Retention & Security Safeguards */}
+            <div className="privacy-section">
+              <div className="privacy-section-header">
+                <span className="privacy-badge-number">04</span>
+                <h2>Data Rights, Retention &amp; Security Safeguards</h2>
+              </div>
+              <p>
+                Technical and organizational security controls are actively enforced across this portfolio:
+              </p>
+              <ul className="privacy-list">
+                <li>
+                  <strong>End-to-End Encryption:</strong> Enforced HTTPS with TLS 1.3 encryption across all public and administrative communication.
+                </li>
+                <li>
+                  <strong>Hardened Headers:</strong> Strict Content Security Policy (CSP), HTTP Strict Transport Security (HSTS), and frame-ancestors restrictions prevent eavesdropping, clickjacking, and injection vulnerabilities.
+                </li>
+                <li>
+                  <strong>Strict Privilege Separation:</strong> Administrative content mutation and publication controls are separated from public reader traffic.
+                </li>
+              </ul>
+              <p>
+                <strong>Data Retention:</strong> Inquiries remain in professional email accounts only for as long as relevant to the professional relationship. Technical telemetry logs are handled by Cloudflare per standard retention cycles.
+              </p>
+              <p>
+                <strong>Your Privacy Rights:</strong> In accordance with applicable data privacy laws, you may at any time request to inspect what personal information you have submitted, request correction of inaccurate details, or request full deletion of eligible records by sending an email to the contact address below.
+              </p>
+            </div>
+
+            {/* 5. Contact Information & Disclosures */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">05</span>
-                <h2>Administrative Access and Security</h2>
+                <h2>Contact Information &amp; Disclosures</h2>
               </div>
               <p>
-                The website includes a restricted administration area used to manage portfolio content.
+                For privacy-related questions, data requests, or compliance verification, please contact the site owner directly:
               </p>
-              <p>
-                Administrative access is protected using Cloudflare Zero Trust Access and identity-based authentication.
-              </p>
-              <p>Authentication-related information may include:</p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Administrator email identity.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Authentication events.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Session-related information.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Security and access logs.</span>
-                </li>
-              </ul>
-              <p>
-                These controls are intended to prevent unauthorized access to the website administration system.
-              </p>
-              <p>
-                The administrative area is separate from the ordinary public browsing experience.
-              </p>
-            </div>
 
-            {/* 6. Cookies and Similar Technologies */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">06</span>
-                <h2>Cookies and Similar Technologies</h2>
-              </div>
-              <p>
-                The website or its infrastructure providers may use essential cookies or similar technologies for security, authentication, and service functionality.
-              </p>
-              <p>
-                For example, Cloudflare Access may use session-related cookies when an authorized administrator accesses protected pages.
-              </p>
-              <p>
-                These technologies help maintain secure sessions and protect restricted areas.
-              </p>
-              <p>
-                You can manage cookies through your browser settings. Blocking essential cookies may affect authentication or certain website features.
-              </p>
-            </div>
-
-            {/* 7. Information Sharing */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">07</span>
-                <h2>Information Sharing</h2>
-              </div>
-              <p><strong>Personal information is not sold or rented.</strong></p>
-              <p>Information may be processed or disclosed in limited circumstances:</p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To infrastructure providers that help operate and secure the website.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>To email service providers when responding to messages.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>When required by applicable law or a valid legal request.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>When reasonably necessary to protect the website, its owner, or other users from security threats or misuse.</span>
-                </li>
-              </ul>
-              <p>
-                Third-party websites linked from this portfolio operate under their own privacy policies.
-              </p>
-            </div>
-
-            {/* 8. Data Storage and Retention */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">08</span>
-                <h2>Data Storage and Retention</h2>
-              </div>
-              <p>
-                Information is retained only for as long as reasonably necessary for its intended purpose or as required by applicable law.
-              </p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Professional enquiries may remain in the relevant email account while necessary for communication and record-keeping.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Technical and security information may be retained by infrastructure providers according to their service configurations and retention policies.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Portfolio content and administration records are stored using the website's database infrastructure.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 9. Data Security */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">09</span>
-                <h2>Data Security</h2>
-              </div>
-              <p>
-                Reasonable technical and organizational measures are used to protect information handled through this website.
-              </p>
-              <p>Security measures include:</p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>HTTPS-encrypted website connections.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Restricted administrative access.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Cloudflare Access authentication.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Server-side authorization checks.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Protected administrative API endpoints.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Separation of public and administrative functionality.</span>
-                </li>
-              </ul>
-              <p>
-                No method of internet transmission or electronic storage can guarantee absolute security.
-              </p>
-            </div>
-
-            {/* 10. Your Privacy Choices and Requests */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">10</span>
-                <h2>Your Privacy Choices and Requests</h2>
-              </div>
-              <p>Subject to applicable law, you may contact me to:</p>
-              <ul className="privacy-list">
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Ask what personal information you have provided.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Request correction of inaccurate information.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Request deletion of eligible information.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Raise concerns about the processing of your information.</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={15} className="text-cyan shrink-0 mt-1" />
-                  <span>Ask questions about this Privacy Policy.</span>
-                </li>
-              </ul>
-              <p>
-                Requests can be sent to the contact email listed below.
-              </p>
-            </div>
-
-            {/* 11. Children's Privacy */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">11</span>
-                <h2>Children's Privacy</h2>
-              </div>
-              <p>
-                This website is a professional portfolio intended for general audiences and is not specifically directed at children.
-              </p>
-              <p>
-                The website does not intentionally seek to collect personal information from children.
-              </p>
-            </div>
-
-            {/* 12. External Websites and Links */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">12</span>
-                <h2>External Websites and Links</h2>
-              </div>
-              <p>
-                This website may contain links to external services, professional platforms, social media profiles, and other websites.
-              </p>
-              <p>
-                Once you access an external website, its own privacy policy and terms apply.
-              </p>
-              <p>
-                I do not control the independent data collection practices of third-party websites.
-              </p>
-            </div>
-
-            {/* 13. Changes to This Privacy Policy */}
-            <div className="privacy-section">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">13</span>
-                <h2>Changes to This Privacy Policy</h2>
-              </div>
-              <p>
-                This Privacy Policy may be updated when website functionality, infrastructure, or data-handling practices change.
-              </p>
-              <p>
-                Any updated version will be published on this page with a revised Last Updated date.
-              </p>
-            </div>
-
-            {/* 14. Contact Information */}
-            <div className="privacy-section border-b-0 pb-0">
-              <div className="privacy-section-header">
-                <span className="privacy-badge-number">14</span>
-                <h2>Contact Information</h2>
-              </div>
-              <p>For privacy-related questions, requests, or concerns, please contact:</p>
               <div className="privacy-contact-card">
-                <div className="contact-row">
-                  <User size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div className="contact-item">
+                  <User size={16} className="text-cyan" />
                   <div>
-                    <span className="row-label">Website Owner:</span>
+                    <span className="label">WEBSITE OWNER:</span>
                     <strong>Mohd Asif</strong>
                   </div>
                 </div>
-                <div className="contact-row">
-                  <Globe size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div className="contact-item">
+                  <Globe size={16} className="text-cyan" />
                   <div>
-                    <span className="row-label">Website:</span>
-                    <a href="https://mohdasif.co.in" className="text-cyan hover:underline font-mono">https://mohdasif.co.in</a>
+                    <span className="label">WEBSITE:</span>
+                    <a href="https://mohdasif.co.in" className="text-cyan hover:underline">https://mohdasif.co.in</a>
                   </div>
                 </div>
-                <div className="contact-row">
-                  <Mail size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div className="contact-item">
+                  <Mail size={16} className="text-cyan" />
                   <div>
-                    <span className="row-label">Email:</span>
-                    <a href="mailto:Mohdasifalbd@gmail.com" className="text-cyan hover:underline font-mono">Mohdasifalbd@gmail.com</a>
+                    <span className="label">EMAIL:</span>
+                    <a href="mailto:Mohdasifalbd@gmail.com" className="text-cyan hover:underline">Mohdasifalbd@gmail.com</a>
                   </div>
                 </div>
-                <div className="contact-row">
-                  <MapPin size={15} className="text-cyan shrink-0 mt-0.5" />
+                <div className="contact-item">
+                  <MapPin size={16} className="text-cyan" />
                   <div>
-                    <span className="row-label">Location:</span>
-                    <span>Pune, Maharashtra, India</span>
+                    <span className="label">LOCATION:</span>
+                    <strong>Pune, Maharashtra, India</strong>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-                <span>© 2026 Mohd Asif. All rights reserved.</span>
-                <Link to="/contact" className="inline-flex items-center gap-1 text-cyan hover:underline font-semibold">
+              <p className="text-xs text-muted mt-4">
+                <em>External Links Note:</em> This website contains links to external platforms (such as LinkedIn, GitHub, and credential verifiers). Once navigating to an external domain, their respective terms and privacy policies govern data handling.
+              </p>
+
+              <div className="privacy-footer-action">
+                <div className="flex items-center gap-2 text-xs text-muted">
+                  <CheckCircle2 size={14} className="text-emerald" />
+                  <span>&copy; {new Date().getFullYear()} Mohd Asif. All rights reserved.</span>
+                </div>
+                <Link to="/contact" className="btn btn-primary text-xs py-2 px-4 inline-flex items-center gap-1.5">
                   <span>Send Direct Inquiry</span>
-                  <ChevronRight size={13} />
+                  <ChevronRight size={14} />
                 </Link>
               </div>
             </div>

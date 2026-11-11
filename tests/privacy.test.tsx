@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import App from '../src/App'
 
 describe('Privacy Policy Page and Route Test Suite', () => {
-  it('renders official Privacy Policy page on /privacy with all 14 sections', () => {
+  it('renders official Privacy Policy page on /privacy with 5 consolidated sections', () => {
     render(
       <MemoryRouter initialEntries={['/privacy']}>
         <App />
@@ -16,21 +16,12 @@ describe('Privacy Policy Page and Route Test Suite', () => {
     expect(screen.getAllByText('Mohd Asif').length).toBeGreaterThan(0)
     expect(screen.getByText('November 11, 2026')).toBeInTheDocument()
 
-    // 14 Core Section Headings
-    expect(screen.getByRole('heading', { level: 2, name: /Introduction/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Information We Collect/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /How We Use Information/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Hosting and Third-Party Infrastructure/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Administrative Access and Security/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Cookies and Similar Technologies/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Information Sharing/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Data Storage and Retention/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Data Security/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Your Privacy Choices and Requests/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Children's Privacy/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /External Websites and Links/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Changes to This Privacy Policy/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: /Contact Information/i })).toBeInTheDocument()
+    // 5 Consolidated Section Headings
+    expect(screen.getByRole('heading', { level: 2, name: /Overview & Portfolio Scope/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /Information We Collect & How It Is Used/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /Cloudflare Edge Infrastructure & Zero Trust Security/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /Data Rights, Retention & Security Safeguards/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /Contact Information & Disclosures/i })).toBeInTheDocument()
 
     // Key compliance terms
     expect(screen.getByText('Cloudflare Pages:')).toBeInTheDocument()
