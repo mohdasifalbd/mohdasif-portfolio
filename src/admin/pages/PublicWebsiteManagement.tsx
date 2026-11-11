@@ -1779,7 +1779,7 @@ export const PublicWebsiteManagement: React.FC = () => {
               </div>
 
               {/* Modal Actions */}
-              <div className="flex items-center justify-between pt-6 border-t border-slate-800">
+              <div className="sticky bottom-0 bg-slate-900/95 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 pt-4 pb-2 border-t border-slate-800 -mx-6 -mb-6 px-6 rounded-b-2xl z-10">
                 <div className="text-[11px] text-slate-500">
                   Role: <span className="text-cyan-400 font-semibold">{user?.role}</span>
                 </div>
