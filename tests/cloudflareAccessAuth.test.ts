@@ -242,20 +242,20 @@ describe('Cloudflare Access Zero Trust Server-Side Authentication Suite', () => 
     expect(result.error).toContain('Invalid assertion issuer')
   })
 
-  it('validates single and multi-application audience (AUD) tags correctly', async () => {
+  it('strictly enforces environment-specific audience (AUD) isolation between staging and production', async () => {
     const now = Math.floor(Date.now() / 1000)
-    const AUD_ADMIN = 'aud-tag-admin-portal-12345'
-    const AUD_API = 'aud-tag-admin-api-67890'
-    const multiAudEnv: AccessEnv = {
-      ...testEnv,
-      CF_ACCESS_AUD: `${AUD_ADMIN}, ${AUD_API}`,
-    }
+    const PROD_AUD = 'd43148b17f56f44e8515a53314eb888a59a178ceb8f59bee7b9573b60b8ac969'
+    const STAGING_AUD = '6fc1069352a1e76e722d6b256d1a1dc4cf25830ff7abbe4017155e3f99ed976c'
 
-    // Token with valid AUD matching second tag
-    const validAudJwt = await signTestJwt(
+    const prodEnv: AccessEnv = { ...testEnv, CF_ACCESS_AUD: PROD_AUD }
+    const stagingEnv: AccessEnv = { ...testEnv, CF_ACCESS_AUD: STAGING_AUD }
+    const missingAudEnv: AccessEnv = { ...testEnv, CF_ACCESS_AUD: undefined }
+
+    // Generate Production JWT
+    const prodJwt = await signTestJwt(
       {
         iss: 'https://long-violet-b58c.cloudflareaccess.com',
-        aud: AUD_API,
+        aud: PROD_AUD,
         email: 'Mohdasifalbd@gmail.com',
         exp: now + 3600,
         iat: now,
@@ -264,18 +264,11 @@ describe('Cloudflare Access Zero Trust Server-Side Authentication Suite', () => 
       TEST_KID
     )
 
-    const validReq = new Request('https://mohdasif.co.in/api/admin/auth/me', {
-      headers: { 'Cf-Access-Jwt-Assertion': validAudJwt },
-    })
-    const validRes = await verifyCloudflareAccess(validReq, multiAudEnv)
-    expect(validRes.authorized).toBe(true)
-    expect(validRes.status).toBe(200)
-
-    // Token with mismatched AUD
-    const invalidAudJwt = await signTestJwt(
+    // Generate Staging JWT
+    const stagingJwt = await signTestJwt(
       {
         iss: 'https://long-violet-b58c.cloudflareaccess.com',
-        aud: 'aud-tag-unrelated-app',
+        aud: STAGING_AUD,
         email: 'Mohdasifalbd@gmail.com',
         exp: now + 3600,
         iat: now,
@@ -284,13 +277,48 @@ describe('Cloudflare Access Zero Trust Server-Side Authentication Suite', () => 
       TEST_KID
     )
 
-    const invalidReq = new Request('https://mohdasif.co.in/api/admin/auth/me', {
-      headers: { 'Cf-Access-Jwt-Assertion': invalidAudJwt },
+    // 1. Prod JWT on Production Environment -> SUCCEEDS (200 OK)
+    const req1 = new Request('https://mohdasif.co.in/api/admin/auth/me', {
+      headers: { 'Cf-Access-Jwt-Assertion': prodJwt },
     })
-    const invalidRes = await verifyCloudflareAccess(invalidReq, multiAudEnv)
-    expect(invalidRes.authorized).toBe(false)
-    expect(invalidRes.status).toBe(401)
-    expect(invalidRes.error).toContain('Access audience (AUD) mismatch')
+    const res1 = await verifyCloudflareAccess(req1, prodEnv)
+    expect(res1.authorized).toBe(true)
+    expect(res1.status).toBe(200)
+
+    // 2. Cross-Environment Check: Staging JWT on Production Environment -> FAILS CLOSED (401)
+    const req2 = new Request('https://mohdasif.co.in/api/admin/auth/me', {
+      headers: { 'Cf-Access-Jwt-Assertion': stagingJwt },
+    })
+    const res2 = await verifyCloudflareAccess(req2, prodEnv)
+    expect(res2.authorized).toBe(false)
+    expect(res2.status).toBe(401)
+    expect(res2.error).toContain('Access audience (AUD) mismatch')
+
+    // 3. Staging JWT on Staging Environment -> SUCCEEDS (200 OK)
+    const req3 = new Request('https://staging.mohdasif-portfolio.pages.dev/api/admin/auth/me', {
+      headers: { 'Cf-Access-Jwt-Assertion': stagingJwt },
+    })
+    const res3 = await verifyCloudflareAccess(req3, stagingEnv)
+    expect(res3.authorized).toBe(true)
+    expect(res3.status).toBe(200)
+
+    // 4. Cross-Environment Check: Prod JWT on Staging Environment -> FAILS CLOSED (401)
+    const req4 = new Request('https://staging.mohdasif-portfolio.pages.dev/api/admin/auth/me', {
+      headers: { 'Cf-Access-Jwt-Assertion': prodJwt },
+    })
+    const res4 = await verifyCloudflareAccess(req4, stagingEnv)
+    expect(res4.authorized).toBe(false)
+    expect(res4.status).toBe(401)
+    expect(res4.error).toContain('Access audience (AUD) mismatch')
+
+    // 5. Missing CF_ACCESS_AUD configuration -> FAILS CLOSED (401)
+    const req5 = new Request('https://mohdasif.co.in/api/admin/auth/me', {
+      headers: { 'Cf-Access-Jwt-Assertion': prodJwt },
+    })
+    const res5 = await verifyCloudflareAccess(req5, missingAudEnv)
+    expect(res5.authorized).toBe(false)
+    expect(res5.status).toBe(401)
+    expect(res5.error).toContain('CF_ACCESS_AUD')
   })
 
   // 7. Direct Endpoint Authorization Checks (Every Protected Admin Endpoint)

@@ -255,20 +255,24 @@ export async function verifyCloudflareAccess(
     }
   }
 
-  // 5. Verify Audience (supports single or comma-separated AUDs, matching Production or Staging)
-  const PRODUCTION_AUD = 'd43148b17f56f44e8515a53314eb888a59a178ceb8f59bee7b9573b60b8ac969'
-  const STAGING_AUD = '6fc1069352a1e76e722d6b256d1a1dc4cf25830ff7abbe4017155e3f99ed976c'
-  const configuredAud = env.CF_ACCESS_AUD || `${PRODUCTION_AUD}, ${STAGING_AUD}`
-  if (configuredAud) {
-    const allowedAuds = configuredAud.split(',').map((a) => a.trim()).filter(Boolean)
-    const tokenAuds = Array.isArray(payload.aud) ? payload.aud : (payload.aud ? [payload.aud] : [])
-    const hasAudienceMatch = tokenAuds.some((a) => allowedAuds.includes(a as string))
-    if (!hasAudienceMatch) {
-      return {
-        authorized: false,
-        status: 401,
-        error: 'Unauthorized: Access audience (AUD) mismatch',
-      }
+  // 5. Enforce Strict Audience (AUD) Validation
+  // CF_ACCESS_AUD must be configured per environment (Preview vs Production).
+  // Neither environment may silently accept or fall back to the other AUD.
+  const expectedAud = env.CF_ACCESS_AUD
+  if (!expectedAud) {
+    return {
+      authorized: false,
+      status: 401,
+      error: 'Unauthorized: Access audience (CF_ACCESS_AUD) environment configuration missing',
+    }
+  }
+
+  const tokenAuds = Array.isArray(payload.aud) ? payload.aud : (payload.aud ? [payload.aud] : [])
+  if (!tokenAuds.includes(expectedAud.trim())) {
+    return {
+      authorized: false,
+      status: 401,
+      error: 'Unauthorized: Access audience (AUD) mismatch',
     }
   }
 
