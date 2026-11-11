@@ -1433,11 +1433,13 @@ class CmsStorageService {
       '/': { priority: '1.0', changefreq: 'weekly', keys: ['home'] },
       '/about': { priority: '0.8', changefreq: 'monthly', keys: ['about', 'education'] },
       '/journey': { priority: '0.8', changefreq: 'monthly', keys: ['journey', 'experience'] },
-      '/skills': { priority: '0.9', changefreq: 'monthly', keys: ['skills', 'projects'] },
+      '/skills': { priority: '0.9', changefreq: 'monthly', keys: ['skills'] },
+      '/projects': { priority: '0.8', changefreq: 'monthly', keys: ['projects', 'skills'] },
       '/achievements': { priority: '0.7', changefreq: 'monthly', keys: ['achievements', 'certifications'] },
       '/blog': { priority: '0.8', changefreq: 'weekly', keys: ['blog'] },
       '/resume': { priority: '0.8', changefreq: 'monthly', keys: ['resume'] },
       '/contact': { priority: '0.7', changefreq: 'monthly', keys: ['contact'] },
+      '/privacy': { priority: '0.3', changefreq: 'yearly', keys: ['home'] },
     }
 
     const enabledUrls = Object.entries(routeConfig).filter(([, cfg]) => {

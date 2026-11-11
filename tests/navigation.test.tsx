@@ -23,7 +23,7 @@ describe('Portfolio Navigation and Route Tests', () => {
     expect(screen.getByText('Hello, I’m')).toBeInTheDocument()
     expect(screen.getByText('Mohd Asif.')).toBeInTheDocument()
 
-    // Check main navigation links exist
+    // Check 7 primary canonical navigation links exist
     const nav = screen.getByRole('navigation', { name: 'Main Navigation' })
     expect(nav).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Home' })).toBeInTheDocument()
@@ -31,7 +31,6 @@ describe('Portfolio Navigation and Route Tests', () => {
     expect(within(nav).getByRole('link', { name: 'Journey' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Skills' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Achievements' })).toBeInTheDocument()
-    expect(within(nav).getByRole('link', { name: 'Blog' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Resume' })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Contact' })).toBeInTheDocument()
   })
@@ -68,14 +67,41 @@ describe('Portfolio Navigation and Route Tests', () => {
     expect(screen.getByText('Active Directory & Group Policy')).toBeInTheDocument()
   })
 
-  it('redirects /projects to /skills route seamlessly', () => {
+  it('renders dedicated Projects page with Applied Technical Runbooks and Simulation Scenarios', () => {
     render(
       <MemoryRouter initialEntries={['/projects']}>
         <App />
       </MemoryRouter>
     )
-    expect(screen.getByRole('heading', { level: 1, name: /Technical Skills/i })).toBeInTheDocument()
-    expect(screen.getByText('IT Support & Troubleshooting')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /Technical Runbooks & Simulations/i })).toBeInTheDocument()
+    expect(screen.getByText(/Transparent Technical Runbooks & Simulation Scenarios/i)).toBeInTheDocument()
+    expect(screen.getByText(/APPLIED TECHNICAL RUNBOOKS \/ SIMULATION SCENARIOS/i)).toBeInTheDocument()
+  })
+
+  it('redirects legacy alias routes (/experience, /certifications, /education) to canonical pages', () => {
+    const { unmount: unmount1 } = render(
+      <MemoryRouter initialEntries={['/experience']}>
+        <App />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { level: 1, name: /Professional Journey/i })).toBeInTheDocument()
+    unmount1()
+
+    const { unmount: unmount2 } = render(
+      <MemoryRouter initialEntries={['/certifications']}>
+        <App />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { level: 1, name: /Achievements & Certifications/i })).toBeInTheDocument()
+    unmount2()
+
+    const { unmount: unmount3 } = render(
+      <MemoryRouter initialEntries={['/education']}>
+        <App />
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { level: 1, name: /About Mohd Asif/i })).toBeInTheDocument()
+    unmount3()
   })
 
   it('renders Achievements page correctly when navigating to /achievements', () => {

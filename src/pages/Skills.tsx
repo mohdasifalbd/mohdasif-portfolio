@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { CheckSquare, Cloud, Cpu, Info, Laptop, Mail, Network, Server, Terminal, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, CheckSquare, Cloud, Cpu, Info, Laptop, Layers, Mail, Network, Server, Terminal, Users } from 'lucide-react'
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
 import { TechEcosystem } from '../components/TechEcosystem'
@@ -164,6 +165,27 @@ export default function Skills() {
       <section className="content-section surface-band" aria-label="Enterprise Technology Ecosystem">
         <Container size="default">
           <TechEcosystem />
+        </Container>
+      </section>
+
+      {/* Applied Technical Runbooks Section Callout */}
+      <section className="content-section" aria-label="Applied Technical Runbooks Callout" id="runbooks">
+        <Container size="default">
+          <div className="card" style={{ padding: '2rem', background: 'var(--surface2)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
+            <div>
+              <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                <Layers size={14} className="text-cyan" /> APPLIED METHODOLOGY
+              </span>
+              <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem' }}>Applied Technical Runbooks &amp; Simulation Scenarios</h3>
+              <p style={{ margin: 0, color: 'var(--muted)', maxWidth: '640px', fontSize: '0.875rem' }}>
+                Explore 4 detailed Tier-2/Tier-3 root cause analysis (RCA) runbooks covering Active Directory Kerberos drift, DHCP scope exhaustion, M365 auth hardening, and BitLocker key escrow recovery.
+              </p>
+            </div>
+            <Link to="/projects" className="button button-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span>View Applied Runbooks</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
         </Container>
       </section>
     </>

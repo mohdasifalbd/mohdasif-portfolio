@@ -1,4 +1,5 @@
-import { ArrowUpRight, CheckCircle2, Clock, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Check, CheckCircle2, Clock, Copy, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
@@ -8,6 +9,7 @@ import { usePublicContent } from '../hooks/usePublicContent'
 
 export default function Contact() {
   const content = usePublicContent()
+  const [copiedEmail, setCopiedEmail] = useState(false)
   const email = content.contact?.email || content.profile?.emailPlaceholder || siteMeta.emailPlaceholder
   const linkedinDisplay =
     content.contact?.linkedinDisplay || content.profile?.linkedinDisplay || siteMeta.linkedinDisplay
@@ -15,6 +17,12 @@ export default function Contact() {
     content.contact?.linkedinUrl || content.profile?.linkedinPlaceholder || siteMeta.linkedinPlaceholder
   const location = content.contact?.location || content.profile?.location || siteMeta.location
   const availabilityNote = content.contact?.availabilityNote || 'Monitored daily for professional inquiries.'
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(email)
+    setCopiedEmail(true)
+    setTimeout(() => setCopiedEmail(false), 2000)
+  }
 
   const contactChannels = [
     {
@@ -98,14 +106,39 @@ export default function Contact() {
                       <div className="channel-info">
                         <span className="channel-label">{label}</span>
                         {href ? (
-                          <a
-                            href={href}
-                            target={href.startsWith('mailto:') ? undefined : '_blank'}
-                            rel="noopener noreferrer"
-                            className="channel-value"
-                          >
-                            {value}
-                          </a>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                            <a
+                              href={href}
+                              target={href.startsWith('mailto:') ? undefined : '_blank'}
+                              rel="noopener noreferrer"
+                              className="channel-value"
+                            >
+                              {value}
+                            </a>
+                            {label === 'Direct Email' && (
+                              <button
+                                type="button"
+                                onClick={handleCopyEmail}
+                                data-testid="contact-sidebar-copy-email-btn"
+                                aria-label="Copy direct email address from channels list"
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                  background: 'var(--surface2)',
+                                  border: '1px solid var(--line)',
+                                  color: 'var(--fg)',
+                                  padding: '2px 8px',
+                                  borderRadius: 'var(--radius-sm)',
+                                  fontSize: '0.75rem',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                {copiedEmail ? <Check size={12} className="text-emerald" /> : <Copy size={12} />}
+                                <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>
+                              </button>
+                            )}
+                          </div>
                         ) : (
                           <span className="channel-value-static">{value}</span>
                         )}

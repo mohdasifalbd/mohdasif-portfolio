@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useCmsData } from '../context/CmsDataContext'
 import { useAdminAuth } from '../context/AdminAuthContext'
+import { getAdminEnvironment } from '../utils/environment'
 
 interface AdminSidebarProps {
   isOpen: boolean
@@ -29,6 +30,7 @@ interface AdminSidebarProps {
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose }) => {
   const { activeTab, setActiveTab, hasDraftChanges, revisions, publicSections } = useCmsData()
   const { logout, user } = useAdminAuth()
+  const envInfo = getAdminEnvironment()
 
   const liveCount = publicSections.filter((s) => s.isEnabled && s.publicationStatus === 'published').length
   const totalCount = publicSections.length
@@ -105,6 +107,19 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose }) =
           >
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Environment Indicator Pill */}
+        <div className="px-4 py-2 border-b border-slate-800/70 bg-slate-950/50 flex items-center justify-between text-xs">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold">Environment</span>
+          <span
+            data-testid="admin-sidebar-env-badge"
+            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10.5px] font-mono font-bold border ${envInfo.badgeClass}`}
+            title={`Active Target: ${envInfo.label} (${envInfo.hostname})`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${envInfo.dotClass}`} />
+            <span>{envInfo.label}</span>
+          </span>
         </div>
 
         {/* Back to Public Website Link */}
@@ -210,7 +225,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose }) =
               <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
               <span>Visit Live Website</span>
             </div>
-            <span className="text-[10px] text-slate-500">mohdasif.co.in</span>
+            <span className="text-[10px] text-slate-400 font-mono truncate max-w-[120px]">{envInfo.hostname}</span>
           </a>
 
           <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between">

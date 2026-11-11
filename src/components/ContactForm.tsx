@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AlertCircle, CheckCircle2, Mail, Send, ShieldCheck } from 'lucide-react'
+import { AlertCircle, Check, CheckCircle2, Copy, Info, Mail, Send, ShieldCheck } from 'lucide-react'
 import { siteMeta } from '../data/site'
 
 interface FormState {
@@ -30,6 +30,13 @@ export function ContactForm() {
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [status, setStatus] = useState<'idle' | 'submitting' | 'ready_to_send' | 'error'>('idle')
   const [statusMessage, setStatusMessage] = useState<string>('')
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(siteMeta.emailPlaceholder)
+    setCopiedEmail(true)
+    setTimeout(() => setCopiedEmail(false), 2000)
+  }
 
   const validate = (data: FormState): FormErrors => {
     const errs: FormErrors = {}
@@ -161,6 +168,15 @@ export function ContactForm() {
               >
                 <Mail size={16} /> Open in Email Client
               </a>
+              <button
+                type="button"
+                className="button button-outline copy-email-btn"
+                onClick={handleCopyEmail}
+                aria-label="Copy direct email address"
+              >
+                {copiedEmail ? <Check size={14} className="text-emerald" /> : <Copy size={14} />}
+                <span>{copiedEmail ? 'Copied to Clipboard!' : 'Copy Email Address'}</span>
+              </button>
               <button type="button" className="button button-ghost" onClick={handleReset}>
                 Send Another Message
               </button>
@@ -291,6 +307,14 @@ export function ContactForm() {
             </div>
           )}
 
+          {/* Local Email Client Notice */}
+          <div className="form-mailto-notice" role="note" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius-md)', background: 'var(--surface2)', border: '1px solid var(--line)', fontSize: '0.8125rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
+            <Info size={16} className="text-cyan shrink-0" style={{ marginTop: '2px' }} />
+            <span>
+              Submitting this form opens your default email application with your message prepared. This website does not collect or store your form submission. Your email provider&apos;s privacy practices apply after you send the message.
+            </span>
+          </div>
+
           <div className="form-actions">
             <button
               type="submit"
@@ -305,6 +329,16 @@ export function ContactForm() {
                   <Send size={15} />
                 </>
               )}
+            </button>
+            <button
+              type="button"
+              className="button button-ghost copy-email-btn"
+              onClick={handleCopyEmail}
+              data-testid="contact-form-copy-email-btn"
+              aria-label="Copy direct email address from form"
+            >
+              {copiedEmail ? <Check size={14} className="text-emerald" /> : <Copy size={14} />}
+              <span>{copiedEmail ? 'Copied to Clipboard!' : 'Copy Email Address'}</span>
             </button>
             <span className="form-privacy-note">
               No telemetry, tracking pixels, or third-party cookies used.

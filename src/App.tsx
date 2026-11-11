@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Journey from './pages/Journey'
 import Skills from './pages/Skills'
+import Projects from './pages/Projects'
 import Achievements from './pages/Achievements'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
@@ -65,7 +66,7 @@ export default function App() {
                 <Route path="/about" element={<GuardedRoute element={<About />} navKeys={['about', 'education']} />} />
                 <Route path="/journey" element={<GuardedRoute element={<Journey />} navKeys={['journey', 'experience']} />} />
                 <Route path="/skills" element={<GuardedRoute element={<Skills />} navKeys={['skills', 'projects']} />} />
-                <Route path="/projects" element={<GuardedRoute element={<Navigate to="/skills" replace />} navKeys={['projects', 'skills']} />} />
+                <Route path="/projects" element={<GuardedRoute element={<Projects />} navKeys={['projects', 'skills']} />} />
                 <Route path="/achievements" element={<GuardedRoute element={<Achievements />} navKeys={['achievements', 'certifications']} />} />
                 <Route path="/blog" element={<GuardedRoute element={<Blog />} navKeys={['blog']} />} />
                 <Route path="/blog/:slug" element={<GuardedRoute element={<BlogPost />} navKeys={['blog']} />} />
@@ -73,6 +74,9 @@ export default function App() {
                 <Route path="/contact" element={<GuardedRoute element={<Contact />} navKeys={['contact']} />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+                <Route path="/experience" element={<Navigate to="/journey" replace />} />
+                <Route path="/certifications" element={<Navigate to="/achievements" replace />} />
+                <Route path="/education" element={<Navigate to="/about" replace />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </SiteLayout>

@@ -169,7 +169,7 @@ export default function Home() {
               </div>
               <div className="stat-node">
                 <strong>95%+ SLA</strong>
-                <span>Compliance Rate (OTRS)</span>
+                <span>Compliance Rate (OTRS, Prose Tech)</span>
               </div>
               <div className="stat-node">
                 <strong>L2 Support</strong>

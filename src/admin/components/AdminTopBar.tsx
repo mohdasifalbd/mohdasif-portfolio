@@ -14,6 +14,7 @@ import { useCmsData } from '../context/CmsDataContext'
 import { PublishModal } from './PublishModal'
 import { ConfirmModal } from './ConfirmModal'
 import { useToast } from './Toast'
+import { getAdminEnvironment } from '../utils/environment'
 
 interface AdminTopBarProps {
   onToggleSidebar: () => void
@@ -24,6 +25,7 @@ export const AdminTopBar: React.FC<AdminTopBarProps> = ({ onToggleSidebar }) => 
   const { showToast } = useToast()
   const [isPublishOpen, setIsPublishOpen] = useState(false)
   const [isDiscardConfirmOpen, setIsDiscardConfirmOpen] = useState(false)
+  const envInfo = getAdminEnvironment()
 
   const handleDiscard = () => {
     discardDraft()
@@ -114,8 +116,19 @@ export const AdminTopBar: React.FC<AdminTopBarProps> = ({ onToggleSidebar }) => 
           </div>
         </div>
 
-        {/* Right: Status Pill & Action Buttons */}
+        {/* Right: Environment Badge, Status Pill & Action Buttons */}
         <div className="flex items-center gap-2 md:gap-3">
+          {/* Environment Indicator Badge */}
+          <div
+            data-testid="admin-env-badge"
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold tracking-wide ${envInfo.badgeClass}`}
+            title={`Active Target: ${envInfo.label} (${envInfo.hostname})`}
+          >
+            <span className={`w-2 h-2 rounded-full ${envInfo.dotClass}`} />
+            <span className="font-mono text-[11px] font-bold">{envInfo.label}</span>
+            <span className="hidden lg:inline text-[10px] opacity-80 font-mono">[{envInfo.hostname}]</span>
+          </div>
+
           {/* Status Badge */}
           {hasDraftChanges ? (
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium">

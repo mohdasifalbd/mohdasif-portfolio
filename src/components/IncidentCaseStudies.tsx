@@ -68,21 +68,21 @@ export const IncidentCaseStudies: React.FC<IncidentCaseStudiesProps> = ({
           <div>
             <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
               <Layers size={14} />
-              <span>ENTERPRISE INCIDENT RCA RUNBOOKS</span>
+              <span>APPLIED TECHNICAL RUNBOOKS / SIMULATION SCENARIOS</span>
             </span>
             <h2 className="section-title" style={{ fontSize: '1.75rem', margin: '4px 0 8px 0' }}>
-              Tier-2 &amp; Tier-3 Incident Deep-Dives<span>.</span>
+              Applied Troubleshooting Runbooks &amp; RCA<span>.</span>
             </h2>
             <p className="section-lead" style={{ margin: 0, maxWidth: '680px', fontSize: '0.9375rem' }}>
-              Real-world enterprise troubleshooting and root cause analyses executed under ITIL v4 frameworks.
+              Simulated enterprise infrastructure scenarios demonstrating systematic diagnostic methodology, PowerShell automation, and ITIL root-cause analysis.
             </p>
           </div>
 
           {/* Security & Confidentiality Tag */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 'var(--radius-lg)', background: 'var(--surface2)', border: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--muted)', maxWidth: '380px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 'var(--radius-lg)', background: 'var(--surface2)', border: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--muted)', maxWidth: '420px' }}>
             <Info size={18} className="text-cyan shrink-0" />
             <span>
-              <strong style={{ color: 'var(--fg)' }}>Anonymized Telemetry:</strong> Hostnames, IP subnets, and organization identifiers are completely sanitized to preserve enterprise confidentiality.
+              <strong style={{ color: 'var(--fg)' }}>Simulation &amp; Methodology Notice:</strong> These scenarios are architectural simulations and applied troubleshooting runbooks created to demonstrate diagnostic methodology and PowerShell remediation. They are distinct from formal employer records and contain zero client-confidential operational logs.
             </span>
           </div>
         </div>

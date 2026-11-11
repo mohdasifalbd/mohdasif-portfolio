@@ -4,6 +4,7 @@ import {
   ShieldCheck,
   X,
   AlertCircle,
+  AlertTriangle,
   Search,
   CheckCircle2,
   SlidersHorizontal,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useCmsData } from '../context/CmsDataContext'
 import { useToast } from './Toast'
+import { getAdminEnvironment } from '../utils/environment'
 import type { PublishableField } from '../types'
 
 interface PublishModalProps {
@@ -33,10 +35,13 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
   const [summary, setSummary] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [isProductionConfirmed, setIsProductionConfirmed] = useState(false)
+  const envInfo = getAdminEnvironment()
 
   // Initialize fields whenever modal opens
   useEffect(() => {
     if (isOpen) {
+      setIsProductionConfirmed(false)
       const allFields = getPublishableFields()
       setFields(allFields)
 
@@ -113,6 +118,11 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
 
     if (publishMode === 'selective' && selectedFieldIds.length === 0) {
       setError('Please select at least one field or tab to publish.')
+      return
+    }
+
+    if (envInfo.isProduction && !isProductionConfirmed) {
+      setError(`Explicit confirmation is required before publishing to production (${envInfo.hostname}). Please check the confirmation box below.`)
       return
     }
 
@@ -415,6 +425,62 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
             </div>
           )}
 
+          {/* Environment Target Warning Banner */}
+          {envInfo.isProduction ? (
+            <div
+              data-testid="publish-prod-warning"
+              className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-2.5"
+            >
+              <div className="flex items-center gap-2 font-bold text-amber-300">
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>PRODUCTION DEPLOYMENT WARNING</span>
+              </div>
+              <p className="text-[11.5px] text-amber-200/90 leading-relaxed">
+                You are about to publish directly to live <strong className="text-white">PRODUCTION</strong> on{' '}
+                <span className="font-mono font-bold text-white bg-slate-950 px-1.5 py-0.5 rounded border border-amber-500/40">
+                  {envInfo.hostname}
+                </span>.
+                These changes will immediately become public and visible to all external visitors.
+              </p>
+              <label className="flex items-start gap-2.5 pt-1.5 cursor-pointer select-none border-t border-amber-500/20">
+                <input
+                  type="checkbox"
+                  data-testid="prod-confirm-checkbox"
+                  checked={isProductionConfirmed}
+                  onChange={(e) => {
+                    setIsProductionConfirmed(e.target.checked)
+                    if (error) setError(null)
+                  }}
+                  className="mt-0.5 w-4 h-4 rounded border-amber-500/50 text-amber-500 focus:ring-amber-400 bg-slate-950 cursor-pointer"
+                />
+                <span className="text-[11.5px] font-semibold text-white">
+                  I confirm immediate publication to live production (<span className="font-mono text-amber-300">{envInfo.hostname}</span>)
+                </span>
+              </label>
+            </div>
+          ) : (
+            <div
+              data-testid="publish-env-notice"
+              className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                envInfo.isStaging
+                  ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-200'
+                  : envInfo.isLocal
+                    ? 'bg-slate-800/60 border-slate-700/60 text-slate-300'
+                    : 'bg-purple-500/10 border-purple-500/30 text-purple-200'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span className={`w-2 h-2 rounded-full ${envInfo.dotClass} shrink-0`} />
+                <span>
+                  Target Environment: <strong className="font-mono font-bold text-white">{envInfo.label}</strong>
+                </span>
+              </div>
+              <span className="font-mono text-[11px] opacity-80 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-700">
+                {envInfo.hostname}
+              </span>
+            </div>
+          )}
+
           {/* Revision Change Summary Input */}
           <div className="pt-2">
             <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
@@ -462,8 +528,18 @@ export const PublishModal: React.FC<PublishModalProps> = ({ isOpen, onClose, ini
             </button>
             <button
               type="button"
+              data-testid="publish-submit-button"
               onClick={handlePublish}
-              disabled={isSubmitting || (publishMode === 'selective' && selectedFieldIds.length === 0)}
+              disabled={
+                isSubmitting ||
+                (publishMode === 'selective' && selectedFieldIds.length === 0) ||
+                (envInfo.isProduction && !isProductionConfirmed)
+              }
+              title={
+                envInfo.isProduction && !isProductionConfirmed
+                  ? `Please check the confirmation box to confirm publishing to production (${envInfo.hostname})`
+                  : undefined
+              }
               className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (

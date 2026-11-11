@@ -14,6 +14,20 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     .filter((item) => item.isEnabled)
     .sort((a, b) => a.displayOrder - b.displayOrder)
 
+  // 7 Primary Canonical Navigation Keys (Task 1: Home, About, Journey, Skills, Achievements, Resume, Contact)
+  const PRIMARY_NAV_KEYS = new Set([
+    'home',
+    'about',
+    'journey',
+    'skills',
+    'achievements',
+    'resume',
+    'contact',
+  ])
+
+  // Visible items filtered to primary canonical items only, removing duplicate aliases
+  const visibleNavItems = activeNavItems.filter((item) => PRIMARY_NAV_KEYS.has(item.key))
+
   const isNavKeyEnabled = (key: string) => {
     const item = rawNavItems.find((n) => n.key === key)
     return item ? item.isEnabled : true
@@ -75,6 +89,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={`app-root ${theme === 'light' ? 'light' : 'dark'}`}>
+      {/* Skip to Main Content Link for Keyboard Accessibility (WCAG 2.4.1) */}
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
+
       {/* Top Header */}
       <header className="site-header" role="banner">
         <Link to="/" className="brand" aria-label="Mohd Asif - Home">
@@ -93,7 +112,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main Navigation">
-          {activeNavItems.map(({ id, label, path }) => (
+          {visibleNavItems.map(({ id, label, path }) => (
             <NavLink
               key={id}
               to={path}
@@ -188,7 +207,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <nav className="mobile-links" aria-label="Mobile links">
-              {activeNavItems.map(({ id, label, path }) => (
+              {visibleNavItems.map(({ id, label, path }) => (
                 <NavLink
                   key={id}
                   to={path}
@@ -222,7 +241,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Main Content Area */}
-      <main id="main-content" role="main">
+      <main id="main-content" role="main" tabIndex={-1}>
         {children}
       </main>
 
@@ -259,6 +278,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
               <div className="footer-col">
                 <span className="footer-col-title">Resources</span>
                 <ul>
+                  {(isNavKeyEnabled('skills') || isNavKeyEnabled('projects')) && <li><Link to="/projects">Applied Runbooks</Link></li>}
                   {isNavKeyEnabled('blog') && <li><Link to="/blog">Technical Notes</Link></li>}
                   {isNavKeyEnabled('resume') && <li><Link to="/resume">Resume &amp; CV</Link></li>}
                   {isNavKeyEnabled('contact') && <li><Link to="/contact">Get in Touch</Link></li>}

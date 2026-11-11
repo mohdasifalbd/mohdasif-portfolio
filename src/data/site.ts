@@ -552,8 +552,8 @@ export const impactMetrics: OperationalMetric[] = [
   {
     value: '95%+',
     label: 'SLA Compliance Rate',
-    subtext: 'Maintained 95%+ SLA compliance through efficient ticket resolution via OTRS.',
-    verifiedStatus: 'Verified Operational Track',
+    subtext: 'Candidate-reported operational metric maintained across enterprise support tickets via OTRS at Prose Technologies.',
+    verifiedStatus: 'Internal Performance Metric (OTRS)',
     iconName: 'ShieldCheck',
   },
   {
