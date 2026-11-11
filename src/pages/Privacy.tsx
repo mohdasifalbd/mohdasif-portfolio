@@ -9,7 +9,7 @@ export default function Privacy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="Official Privacy Policy for Mohd Asif's portfolio website (mohdasif.co.in), detailing data protection, Cloudflare hosting infrastructure, Zero Trust access security, and visitor privacy rights."
+        description="Official Privacy Policy for Mohd Asif's portfolio website (mohdasif.co.in), detailing data protection, website protection, cookies, security standards, and visitor privacy rights."
         canonicalPath="/privacy"
       />
 
@@ -27,7 +27,7 @@ export default function Privacy() {
             Privacy Policy<span>.</span>
           </h1>
           <p className="page-lead">
-            Official disclosures explaining what information is processed, how security is enforced across Cloudflare edge infrastructure, and what privacy choices you have on {siteMeta.domain}.
+            Clear, transparent disclosures explaining what information is handled, how website protection and security are maintained, and your privacy choices on {siteMeta.domain}.
           </p>
 
           <div className="privacy-meta-strip">
@@ -60,60 +60,63 @@ export default function Privacy() {
                 <h2>Overview &amp; Portfolio Scope</h2>
               </div>
               <p>
-                Welcome to the official portfolio website of <strong>Mohd Asif</strong> (<a href="https://mohdasif.co.in" className="text-cyan hover:underline">https://mohdasif.co.in</a>).
+                Welcome to the official professional portfolio of <strong>Mohd Asif</strong> (<a href="https://mohdasif.co.in" className="text-cyan hover:underline">https://mohdasif.co.in</a>).
               </p>
               <p>
-                This website is an informational professional portfolio dedicated to showcasing enterprise infrastructure engineering capabilities, technical competencies, verified career milestones, and selected technical articles. It is designed for prospective employers, collaborators, and technology peers.
+                This website is an informational portfolio dedicated to presenting enterprise IT infrastructure capabilities, system administration skills, verified career milestones, and technical case studies for prospective employers, recruiters, and engineering peers.
               </p>
               <p>
-                Your privacy is respected. This platform is not an e-commerce storefront, advertising network, or data aggregation service. We do not monetize personal data or run user profiling algorithms. By browsing this website, you acknowledge the transparent data practices described in this policy.
+                This website is not an e-commerce platform, commercial software product, or data-collection service. We do not sell user data, run advertising networks, or deploy commercial monetization trackers. By visiting this website, you acknowledge the transparent practices outlined in this policy.
               </p>
             </div>
 
-            {/* 2. Information We Collect & How It Is Used */}
+            {/* 2. Information Collection & Usage */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">02</span>
-                <h2>Information We Collect &amp; How It Is Used</h2>
+                <h2>Information Collection &amp; Usage</h2>
               </div>
               <p>
-                We minimize data processing to only what is strictly necessary for professional communication and secure edge website delivery:
+                Information handled through this website is strictly limited to professional communication and routine web traffic delivery:
               </p>
               <ul className="privacy-list">
                 <li>
-                  <strong>Voluntarily Provided Information:</strong> When you initiate contact via the <Link to="/contact" className="text-cyan hover:underline">Contact Form</Link> or direct email, you voluntarily provide your name, email address, message contents, and any professional documents (such as job descriptions or RFPs). This information is used solely to evaluate opportunities, respond to inquiries, and conduct professional correspondence. <em>(Please avoid submitting passwords, banking credentials, or sensitive personal data.)</em>
+                  <strong>Direct Inquiries &amp; Contact Form Flow:</strong> When contacting me through the <Link to="/contact" className="text-cyan hover:underline">Contact page</Link> or direct email, you voluntarily provide your name, email address, inquiry subject, and message. <em>Real Data Flow:</em> The contact form on this website does not store submissions in a database or send them to third-party form aggregators. Instead, it validates your input client-side and prepares a direct <code>mailto:</code> link to dispatch your message through your preferred email client directly to <a href="mailto:Mohdasifalbd@gmail.com" className="text-cyan hover:underline">Mohdasifalbd@gmail.com</a>.
                 </li>
                 <li>
-                  <strong>Automatically Processed Technical Telemetry:</strong> When accessing this site, standard edge network metadata is processed by our global hosting provider (Cloudflare), including Internet Protocol (IP) addresses, browser and device user-agents, operating system identifiers, requested URLs, referring headers, and request timestamps. This telemetry is processed exclusively for HTTP traffic delivery, load balancing, server error diagnostics, and DDoS mitigation.
+                  <strong>Purpose of Processing:</strong> Information provided through inquiries is used exclusively for <strong>responding to professional enquiries, employment opportunities, recruitment-related communications and collaboration requests</strong>. Please do not submit sensitive personal information, banking details, or passwords.
+                </li>
+                <li>
+                  <strong>Technical Telemetry:</strong> Technical information may be processed by Cloudflare to deliver website content, maintain security, detect malicious traffic and provide traffic-related service analytics. This website does not intentionally use third-party advertising or cross-site behavioral advertising trackers.
                 </li>
               </ul>
-              <p>
-                Personal information is never processed or repurpose-harvested for unsolicited marketing, automated scoring, or unrelated commercial ventures.
-              </p>
             </div>
 
-            {/* 3. Cloudflare Edge Infrastructure & Zero Trust Security */}
+            {/* 3. Security, Cookies & Website Protection */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">03</span>
-                <h2>Cloudflare Edge Infrastructure &amp; Zero Trust Security</h2>
+                <h2>Security, Cookies &amp; Website Protection</h2>
               </div>
               <p>
-                This portfolio is architected on enterprise-grade edge infrastructure provided by <strong>Cloudflare, Inc.</strong>:
+                This website relies on modern web architecture and edge protection to ensure resilience and security:
               </p>
               <ul className="privacy-list">
                 <li>
-                  <strong>Cloudflare Pages:</strong> Global static hosting and content delivery network (CDN) ensuring fast, secure edge caching worldwide.
+                  <strong>Hosting &amp; Access Controls:</strong> Content is securely delivered via <strong>Cloudflare Pages</strong>. The private administrative area (<code>/admin</code>) used to manage portfolio content is ring-fenced behind <strong>Cloudflare Access</strong>, requiring identity-based multi-factor authentication (MFA) and server-side token authorization to prevent unauthorized administrative entry.
                 </li>
                 <li>
-                  <strong>Cloudflare D1:</strong> Serverless edge database storage for portfolio content, revision histories, and administrative settings.
+                  <strong>Essential Security Cookies:</strong> Cloudflare may utilize essential security cookies (such as bot-management cookies like <code>__cf_bm</code> or session tokens for authorized administrators accessing protected areas). These technical cookies operate independently per website to detect threats and maintain secure sessions; they do not track users across unrelated websites.
                 </li>
                 <li>
-                  <strong>Cloudflare Access:</strong> Protection of the restricted administrative console (<code>/admin</code>) via Zero Trust identity verification, mandatory multi-factor authentication (MFA), and server-side JSON Web Token (JWT) audience validation.
+                  <strong>Local Interface Preferences:</strong> We use your browser's local storage solely to remember your chosen interface theme (Dark Mode or Light Mode).
+                </li>
+                <li>
+                  <strong>No Sale of Personal Data:</strong> Personal information is never sold, rented, or traded. Disclosures occur only in rare instances when legally compelled by a valid legal process or to defend the website against malicious security incidents.
                 </li>
               </ul>
-              <p>
-                Cloudflare operates an international network; technical routing metadata may be processed globally subject to Cloudflare's standards. Review their comprehensive practices at{' '}
+              <p className="text-xs text-muted">
+                For additional details regarding Cloudflare's privacy practices, see{' '}
                 <a
                   href="https://www.cloudflare.com/privacypolicy/"
                   target="_blank"
@@ -121,43 +124,34 @@ export default function Privacy() {
                   className="inline-flex items-center gap-1 text-cyan hover:underline"
                 >
                   <span>https://www.cloudflare.com/privacypolicy/</span>
-                  <ExternalLink size={12} />
+                  <ExternalLink size={11} />
                 </a>.
-              </p>
-              <p>
-                <strong>Cookies &amp; Local Storage:</strong> We do not deploy third-party advertising, cross-site behavioral tracking, or analytics cookies. We use only essential security tokens (e.g., Cloudflare Access session cookies for authenticated administrators) and local storage strictly to remember your interface preferences (such as Dark/Light theme).
-              </p>
-              <p>
-                <strong>Zero-Sale Guarantee:</strong> We never sell, rent, lease, or trade personal information to data brokers or third parties. Disclosures occur only if required by applicable legal process or to defend site security against malicious attacks.
               </p>
             </div>
 
-            {/* 4. Data Rights, Retention & Security Safeguards */}
+            {/* 4. Data Rights, Retention & Safeguards */}
             <div className="privacy-section">
               <div className="privacy-section-header">
                 <span className="privacy-badge-number">04</span>
-                <h2>Data Rights, Retention &amp; Security Safeguards</h2>
+                <h2>Data Rights, Retention &amp; Safeguards</h2>
               </div>
               <p>
-                Technical and organizational security controls are actively enforced across this portfolio:
+                We maintain verified technical and operational controls to safeguard data integrity:
               </p>
               <ul className="privacy-list">
                 <li>
-                  <strong>End-to-End Encryption:</strong> Enforced HTTPS with TLS 1.3 encryption across all public and administrative communication.
+                  <strong>Verified Cryptographic Protocols:</strong> Live HTTP connections enforce <strong>TLS 1.3</strong> (with modern AEAD ciphers) and <strong>HTTP Strict Transport Security (HSTS)</strong> with a 1-year duration, <code>includeSubDomains</code>, and <code>preload</code> to guarantee encrypted transit.
                 </li>
                 <li>
-                  <strong>Hardened Headers:</strong> Strict Content Security Policy (CSP), HTTP Strict Transport Security (HSTS), and frame-ancestors restrictions prevent eavesdropping, clickjacking, and injection vulnerabilities.
+                  <strong>Strict Security Headers:</strong> Production responses enforce a strict <strong>Content Security Policy (CSP)</strong>, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, and <code>Permissions-Policy</code> to mitigate cross-site scripting, framing, and unauthorized peripheral access.
                 </li>
                 <li>
-                  <strong>Strict Privilege Separation:</strong> Administrative content mutation and publication controls are separated from public reader traffic.
+                  <strong>Data Retention:</strong> Inquiries remain in professional email accounts only for as long as necessary to conduct ongoing professional communication and maintain legitimate business records.
+                </li>
+                <li>
+                  <strong>Your Privacy Rights:</strong> Under applicable privacy laws, you may at any time contact Mohd Asif to inquire what information you have provided, request corrections to inaccurate records, or request the deletion of eligible communications.
                 </li>
               </ul>
-              <p>
-                <strong>Data Retention:</strong> Inquiries remain in professional email accounts only for as long as relevant to the professional relationship. Technical telemetry logs are handled by Cloudflare per standard retention cycles.
-              </p>
-              <p>
-                <strong>Your Privacy Rights:</strong> In accordance with applicable data privacy laws, you may at any time request to inspect what personal information you have submitted, request correction of inaccurate details, or request full deletion of eligible records by sending an email to the contact address below.
-              </p>
             </div>
 
             {/* 5. Contact Information & Disclosures */}
@@ -167,7 +161,7 @@ export default function Privacy() {
                 <h2>Contact Information &amp; Disclosures</h2>
               </div>
               <p>
-                For privacy-related questions, data requests, or compliance verification, please contact the site owner directly:
+                For privacy-related questions, data access requests, or professional recruitment discussions, please contact:
               </p>
 
               <div className="privacy-contact-card">
@@ -202,7 +196,7 @@ export default function Privacy() {
               </div>
 
               <p className="text-xs text-muted mt-4">
-                <em>External Links Note:</em> This website contains links to external platforms (such as LinkedIn, GitHub, and credential verifiers). Once navigating to an external domain, their respective terms and privacy policies govern data handling.
+                <em>External Links:</em> This portfolio contains links to external professional services (such as LinkedIn and GitHub). Once you leave this domain, the privacy policies of those independent third-party platforms apply.
               </p>
 
               <div className="privacy-footer-action">
