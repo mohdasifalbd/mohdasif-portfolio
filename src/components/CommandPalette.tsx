@@ -450,7 +450,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     )}
                   </div>
                   {isSelected && (
-                    <ArrowRight className="w-4 h-4 text-blue-400 shrink-0 self-center hidden sm:block animate-pulse" />
+                    <ArrowRight className="cmd-item-arrow w-4 h-4 text-blue-400 shrink-0 self-center hidden sm:block animate-pulse" />
                   )}
                 </div>
               );

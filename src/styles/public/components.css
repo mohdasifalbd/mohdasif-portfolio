@@ -1372,6 +1372,9 @@
   max-height: 420px;
   overflow-y: auto;
   padding: 8px;
+  overscroll-behavior: contain;
+  scroll-padding-top: 8px;
+  scroll-padding-bottom: 8px;
 }
 
 .cmd-item-row {
@@ -1542,4 +1545,141 @@
   background: rgba(16, 185, 129, 0.15);
   color: #6ee7b7;
   border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Selected row category tag highlights (Dark Mode) */
+.cmd-item-row.selected .cmd-item-cat-tag.nav {
+  background: rgba(37, 99, 235, 0.3);
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.cmd-item-row.selected .cmd-item-cat-tag.act {
+  background: rgba(245, 158, 11, 0.3);
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.cmd-item-row.selected .cmd-item-cat-tag.arch {
+  background: rgba(8, 145, 178, 0.3);
+  color: #a5f3fc;
+  border-color: rgba(8, 145, 178, 0.5);
+}
+
+.cmd-item-row.selected .cmd-item-cat-tag.case {
+  background: rgba(16, 185, 129, 0.3);
+  color: #a7f3d0;
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Light Mode Command Palette Enhancements & Category Tabs Visibility */
+.light-mode .cmd-search-input,
+.app-root.light .cmd-search-input {
+  color: #0f172a;
+}
+
+.light-mode .cmd-search-input::placeholder,
+.app-root.light .cmd-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.light-mode .cmd-kbd-badge,
+.app-root.light .cmd-kbd-badge {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.light-mode .cmd-item-row:hover,
+.light-mode .cmd-item-row.selected,
+.app-root.light .cmd-item-row:hover,
+.app-root.light .cmd-item-row.selected {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.light-mode .cmd-item-row.selected .cmd-item-arrow,
+.app-root.light .cmd-item-row.selected .cmd-item-arrow {
+  color: #1d4ed8 !important;
+}
+
+.light-mode .cmd-item-icon,
+.app-root.light .cmd-item-icon {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.light-mode .cmd-item-title,
+.app-root.light .cmd-item-title {
+  color: #0f172a;
+}
+
+.light-mode .cmd-item-sub,
+.app-root.light .cmd-item-sub {
+  color: #475569;
+}
+
+/* Light Mode Category Tabs / Badges */
+.light-mode .cmd-item-cat-tag,
+.app-root.light .cmd-item-cat-tag {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.light-mode .cmd-item-cat-tag.nav,
+.app-root.light .cmd-item-cat-tag.nav {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.light-mode .cmd-item-cat-tag.act,
+.app-root.light .cmd-item-cat-tag.act {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.light-mode .cmd-item-cat-tag.arch,
+.app-root.light .cmd-item-cat-tag.arch {
+  background: #ecfeff;
+  color: #0e7490;
+  border-color: #a5f3fc;
+}
+
+.light-mode .cmd-item-cat-tag.case,
+.app-root.light .cmd-item-cat-tag.case {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+/* Light Mode Selected Row Category Tabs Highlights */
+.light-mode .cmd-item-row.selected .cmd-item-cat-tag.nav,
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.nav {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.light-mode .cmd-item-row.selected .cmd-item-cat-tag.act,
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.act {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.light-mode .cmd-item-row.selected .cmd-item-cat-tag.arch,
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.arch {
+  background: #cffafe;
+  color: #155e75;
+  border-color: #67e8f9;
+}
+
+.light-mode .cmd-item-row.selected .cmd-item-cat-tag.case,
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.case {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
 }
