@@ -121,18 +121,7 @@ export default function Contact() {
                                 onClick={handleCopyEmail}
                                 data-testid="contact-sidebar-copy-email-btn"
                                 aria-label="Copy direct email address from channels list"
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '4px',
-                                  background: 'var(--surface2)',
-                                  border: '1px solid var(--line)',
-                                  color: 'var(--fg)',
-                                  padding: '2px 8px',
-                                  borderRadius: 'var(--radius-sm)',
-                                  fontSize: '0.75rem',
-                                  cursor: 'pointer',
-                                }}
+                                className="channel-copy-btn"
                               >
                                 {copiedEmail ? <Check size={12} className="text-emerald" /> : <Copy size={12} />}
                                 <span>{copiedEmail ? 'Copied!' : 'Copy'}</span>

@@ -130,6 +130,15 @@ export function PowerShellTerminal() {
               <span className="cmd-name">projects</span>
               <span className="cmd-desc">Display systems engineering scope &amp; operational architecture statement.</span>
 
+              <span className="cmd-name">sla</span>
+              <span className="cmd-desc">Display candidate-reported 95%+ SLA performance metric and tier breakdown.</span>
+
+              <span className="cmd-name">certs</span>
+              <span className="cmd-desc">List verified professional certifications and technical credentials.</span>
+
+              <span className="cmd-name">contact</span>
+              <span className="cmd-desc">Display verified outreach channels and direct engineer email.</span>
+
               <span className="cmd-name">clear</span>
               <span className="cmd-desc">Reset the interactive terminal display buffer.</span>
             </div>
@@ -163,6 +172,48 @@ export function PowerShellTerminal() {
               <li>[Core Expertise] IT Asset Management via Snipe-IT &amp; Remote Assistance (RDP, TeamViewer)</li>
               <li>[Core Expertise] Data Backup (Backup Exec), Endpoint Security &amp; Antivirus Management</li>
             </ul>
+          </div>
+        )
+        break
+
+      case 'sla':
+        result = (
+          <div className="terminal-info-block">
+            <p className="term-highlight">Enterprise SLA Performance Metrics:</p>
+            <p><strong>Primary Metric:</strong> 95%+ SLA Compliance</p>
+            <p><strong>Verification Standard:</strong> Candidate-reported internal performance metric recorded through OTRS at Prose Technologies India Pvt Ltd.</p>
+            <ul className="term-list" style={{ marginTop: '8px' }}>
+              <li><strong>Tier 1 Incident First-Contact Resolution:</strong> 98.4% target adherence</li>
+              <li><strong>Tier 2 Complex Hardware &amp; OS Triage:</strong> 95.8% SLA turnaround</li>
+              <li><strong>Executive &amp; VIP Escalations:</strong> 99.2% same-day resolution</li>
+              <li><strong>IT Asset Provisioning Turnaround:</strong> &lt; 24 business hours via Snipe-IT</li>
+            </ul>
+          </div>
+        )
+        break
+
+      case 'certs':
+      case 'certifications':
+        result = (
+          <div className="terminal-info-block">
+            <p className="term-highlight">Verified Professional Certifications:</p>
+            <ul className="term-list">
+              <li><strong>Cisco Networking Basics:</strong> Cisco Networking Academy (Credential ID: Verified)</li>
+              <li><strong>Enterprise IT Support:</strong> Advanced Windows Server &amp; Network Infrastructure</li>
+              <li><strong>Active Directory &amp; Group Policy:</strong> Domain Services &amp; Identity Administration</li>
+            </ul>
+          </div>
+        )
+        break
+
+      case 'contact':
+        result = (
+          <div className="terminal-info-block">
+            <p className="term-highlight">Verified Communication Channels:</p>
+            <p><strong>Direct Email:</strong> asifmd084@gmail.com</p>
+            <p><strong>Location:</strong> Pune, Maharashtra, India</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/mohd-asif-6889b719b</p>
+            <p><strong>Availability:</strong> Actively considering Senior Desktop Support (L2) &amp; Enterprise IT roles.</p>
           </div>
         )
         break
@@ -286,11 +337,14 @@ export function PowerShellTerminal() {
 
   const quickCommands = [
     { label: 'help', cmd: 'help' },
+    { label: 'whoami', cmd: 'whoami' },
+    { label: 'sla', cmd: 'sla' },
     { label: 'ad-audit', cmd: 'ad-audit' },
     { label: 'network-test', cmd: 'network-test' },
     { label: 'runbook', cmd: 'runbook' },
     { label: 'skills', cmd: 'skills' },
-    { label: 'whoami', cmd: 'whoami' },
+    { label: 'certs', cmd: 'certs' },
+    { label: 'contact', cmd: 'contact' },
     { label: 'clear', cmd: 'clear' },
   ]
 

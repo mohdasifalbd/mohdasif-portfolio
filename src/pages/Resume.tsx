@@ -3,7 +3,9 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   GraduationCap,
   Languages,
@@ -29,6 +31,43 @@ import { usePublicContent } from '../hooks/usePublicContent'
 export default function Resume() {
   const content = usePublicContent()
   const [downloadNotice, setDownloadNotice] = useState<string>('')
+  const [copiedText, setCopiedText] = useState(false)
+
+  const handleCopyPlainText = () => {
+    const plainText = `# MOHD ASIF
+Senior Desktop Support Engineer (L2 Support)
+Location: Pune, Maharashtra, India | Email: asifmd084@gmail.com
+LinkedIn: https://linkedin.com/in/mohd-asif-6889b719b | Portfolio: https://mohdasif.co.in
+
+## PROFESSIONAL SUMMARY
+Senior Desktop Support Engineer (L2 Support) with 5+ years of verified enterprise IT infrastructure and end-user support experience across Prose Technologies and Excel IT Services. Specialized in Active Directory, Microsoft 365, Windows Server (2016-2022), OTRS ticketing with candidate-reported 95%+ SLA compliance, TCP/IP diagnostics, and IT asset lifecycle management.
+
+## PROFESSIONAL EXPERIENCE
+- Prose Technologies India Pvt Ltd | Senior IT Support Engineer
+  June 2022 – Present | Pune, India
+  * Candidate-reported 95%+ SLA resolution recorded through OTRS ticketing system.
+  * Administer hybrid Active Directory and Microsoft 365 enterprise environment for 300+ local and remote engineers.
+  * Manage enterprise IT asset lifecycle via Snipe-IT and automated backup routines.
+
+- Excel IT Services Pvt Ltd | Desktop Support Engineer
+  November 2020 – June 2022 | Pune, India
+  * Provided L1/L2 desktop, hardware, and OS troubleshooting for 200+ multi-vendor workstations.
+  * Resolved network connectivity, TCP/IP, DNS, DHCP, and enterprise VPN incidents.
+
+## CORE TECHNICAL COMPETENCIES
+- Systems & Directory: Active Directory, Group Policy (GPO), Windows Server 2016-2022, Windows 10/11 Enterprise
+- Cloud & Collaboration: Microsoft 365, Exchange Online, Outlook, Teams, OneDrive Sync
+- Networking & Infrastructure: TCP/IP, DNS, DHCP, LAN/WAN, Enterprise VPN, Ruckus APs
+- Operations & Service Management: OTRS, Jira Service Desk, SLA Compliance (95%+), Snipe-IT, Backup Exec
+
+## CERTIFICATIONS & EDUCATION
+- Cisco Networking Basics (Cisco Networking Academy)
+- Bachelor of Arts (B.A.)
+`
+    navigator.clipboard.writeText(plainText)
+    setCopiedText(true)
+    setTimeout(() => setCopiedText(false), 2000)
+  }
 
   const milestones =
     content.experience && content.experience.length > 0 ? content.experience : defaultJourneyMilestones
@@ -103,6 +142,10 @@ export default function Resume() {
                   <span>Download PDF ({content.resume.fileSizeFormatted || '124 KB'})</span>
                 </a>
               )}
+              <button type="button" className="button button-ghost" onClick={handleCopyPlainText}>
+                {copiedText ? <Check size={15} className="text-emerald" /> : <Copy size={15} />}
+                <span>{copiedText ? 'Copied to Clipboard!' : 'Copy Plaintext'}</span>
+              </button>
               <button type="button" className="button button-ghost" onClick={handlePrint}>
                 <Printer size={15} />
                 <span>Print Resume</span>

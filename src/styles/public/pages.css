@@ -1921,6 +1921,27 @@
   color: var(--muted);
 }
 
+.channel-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.channel-copy-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+  color: var(--cyan);
+}
+
 .privacy-guarantee-card {
   border-left: 3px solid var(--cyan);
 }

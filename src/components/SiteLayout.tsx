@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck, Mail, Linkedin, Search } from 'lucide-react'
+import { Menu, X, Sun, Moon, ArrowUpRight, ArrowUp, ShieldCheck, Mail, Linkedin, Search } from 'lucide-react'
 import { siteMeta } from '../data/site'
 import { CommandPalette } from './CommandPalette'
 
@@ -41,7 +41,28 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   })
 
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const location = useLocation()
+
+  // Track scroll position for reading progress bar and back to top FAB
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight
+      if (totalScroll > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalScroll) * 100)))
+      }
+      setShowBackToTop(window.scrollY > 350)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   // Listen for Ctrl+K / Cmd+K global shortcut
   useEffect(() => {
@@ -89,6 +110,13 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={`app-root ${theme === 'light' ? 'light' : 'dark'}`}>
+      {/* Scroll Reading Progress Bar */}
+      <div
+        className="scroll-progress-line"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       {/* Skip to Main Content Link for Keyboard Accessibility (WCAG 2.4.1) */}
       <a href="#main-content" className="skip-to-content">
         Skip to main content
@@ -339,6 +367,19 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
         toggleTheme={toggleTheme}
         activeNavKeys={new Set(activeNavItems.map((n) => n.key))}
       />
+
+      {/* Floating Back to Top Button */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="back-to-top-btn animate-fade-in"
+          aria-label="Scroll back to top of page"
+          title="Back to top"
+        >
+          <ArrowUp size={16} />
+        </button>
+      )}
     </div>
   )
 }

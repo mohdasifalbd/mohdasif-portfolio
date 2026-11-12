@@ -49,6 +49,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<'All' | 'Navigation' | 'Actions' | 'Architecture' | 'Case Studies'>('All');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -58,6 +59,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   useEffect(() => {
     if (isOpen) {
       setQuery('');
+      setSelectedCategory('All');
       setSelectedIndex(0);
       setTimeout(() => {
         inputRef.current?.focus();
@@ -315,6 +317,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       });
     }
 
+    if (selectedCategory !== 'All') {
+      list = list.filter((cmd) => cmd.category === selectedCategory);
+    }
+
     if (!query.trim()) return list;
     const q = query.toLowerCase().trim();
     return list.filter((cmd) => {
@@ -324,7 +330,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       const matchKeywords = cmd.keywords?.some((k) => k.toLowerCase().includes(q)) ?? false;
       return matchTitle || matchSubtitle || matchCategory || matchKeywords;
     });
-  }, [commands, query, activeNavKeys]);
+  }, [commands, query, activeNavKeys, selectedCategory]);
 
   // Handle keyboard navigation inside palette
   useEffect(() => {
@@ -352,10 +358,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, filteredCommands, selectedIndex, onClose]);
 
-  // Reset selected index when query changes
+  // Reset selected index when query or category changes
   useEffect(() => {
     setSelectedIndex(0);
-  }, [query]);
+  }, [query, selectedCategory]);
 
   // Scroll active item into view
   useEffect(() => {
@@ -406,6 +412,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               ESC
             </kbd>
           )}
+        </div>
+
+        {/* Category Quick Filter Chips */}
+        <div className="cmd-cat-filter-bar" role="tablist" aria-label="Command Category Filters">
+          {(['All', 'Navigation', 'Actions', 'Architecture', 'Case Studies'] as const).map((cat) => {
+            const count = cat === 'All'
+              ? commands.length
+              : commands.filter((c) => c.category === cat).length;
+            const isCatActive = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isCatActive}
+                className={`cmd-cat-chip ${isCatActive ? 'active' : ''}`}
+                onClick={() => setSelectedCategory(cat)}
+              >
+                <span>{cat}</span>
+                <span className="cmd-chip-count">{count}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Results List */}

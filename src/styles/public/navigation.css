@@ -454,3 +454,79 @@ html.light-mode .light-only {
   }
 }
 
+/* Scroll Reading Progress Bar */
+.scroll-progress-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 50%, #22d3ee 100%);
+  z-index: 1000;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.light-mode .scroll-progress-line,
+.app-root.light .scroll-progress-line {
+  background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 50%, #0891b2 100%);
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.35);
+}
+
+/* Floating Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-glass-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong);
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 90;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(34, 211, 238, 0.15);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.back-to-top-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-bright);
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.3);
+}
+
+.back-to-top-btn:active {
+  transform: translateY(0);
+}
+
+.light-mode .back-to-top-btn,
+.app-root.light .back-to-top-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #0284c7;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1), 0 0 12px rgba(2, 132, 199, 0.12);
+}
+
+.light-mode .back-to-top-btn:hover,
+.app-root.light .back-to-top-btn:hover {
+  background: #ffffff;
+  border-color: #0284c7;
+  color: #1d4ed8;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15), 0 0 16px rgba(2, 132, 199, 0.2);
+}
+
+@media (max-width: 640px) {
+  .back-to-top-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+  }
+}
+

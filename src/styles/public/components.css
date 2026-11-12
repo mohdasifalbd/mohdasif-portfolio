@@ -1368,6 +1368,84 @@
   border-radius: var(--radius-sm);
 }
 
+/* Category Quick Filter Chips Bar */
+.cmd-cat-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cmd-cat-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.light-mode .cmd-cat-filter-bar,
+.app-root.light .cmd-cat-filter-bar {
+  background: #f8fafc;
+}
+
+.cmd-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.cmd-cat-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.cmd-cat-chip.active {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.light-mode .cmd-cat-chip,
+.app-root.light .cmd-cat-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.light-mode .cmd-cat-chip:hover,
+.app-root.light .cmd-cat-chip:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+.light-mode .cmd-cat-chip.active,
+.app-root.light .cmd-cat-chip.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.cmd-chip-count {
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  opacity: 0.75;
+}
+
 .cmd-results-list {
   max-height: 420px;
   overflow-y: auto;
