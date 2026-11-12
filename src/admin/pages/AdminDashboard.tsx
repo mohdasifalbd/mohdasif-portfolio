@@ -15,6 +15,7 @@ import { ContactEditor } from './ContactEditor'
 import { SeoEditor } from './SeoEditor'
 import { RevisionsManager } from './RevisionsManager'
 import { PublicWebsiteManagement } from './PublicWebsiteManagement'
+import { RecruiterInbox } from './RecruiterInbox'
 
 export default function AdminDashboard() {
   const { isAuthenticated, isLoading } = useAdminAuth()
@@ -36,6 +37,8 @@ export default function AdminDashboard() {
     switch (activeTab) {
       case 'dashboard':
         return <DashboardOverview />
+      case 'inbox':
+        return <RecruiterInbox />
       case 'public-management':
         return <PublicWebsiteManagement />
       case 'profile':

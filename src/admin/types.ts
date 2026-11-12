@@ -212,3 +212,35 @@ export interface PublicWebsiteState {
   publishedVersion: number
 }
 
+// Recruiter Messages & Inquiries
+export type RecruiterMessageStatus = 'New' | 'Read' | 'Archived'
+
+export interface RecruiterMessage {
+  id: string
+  fullName: string
+  email: string
+  organization?: string
+  subject: string
+  message: string
+  status: RecruiterMessageStatus
+  isRead: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface RecruiterMessageSubmitPayload {
+  fullName: string
+  email: string
+  organization?: string
+  subject: string
+  message: string
+  website_trap?: string
+}
+
+export interface RecruiterInboxMetrics {
+  total: number
+  new: number
+  read: number
+  archived: number
+}
+

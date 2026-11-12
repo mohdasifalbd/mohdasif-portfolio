@@ -28,7 +28,7 @@ interface AdminSidebarProps {
 }
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose }) => {
-  const { activeTab, setActiveTab, hasDraftChanges, revisions, publicSections } = useCmsData()
+  const { activeTab, setActiveTab, hasDraftChanges, revisions, publicSections, unreadMessagesCount } = useCmsData()
   const { logout, user } = useAdminAuth()
   const envInfo = getAdminEnvironment()
 
@@ -50,6 +50,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ isOpen, onClose }) =
   ]
 
   const adminNavItems = [
+    {
+      id: 'inbox',
+      label: 'Recruiter Inbox',
+      icon: Mail,
+      badge: unreadMessagesCount > 0 ? `${unreadMessagesCount} New` : undefined,
+    },
     {
       id: 'public-management',
       label: 'Public Website Management',

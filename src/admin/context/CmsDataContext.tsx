@@ -63,6 +63,8 @@ interface CmsDataContextType {
   resetNavItemsToDefault: () => PublicNavItem[]
   publishNavigation: (notes?: string) => Promise<PublicNavItem[]>
   discardNavigationDraft: () => void
+  unreadMessagesCount: number
+  refreshMessagesCount: () => void
 }
 
 const CmsDataContext = createContext<CmsDataContextType | undefined>(undefined)
@@ -87,6 +89,19 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   })
   const [previewMode, setPreviewMode] = useState<'draft' | 'published'>('draft')
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false)
+  const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(() => cmsStorage.getUnreadMessageCount())
+
+  const refreshMessagesCount = useCallback(() => {
+    setUnreadMessagesCount(cmsStorage.getUnreadMessageCount())
+  }, [])
+
+  useEffect(() => {
+    const handleMsgUpdate = () => {
+      refreshMessagesCount()
+    }
+    window.addEventListener('cms-messages-updated', handleMsgUpdate)
+    return () => window.removeEventListener('cms-messages-updated', handleMsgUpdate)
+  }, [refreshMessagesCount])
 
   const refreshData = useCallback(() => {
     setDraftContent(cmsStorage.getDraftContent())
@@ -303,6 +318,8 @@ export const CmsDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         resetNavItemsToDefault,
         publishNavigation,
         discardNavigationDraft,
+        unreadMessagesCount,
+        refreshMessagesCount,
       }}
     >
       {children}

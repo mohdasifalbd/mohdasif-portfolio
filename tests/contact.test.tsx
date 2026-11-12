@@ -1,12 +1,17 @@
-import { render, screen, fireEvent } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ContactForm } from '../src/components/ContactForm'
+import { cmsStorage } from '../src/admin/services/cmsStorageService'
 
 describe('Contact Form Validation & State Tests', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('validates required fields on empty submit', () => {
     render(<ContactForm />)
 
-    const submitBtn = screen.getByRole('button', { name: /Dispatch Inquiry/i })
+    const submitBtn = screen.getByRole('button', { name: /Submit Inquiry/i })
     fireEvent.click(submitBtn)
 
     expect(screen.getByText('Please provide your name.')).toBeInTheDocument()
@@ -38,19 +43,31 @@ describe('Contact Form Validation & State Tests', () => {
     expect(screen.getByText('Message must be at least 15 characters.')).toBeInTheDocument()
   })
 
-  it('blocks spam bots via honeypot field', () => {
+  it('handles spam bots via honeypot field with silent absorption', () => {
     render(<ContactForm />)
 
     const honeypotInput = screen.getByLabelText(/Leave this blank/i)
     fireEvent.change(honeypotInput, { target: { value: 'spambot-payload' } })
 
-    const submitBtn = screen.getByRole('button', { name: /Dispatch Inquiry/i })
+    const submitBtn = screen.getByRole('button', { name: /Submit Inquiry/i })
     fireEvent.click(submitBtn)
 
-    expect(screen.getByText('Spam submission detected.')).toBeInTheDocument()
+    // Should display success message silently without notifying spambot of trap
+    expect(screen.getByRole('status')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Your message has been submitted successfully. Thank you for contacting Mohd Asif. Your inquiry has been recorded and will be reviewed.'
+      )
+    ).toBeInTheDocument()
   })
 
-  it('prepares valid submission and provides mailto dispatch confirmation', async () => {
+  it('submits valid inquiry, stores in D1 backend, displays confirmation, and resets fields', async () => {
+    const submitSpy = vi.spyOn(cmsStorage, 'submitRecruiterMessage').mockResolvedValue({
+      success: true,
+      message: 'Inquiry submitted successfully.',
+      id: 'rec_test_123',
+    })
+
     render(<ContactForm />)
 
     fireEvent.change(screen.getByLabelText(/Your Full Name/i), {
@@ -58,6 +75,9 @@ describe('Contact Form Validation & State Tests', () => {
     })
     fireEvent.change(screen.getByLabelText(/Professional Email Address/i), {
       target: { value: 's.jenkins@enterprise.com' },
+    })
+    fireEvent.change(screen.getByLabelText(/Company \/ Organization/i), {
+      target: { value: 'Enterprise Global Corp' },
     })
     fireEvent.change(screen.getByLabelText(/Inquiry Subject/i), {
       target: { value: 'Senior IT Support Engineering Opportunity' },
@@ -68,15 +88,73 @@ describe('Contact Form Validation & State Tests', () => {
       },
     })
 
-    const submitBtn = screen.getByRole('button', { name: /Dispatch Inquiry/i })
+    const submitBtn = screen.getByRole('button', { name: /Submit Inquiry/i })
     fireEvent.click(submitBtn)
 
-    // Should indicate validating
-    expect(screen.getByText(/Validating & Preparing.../i)).toBeInTheDocument()
+    await waitFor(() => {
+      expect(submitSpy).toHaveBeenCalledWith({
+        fullName: 'Sarah Jenkins',
+        email: 's.jenkins@enterprise.com',
+        organization: 'Enterprise Global Corp',
+        subject: 'Senior IT Support Engineering Opportunity',
+        message: 'We would like to discuss a Senior IT Support and Infrastructure role at our enterprise firm.',
+        website_trap: '',
+      })
+    })
 
-    // Wait for the ready_to_send confirmation banner
-    const successHeading = await screen.findByText('Inquiry Ready for Dispatch')
+    // Success banner assertion
+    const successHeading = await screen.findByText('Inquiry Submitted Successfully')
     expect(successHeading).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Open in Email Client/i })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Your message has been submitted successfully. Thank you for contacting Mohd Asif. Your inquiry has been recorded and will be reviewed.'
+      )
+    ).toBeInTheDocument()
+
+    // Click "Send Another Inquiry" to verify fields were reset
+    fireEvent.click(screen.getByRole('button', { name: /Send Another Inquiry/i }))
+    expect(screen.getByLabelText(/Your Full Name/i)).toHaveValue('')
+    expect(screen.getByLabelText(/Professional Email Address/i)).toHaveValue('')
+    expect(screen.getByLabelText(/Company \/ Organization/i)).toHaveValue('')
+    expect(screen.getByLabelText(/Inquiry Subject/i)).toHaveValue('')
+    expect(screen.getByLabelText(/Detailed Message/i)).toHaveValue('')
+  })
+
+  it('preserves form fields when backend submission fails', async () => {
+    vi.spyOn(cmsStorage, 'submitRecruiterMessage').mockResolvedValue({
+      success: false,
+      message: 'Database temporarily unavailable. Please retry shortly.',
+    })
+
+    render(<ContactForm />)
+
+    fireEvent.change(screen.getByLabelText(/Your Full Name/i), {
+      target: { value: 'Alex Morgan' },
+    })
+    fireEvent.change(screen.getByLabelText(/Professional Email Address/i), {
+      target: { value: 'alex.m@cloudcorp.io' },
+    })
+    fireEvent.change(screen.getByLabelText(/Inquiry Subject/i), {
+      target: { value: 'Cloud Systems Architecture Role' },
+    })
+    fireEvent.change(screen.getByLabelText(/Detailed Message/i), {
+      target: {
+        value: 'Reaching out to explore leadership positions within our infrastructure operations group.',
+      },
+    })
+
+    const submitBtn = screen.getByRole('button', { name: /Submit Inquiry/i })
+    fireEvent.click(submitBtn)
+
+    const errorBanner = await screen.findByRole('alert')
+    expect(errorBanner).toHaveTextContent('Database temporarily unavailable. Please retry shortly.')
+
+    // Verify fields are preserved
+    expect(screen.getByLabelText(/Your Full Name/i)).toHaveValue('Alex Morgan')
+    expect(screen.getByLabelText(/Professional Email Address/i)).toHaveValue('alex.m@cloudcorp.io')
+    expect(screen.getByLabelText(/Inquiry Subject/i)).toHaveValue('Cloud Systems Architecture Role')
+    expect(screen.getByLabelText(/Detailed Message/i)).toHaveValue(
+      'Reaching out to explore leadership positions within our infrastructure operations group.'
+    )
   })
 })

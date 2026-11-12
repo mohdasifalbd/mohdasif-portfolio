@@ -1541,6 +1541,7 @@
   background: rgba(3, 7, 18, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  overflow-y: auto;
 }
 
 .cmd-palette-modal {
@@ -1914,58 +1915,75 @@
 }
 
 .light-mode .cmd-item-cat-tag.nav,
-.app-root.light .cmd-item-cat-tag.nav {
+.app-root.light .cmd-item-cat-tag.nav,
+.cmd-palette-backdrop.light-mode .cmd-item-cat-tag.nav {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #1e3a8a;
   border-color: #bfdbfe;
 }
 
 .light-mode .cmd-item-cat-tag.act,
-.app-root.light .cmd-item-cat-tag.act {
+.app-root.light .cmd-item-cat-tag.act,
+.cmd-palette-backdrop.light-mode .cmd-item-cat-tag.act {
   background: #fffbeb;
-  color: #b45309;
+  color: #78350f;
   border-color: #fde68a;
 }
 
 .light-mode .cmd-item-cat-tag.arch,
-.app-root.light .cmd-item-cat-tag.arch {
+.app-root.light .cmd-item-cat-tag.arch,
+.cmd-palette-backdrop.light-mode .cmd-item-cat-tag.arch {
   background: #ecfeff;
-  color: #0e7490;
+  color: #164e63;
   border-color: #a5f3fc;
 }
 
 .light-mode .cmd-item-cat-tag.case,
-.app-root.light .cmd-item-cat-tag.case {
+.app-root.light .cmd-item-cat-tag.case,
+.cmd-palette-backdrop.light-mode .cmd-item-cat-tag.case {
   background: #ecfdf5;
-  color: #047857;
+  color: #064e3b;
   border-color: #a7f3d0;
 }
 
 /* Light Mode Selected Row Category Tabs Highlights */
 .light-mode .cmd-item-row.selected .cmd-item-cat-tag.nav,
-.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.nav {
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.nav,
+.cmd-palette-backdrop.light-mode .cmd-item-row.selected .cmd-item-cat-tag.nav {
   background: #dbeafe;
-  color: #1e40af;
+  color: #172554;
   border-color: #93c5fd;
 }
 
 .light-mode .cmd-item-row.selected .cmd-item-cat-tag.act,
-.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.act {
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.act,
+.cmd-palette-backdrop.light-mode .cmd-item-row.selected .cmd-item-cat-tag.act {
   background: #fef3c7;
-  color: #92400e;
+  color: #713f12;
   border-color: #fcd34d;
 }
 
 .light-mode .cmd-item-row.selected .cmd-item-cat-tag.arch,
-.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.arch {
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.arch,
+.cmd-palette-backdrop.light-mode .cmd-item-row.selected .cmd-item-cat-tag.arch {
   background: #cffafe;
-  color: #155e75;
+  color: #083344;
   border-color: #67e8f9;
 }
 
 .light-mode .cmd-item-row.selected .cmd-item-cat-tag.case,
-.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.case {
+.app-root.light .cmd-item-row.selected .cmd-item-cat-tag.case,
+.cmd-palette-backdrop.light-mode .cmd-item-row.selected .cmd-item-cat-tag.case {
   background: #d1fae5;
-  color: #065f46;
+  color: #022c22;
   border-color: #6ee7b7;
+}
+
+@media (max-width: 640px) {
+  .cmd-palette-backdrop {
+    padding: 78px 12px 20px 12px;
+  }
+  .cmd-results-list {
+    max-height: min(350px, 52vh);
+  }
 }

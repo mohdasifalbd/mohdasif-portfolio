@@ -11,6 +11,12 @@ import { onRequestPost as handleUnpublishPost } from '../functions/api/admin/pub
 import { onRequestGet as handleNavGet } from '../functions/api/admin/navigation'
 import { onRequestGet as handleContentGet } from '../functions/api/admin/content'
 import { onRequestGet as handleAssetsGet } from '../functions/api/admin/assets'
+import { onRequestGet as handleMessagesGet } from '../functions/api/admin/messages/index'
+import {
+  onRequestGet as handleMessageDetailGet,
+  onRequestPatch as handleMessageDetailPatch,
+  onRequestDelete as handleMessageDetailDelete,
+} from '../functions/api/admin/messages/[id]'
 
 // Helper functions to generate RS256 test keypair and signed JWTs
 let testPublicJwk: any
@@ -371,5 +377,58 @@ describe('Cloudflare Access Zero Trust Server-Side Authentication Suite', () => 
     const req = new Request('https://mohdasif.co.in/api/admin/assets')
     const res = await handleAssetsGet({ request: req, env: testEnv } as any)
     expect(res.status).toBe(401)
+  })
+
+  it('blocks unauthenticated requests to /api/admin/messages with HTTP 401', async () => {
+    const req = new Request('https://mohdasif.co.in/api/admin/messages')
+    const res = await handleMessagesGet({ request: req, env: testEnv } as any)
+    expect(res.status).toBe(401)
+    const data = await res.json()
+    expect(data.success).toBe(false)
+  })
+
+  it('blocks unauthenticated requests to /api/admin/messages/:id (GET, PATCH, DELETE) with HTTP 401', async () => {
+    const reqGet = new Request('https://mohdasif.co.in/api/admin/messages/msg-test-123')
+    const resGet = await handleMessageDetailGet({ request: reqGet, env: testEnv, params: { id: 'msg-test-123' } } as any)
+    expect(resGet.status).toBe(401)
+
+    const reqPatch = new Request('https://mohdasif.co.in/api/admin/messages/msg-test-123', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'Read' }),
+    })
+    const resPatch = await handleMessageDetailPatch({ request: reqPatch, env: testEnv, params: { id: 'msg-test-123' } } as any)
+    expect(resPatch.status).toBe(401)
+
+    const reqDelete = new Request('https://mohdasif.co.in/api/admin/messages/msg-test-123', { method: 'DELETE' })
+    const resDelete = await handleMessageDetailDelete({ request: reqDelete, env: testEnv, params: { id: 'msg-test-123' } } as any)
+    expect(resDelete.status).toBe(401)
+  })
+
+  it('authorizes authenticated administrator to access /api/admin/messages with valid assertion', async () => {
+    const now = Math.floor(Date.now() / 1000)
+    const validJwt = await signTestJwt(
+      {
+        iss: 'https://long-violet-b58c.cloudflareaccess.com',
+        aud: 'd43148b17f56f44e8515a53314eb888a59a178ceb8f59bee7b9573b60b8ac969',
+        sub: 'usr-admin-01',
+        email: 'Mohdasifalbd@gmail.com',
+        name: 'Mohd Asif',
+        exp: now + 3600,
+        iat: now,
+      },
+      testPrivateKey,
+      TEST_KID
+    )
+
+    const req = new Request('https://mohdasif.co.in/api/admin/messages', {
+      headers: {
+        'Cf-Access-Jwt-Assertion': validJwt,
+      },
+    })
+    const res = await handleMessagesGet({ request: req, env: testEnv } as any)
+    expect(res.status).toBe(200)
+    const json = await res.json()
+    expect(json.success).toBe(true)
   })
 })

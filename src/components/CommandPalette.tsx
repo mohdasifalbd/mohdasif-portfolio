@@ -55,16 +55,30 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
-  // Focus input on open
+  // Focus input on open, lock body scroll, save trigger for focus restoration
   useEffect(() => {
     if (isOpen) {
+      triggerRef.current = document.activeElement as HTMLElement | null;
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
       setQuery('');
       setSelectedCategory('All');
       setSelectedIndex(0);
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
       setTimeout(() => {
         inputRef.current?.focus();
       }, 50);
+
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        triggerRef.current?.focus();
+      };
     }
   }, [isOpen]);
 
@@ -291,33 +305,35 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
   ], [navigate, onClose, theme, toggleTheme, copiedEmail]);
 
-  // Filter commands
-  const filteredCommands = useMemo(() => {
-    let list = commands;
-    if (activeNavKeys) {
-      list = list.filter((cmd) => {
-        if (cmd.category === 'Navigation' && cmd.navKey) {
-          if (cmd.navKey === 'journey') {
-            return activeNavKeys.has('journey') || activeNavKeys.has('experience');
-          }
-          if (cmd.navKey === 'skills') {
-            return activeNavKeys.has('skills');
-          }
-          if (cmd.navKey === 'projects') {
-            return activeNavKeys.has('projects');
-          }
-          if (cmd.navKey === 'about') {
-            return activeNavKeys.has('about') || activeNavKeys.has('education');
-          }
-          if (cmd.navKey === 'achievements') {
-            return activeNavKeys.has('achievements') || activeNavKeys.has('certifications');
-          }
-          return activeNavKeys.has(cmd.navKey);
+  // Base available commands (respects disabled navigation tabs from CMS)
+  const availableCommands = useMemo(() => {
+    if (!activeNavKeys) return commands;
+    return commands.filter((cmd) => {
+      if (cmd.category === 'Navigation' && cmd.navKey) {
+        if (cmd.navKey === 'journey') {
+          return activeNavKeys.has('journey') || activeNavKeys.has('experience');
         }
-        return true;
-      });
-    }
+        if (cmd.navKey === 'skills') {
+          return activeNavKeys.has('skills');
+        }
+        if (cmd.navKey === 'projects') {
+          return activeNavKeys.has('projects');
+        }
+        if (cmd.navKey === 'about') {
+          return activeNavKeys.has('about') || activeNavKeys.has('education');
+        }
+        if (cmd.navKey === 'achievements') {
+          return activeNavKeys.has('achievements') || activeNavKeys.has('certifications');
+        }
+        return activeNavKeys.has(cmd.navKey);
+      }
+      return true;
+    });
+  }, [commands, activeNavKeys]);
 
+  // Filter commands by category and search query
+  const filteredCommands = useMemo(() => {
+    let list = availableCommands;
     if (selectedCategory !== 'All') {
       list = list.filter((cmd) => cmd.category === selectedCategory);
     }
@@ -331,12 +347,38 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       const matchKeywords = cmd.keywords?.some((k) => k.toLowerCase().includes(q)) ?? false;
       return matchTitle || matchSubtitle || matchCategory || matchKeywords;
     });
-  }, [commands, query, activeNavKeys, selectedCategory]);
+  }, [availableCommands, query, selectedCategory]);
 
-  // Handle keyboard navigation inside palette
+  // Handle keyboard navigation, focus trap, and shortcuts inside palette
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
+
+      // Focus trap within modal
+      if (e.key === 'Tab') {
+        if (modalRef.current) {
+          const focusable = modalRef.current.querySelectorAll<HTMLElement>(
+            'input, button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          if (focusable.length > 0) {
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey) {
+              if (document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+              }
+            } else {
+              if (document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+              }
+            }
+            return;
+          }
+        }
+      }
 
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -345,6 +387,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         e.preventDefault();
         setSelectedIndex((prev) => (prev - 1 + filteredCommands.length) % (filteredCommands.length || 1));
       } else if (e.key === 'Enter') {
+        if (document.activeElement?.tagName === 'BUTTON') return;
         e.preventDefault();
         if (filteredCommands[selectedIndex]) {
           filteredCommands[selectedIndex].action();
@@ -359,9 +402,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, filteredCommands, selectedIndex, onClose]);
 
-  // Reset selected index when query or category changes
+  // Reset selected index and scroll position when query or category changes
   useEffect(() => {
     setSelectedIndex(0);
+    if (listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
   }, [query, selectedCategory]);
 
   // Scroll active item into view
@@ -382,14 +428,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const modalElement = (
     <div
-      className="cmd-palette-backdrop animate-fade-in"
+      className={`cmd-palette-backdrop animate-fade-in ${theme === 'light' ? 'light-mode light' : 'dark-mode dark'}`}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Executive Command Palette"
     >
       <div
-        className="cmd-palette-modal"
+        ref={modalRef}
+        className={`cmd-palette-modal ${theme === 'light' ? 'light-mode' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
@@ -398,6 +445,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="cmd-results-list"
+            aria-activedescendant={filteredCommands[selectedIndex] ? `cmd-item-${filteredCommands[selectedIndex].id}` : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search commands, runbooks, architecture diagrams, or jump to page..."
@@ -423,8 +475,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="cmd-cat-filter-bar" role="tablist" aria-label="Command Category Filters">
           {(['All', 'Navigation', 'Actions', 'Architecture', 'Case Studies'] as const).map((cat) => {
             const count = cat === 'All'
-              ? commands.length
-              : commands.filter((c) => c.category === cat).length;
+              ? availableCommands.length
+              : availableCommands.filter((c) => c.category === cat).length;
             const isCatActive = selectedCategory === cat;
             return (
               <button
@@ -444,7 +496,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
         {/* Results List */}
         <div
+          id="cmd-results-list"
           ref={listRef}
+          role="listbox"
+          aria-label="Commands and Resources"
           className="cmd-results-list"
         >
           {filteredCommands.length === 0 ? (
@@ -460,6 +515,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               return (
                 <div
                   key={cmd.id}
+                  id={`cmd-item-${cmd.id}`}
+                  role="option"
+                  aria-selected={isSelected}
                   data-active={isSelected}
                   onClick={cmd.action}
                   onMouseEnter={() => setSelectedIndex(idx)}

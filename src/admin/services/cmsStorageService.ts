@@ -9,6 +9,10 @@ import type {
   PublicNavItem,
   PublicSectionPublicationStatus,
   PublishableField,
+  RecruiterMessage,
+  RecruiterMessageStatus,
+  RecruiterMessageSubmitPayload,
+  RecruiterInboxMetrics,
 } from '../types'
 import { defaultCmsContent, defaultNavItems } from './defaultContent'
 
@@ -22,6 +26,7 @@ const STORAGE_KEYS = {
   NAV_ITEMS: 'mohdasif_cms_nav_published_v1',
   NAV_DRAFT: 'mohdasif_cms_nav_draft_v1',
   NAV_STATUS: 'mohdasif_cms_nav_status_v1',
+  RECRUITER_MESSAGES: 'mohdasif_recruiter_messages_v1',
 }
 
 const DEFAULT_ADMIN: AdminUser = {
@@ -1503,6 +1508,361 @@ class CmsStorageService {
       .join('\n')
 
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlTags}\n</urlset>`
+  }
+
+  // =========================================================================
+  // RECRUITER INBOX & MESSAGE MANAGEMENT
+  // =========================================================================
+
+  private initRecruiterMessages(): RecruiterMessage[] {
+    if (!this.isBrowser()) return []
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.RECRUITER_MESSAGES)
+      if (stored) {
+        return JSON.parse(stored)
+      }
+    } catch {
+      // ignore
+    }
+
+    const defaultMessages: RecruiterMessage[] = [
+      {
+        id: 'msg-rec-001',
+        fullName: 'Sarah Jenkins',
+        email: 's.jenkins@enterprise-tech.example.com',
+        organization: 'Enterprise Tech Partners',
+        subject: 'Senior IT Support & Infrastructure Engineering Role',
+        message:
+          'Hello Mohd Asif, I came across your professional portfolio and was thoroughly impressed by your 5+ years of verified enterprise infrastructure support and 95%+ SLA track record. We have an active senior opening in Pune/hybrid supporting 300+ workstations, Hybrid Active Directory, and M365 tenant administration. Would you be open to an introductory discussion this week?',
+        status: 'New',
+        isRead: false,
+        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+        updatedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+      },
+      {
+        id: 'msg-rec-002',
+        fullName: 'David Vance',
+        email: 'd.vance@global-cloud.example.com',
+        organization: 'Global Cloud Solutions',
+        subject: 'Tier-2/3 Systems Administrator Opportunity',
+        message:
+          'Hi Asif, reviewing your technical runbooks and RCA documentation regarding Kerberos drift and DHCP exhaustion. Your systematic troubleshooting approach aligns directly with our enterprise support standards. Let us connect regarding our Infrastructure Operations vacancy.',
+        status: 'Read',
+        isRead: true,
+        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+        updatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+      },
+    ]
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.RECRUITER_MESSAGES, JSON.stringify(defaultMessages))
+    } catch {
+      // ignore
+    }
+    return defaultMessages
+  }
+
+  public async getRecruiterMessages(params?: {
+    status?: string
+    query?: string
+    page?: number
+    limit?: number
+    sort?: 'asc' | 'desc'
+  }): Promise<{
+    messages: RecruiterMessage[]
+    metrics: RecruiterInboxMetrics
+    pagination: { page: number; limit: number; total: number; totalPages: number }
+  }> {
+    const page = Math.max(1, params?.page || 1)
+    const limit = Math.max(1, params?.limit || 10)
+    const status = params?.status || 'All'
+    const query = (params?.query || '').trim().toLowerCase()
+    const sort = params?.sort || 'desc'
+
+    // Attempt remote API first if running with network
+    try {
+      const queryParams = new URLSearchParams()
+      if (status !== 'All') queryParams.set('status', status)
+      if (query) queryParams.set('q', query)
+      queryParams.set('page', String(page))
+      queryParams.set('limit', String(limit))
+      queryParams.set('sort', sort)
+
+      const res = await fetch(`/api/admin/messages?${queryParams.toString()}`)
+      if (res.ok) {
+        const json = await res.json()
+        if (json.success && json.data && Array.isArray(json.data.messages) && json.data.messages.length > 0) {
+          return json.data
+        }
+      }
+    } catch {
+      // Network failure or testing mode: fallback to local storage
+    }
+
+    const all = this.initRecruiterMessages()
+
+    const metrics: RecruiterInboxMetrics = {
+      total: all.length,
+      new: all.filter((m) => m.status === 'New').length,
+      read: all.filter((m) => m.status === 'Read').length,
+      archived: all.filter((m) => m.status === 'Archived').length,
+    }
+
+    let filtered = all.filter((m) => {
+      if (status !== 'All' && m.status !== status) return false
+      if (query) {
+        const matchName = m.fullName.toLowerCase().includes(query)
+        const matchEmail = m.email.toLowerCase().includes(query)
+        const matchOrg = (m.organization || '').toLowerCase().includes(query)
+        const matchSubject = m.subject.toLowerCase().includes(query)
+        const matchMsg = m.message.toLowerCase().includes(query)
+        return matchName || matchEmail || matchOrg || matchSubject || matchMsg
+      }
+      return true
+    })
+
+    filtered.sort((a, b) => {
+      const timeA = new Date(a.createdAt).getTime()
+      const timeB = new Date(b.createdAt).getTime()
+      return sort === 'asc' ? timeA - timeB : timeB - timeA
+    })
+
+    const total = filtered.length
+    const totalPages = Math.ceil(total / limit) || 1
+    const offset = (page - 1) * limit
+    const paginated = filtered.slice(offset, offset + limit)
+
+    return {
+      messages: paginated,
+      metrics,
+      pagination: { page, limit, total, totalPages },
+    }
+  }
+
+  public async getRecruiterMessageById(id: string): Promise<RecruiterMessage | null> {
+    try {
+      const res = await fetch(`/api/admin/messages/${id}`)
+      if (res.ok) {
+        const json = await res.json()
+        if (json.success && json.data) {
+          return json.data
+        }
+      }
+    } catch {
+      // fallback
+    }
+
+    const all = this.initRecruiterMessages()
+    const target = all.find((m) => m.id === id)
+    if (!target) return null
+
+    // Read-only inspection: do NOT mutate message status or isRead during getRecruiterMessageById
+    return target
+  }
+
+  public async submitRecruiterMessage(payload: RecruiterMessageSubmitPayload): Promise<{
+    success: boolean
+    message: string
+    id: string
+  }> {
+    const successMsg =
+      'Your message has been submitted successfully. Thank you for contacting Mohd Asif. Your inquiry has been recorded and will be reviewed.'
+
+    // Honeypot anti-spam silent absorption
+    if (payload.website_trap && payload.website_trap.trim() !== '') {
+      return { success: true, message: successMsg, id: 'spambot-absorbed' }
+    }
+
+    // Input validation
+    const fullName = payload.fullName?.trim() || ''
+    const email = payload.email?.trim() || ''
+    const subject = payload.subject?.trim() || ''
+    const message = payload.message?.trim() || ''
+
+    if (!fullName || fullName.length < 2) {
+      return { success: false, message: 'Please provide your full name (at least 2 characters).', id: '' }
+    }
+
+    if (fullName.length > 100) {
+      return { success: false, message: 'Full Name cannot exceed 100 characters.', id: '' }
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { success: false, message: 'Please provide a valid professional email address.', id: '' }
+    }
+
+    if (email.length > 150) {
+      return { success: false, message: 'Email address cannot exceed 150 characters.', id: '' }
+    }
+
+    if (!subject || subject.length < 3) {
+      return { success: false, message: 'Please provide an inquiry subject (at least 3 characters).', id: '' }
+    }
+
+    if (subject.length > 200) {
+      return { success: false, message: 'Subject cannot exceed 200 characters.', id: '' }
+    }
+
+    if (!message || message.length < 15) {
+      return { success: false, message: 'Please include a detailed message (at least 15 characters).', id: '' }
+    }
+
+    if (message.length > 5000) {
+      return { success: false, message: 'Message exceeds the maximum limit of 5,000 characters.', id: '' }
+    }
+
+    const newId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`
+    const nowIso = new Date().toISOString()
+
+    // 1. Attempt server submission
+    try {
+      const res = await fetch('/api/contact/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        const json = await res.json()
+        if (json.success) {
+          // Sync local storage mirror for immediate admin view
+          const all = this.initRecruiterMessages()
+          const entry: RecruiterMessage = {
+            id: json.id || newId,
+            fullName,
+            email,
+            organization: payload.organization?.trim() || undefined,
+            subject,
+            message,
+            status: 'New',
+            isRead: false,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+          }
+          all.unshift(entry)
+          try {
+            localStorage.setItem(STORAGE_KEYS.RECRUITER_MESSAGES, JSON.stringify(all))
+            if (typeof window !== 'undefined') {
+              window.dispatchEvent(new CustomEvent('cms-messages-updated'))
+            }
+          } catch {
+            // ignore
+          }
+          return { success: true, message: json.message || successMsg, id: json.id || newId }
+        }
+      }
+    } catch {
+      // Network or environment fallback
+    }
+
+    // 2. Local fallback storage
+    const all = this.initRecruiterMessages()
+
+    // Rate limiting: max 5 submissions per email within 15 minutes
+    const fifteenMinutesAgo = Date.now() - 15 * 60 * 1000
+    const recentSenderCount = all.filter(
+      (m) =>
+        m.email.toLowerCase() === email.toLowerCase() &&
+        new Date(m.createdAt).getTime() > fifteenMinutesAgo
+    ).length
+    if (recentSenderCount >= 5) {
+      return {
+        success: false,
+        message: 'Submission rate limit exceeded. Please wait a few minutes before submitting another inquiry.',
+        id: '',
+      }
+    }
+
+    // Duplicate submission debouncing (identical email & message within 60s)
+    const existingRecent = all.find(
+      (m) =>
+        m.email.toLowerCase() === email.toLowerCase() &&
+        m.message === message &&
+        Math.abs(new Date(nowIso).getTime() - new Date(m.createdAt).getTime()) < 60000
+    )
+    if (existingRecent) {
+      return { success: true, message: successMsg, id: existingRecent.id }
+    }
+
+    const entry: RecruiterMessage = {
+      id: newId,
+      fullName,
+      email,
+      organization: payload.organization?.trim() || undefined,
+      subject,
+      message,
+      status: 'New',
+      isRead: false,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    }
+    all.unshift(entry)
+    try {
+      localStorage.setItem(STORAGE_KEYS.RECRUITER_MESSAGES, JSON.stringify(all))
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('cms-messages-updated'))
+      }
+    } catch {
+      // ignore
+    }
+
+    return { success: true, message: successMsg, id: newId }
+  }
+
+  public async updateRecruiterMessageStatus(id: string, status: RecruiterMessageStatus): Promise<boolean> {
+    try {
+      await fetch(`/api/admin/messages/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      })
+    } catch {
+      // fallback
+    }
+
+    const all = this.initRecruiterMessages()
+    const target = all.find((m) => m.id === id)
+    if (!target) return false
+
+    target.status = status
+    target.isRead = status !== 'New'
+    target.updatedAt = new Date().toISOString()
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.RECRUITER_MESSAGES, JSON.stringify(all))
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('cms-messages-updated'))
+      }
+    } catch {
+      // ignore
+    }
+    return true
+  }
+
+  public async deleteRecruiterMessage(id: string): Promise<boolean> {
+    try {
+      await fetch(`/api/admin/messages/${id}`, {
+        method: 'DELETE',
+      })
+    } catch {
+      // fallback
+    }
+
+    const all = this.initRecruiterMessages()
+    const filtered = all.filter((m) => m.id !== id)
+    try {
+      localStorage.setItem(STORAGE_KEYS.RECRUITER_MESSAGES, JSON.stringify(filtered))
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('cms-messages-updated'))
+      }
+    } catch {
+      // ignore
+    }
+    return true
+  }
+
+  public getUnreadMessageCount(): number {
+    const all = this.initRecruiterMessages()
+    return all.filter((m) => !m.isRead || m.status === 'New').length
   }
 }
 

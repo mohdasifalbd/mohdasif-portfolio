@@ -87,14 +87,13 @@ describe('Phase 2 Improvements Verification Suite', () => {
   })
 
   // 4. Contact Form Notice Test
-  it('displays accurate notice that submitting opens default email application with message prepared', () => {
+  it('displays accurate notice that submissions are recorded securely in Cloudflare D1 inquiry database', () => {
     render(<ContactForm />)
 
     const notice = screen.getByRole('note')
     expect(notice).toBeInTheDocument()
-    expect(notice).toHaveTextContent(/Submitting this form opens your default email application with your message prepared/i)
-    expect(notice).toHaveTextContent(/This website does not collect or store your form submission/i)
-    expect(notice).toHaveTextContent(/Your email provider's privacy practices apply after you send the message/i)
+    expect(notice).toHaveTextContent(/Submissions are recorded securely in our Cloudflare D1 inquiry database and reviewed directly by Mohd Asif/i)
+    expect(notice).toHaveTextContent(/Your information is never sold or shared with third parties/i)
   })
 
   // 5. Contact Form Copy Email Address Test

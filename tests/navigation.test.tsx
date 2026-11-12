@@ -142,7 +142,7 @@ describe('Portfolio Navigation and Route Tests', () => {
       </MemoryRouter>
     )
     expect(screen.getByRole('heading', { level: 1, name: /Get in Touch/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Dispatch Inquiry/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Submit Inquiry/i })).toBeInTheDocument()
   })
 
   it('renders 404 NotFound page for invalid route', () => {

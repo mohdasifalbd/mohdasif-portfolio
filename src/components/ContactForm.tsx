@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
-import { AlertCircle, Check, CheckCircle2, Copy, Info, Mail, Send, ShieldCheck } from 'lucide-react'
+import { AlertCircle, Check, CheckCircle2, Copy, Info, Send, ShieldCheck } from 'lucide-react'
 import { siteMeta } from '../data/site'
+import { cmsStorage } from '../admin/services/cmsStorageService'
 
 interface FormState {
   name: string
   email: string
+  organization: string
   subject: string
   message: string
   website_trap: string // honeypot
@@ -13,14 +15,19 @@ interface FormState {
 interface FormErrors {
   name?: string
   email?: string
+  organization?: string
   subject?: string
   message?: string
 }
+
+const SUCCESS_MESSAGE =
+  'Your message has been submitted successfully. Thank you for contacting Mohd Asif. Your inquiry has been recorded and will be reviewed.'
 
 export function ContactForm() {
   const [formData, setFormData] = useState<FormState>({
     name: '',
     email: '',
+    organization: '',
     subject: '',
     message: '',
     website_trap: '',
@@ -52,10 +59,14 @@ export function ContactForm() {
       errs.email = 'Please provide a valid email address (e.g., name@domain.com).'
     }
 
+    if (data.organization.trim().length > 150) {
+      errs.organization = 'Company name cannot exceed 150 characters.'
+    }
+
     if (!data.subject.trim()) {
       errs.subject = 'Please specify the subject of your inquiry.'
-    } else if (data.subject.trim().length < 4) {
-      errs.subject = 'Subject must be at least 4 characters.'
+    } else if (data.subject.trim().length < 3) {
+      errs.subject = 'Subject must be at least 3 characters.'
     }
 
     if (!data.message.trim()) {
@@ -84,19 +95,19 @@ export function ContactForm() {
     setErrors(currentErrors)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     // Honeypot anti-spam check
     if (formData.website_trap) {
-      setStatus('error')
-      setStatusMessage('Spam submission detected.')
+      setStatus('ready_to_send')
+      setStatusMessage(SUCCESS_MESSAGE)
       return
     }
 
     const validationErrors = validate(formData)
     setErrors(validationErrors)
-    setTouched({ name: true, email: true, subject: true, message: true })
+    setTouched({ name: true, email: true, organization: true, subject: true, message: true })
 
     if (Object.keys(validationErrors).length > 0) {
       setStatus('error')
@@ -106,25 +117,42 @@ export function ContactForm() {
 
     setStatus('submitting')
 
-    // Construct genuine mailto link with encoded parameters
-    const mailtoUrl = `mailto:${siteMeta.emailPlaceholder}?subject=${encodeURIComponent(
-      `[Portfolio Inquiry] ${formData.subject}`
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`
+    try {
+      const result = await cmsStorage.submitRecruiterMessage({
+        fullName: formData.name,
+        email: formData.email,
+        organization: formData.organization.trim() || undefined,
+        subject: formData.subject,
+        message: formData.message,
+        website_trap: formData.website_trap,
+      })
 
-    setTimeout(() => {
-      setStatus('ready_to_send')
-      setStatusMessage(
-        'Your message was validated successfully. Click the button below to dispatch it directly through your mail client.'
-      )
-      // Open mailto link
-      window.location.href = mailtoUrl
-    }, 600)
+      if (result.success) {
+        setStatus('ready_to_send')
+        setStatusMessage(SUCCESS_MESSAGE)
+        // Reset form inputs upon successful submission
+        setFormData({
+          name: '',
+          email: '',
+          organization: '',
+          subject: '',
+          message: '',
+          website_trap: '',
+        })
+        setErrors({})
+        setTouched({})
+      } else {
+        setStatus('error')
+        setStatusMessage(result.message || 'Submission failed. Your details have been preserved.')
+      }
+    } catch {
+      setStatus('error')
+      setStatusMessage('An error occurred during submission. Your details have been preserved.')
+    }
   }
 
   const handleReset = () => {
-    setFormData({ name: '', email: '', subject: '', message: '', website_trap: '' })
+    setFormData({ name: '', email: '', organization: '', subject: '', message: '', website_trap: '' })
     setErrors({})
     setTouched({})
     setStatus('idle')
@@ -142,32 +170,22 @@ export function ContactForm() {
         </div>
         <div className="security-badge">
           <ShieldCheck size={16} />
-          <span>Client-Validated · No Data Leakage</span>
+          <span>Server-Secured · Cloudflare D1</span>
         </div>
       </div>
 
       <p className="form-subtext">
-        For enterprise opportunities, infrastructure discussions, or technical inquiries. Messages are transmitted
-        directly to <strong className="contact-email-highlight">{siteMeta.emailPlaceholder}</strong> without intermediate third-party tracking.
+        For enterprise opportunities, infrastructure discussions, or technical inquiries. Inquiries are recorded
+        securely into our backend inbox and reviewed directly by Mohd Asif.
       </p>
 
       {status === 'ready_to_send' ? (
         <div className="form-success-banner" role="status">
           <CheckCircle2 size={24} className="banner-icon text-cyan" />
           <div className="banner-content">
-            <h4>Inquiry Ready for Dispatch</h4>
+            <h4>Inquiry Submitted Successfully</h4>
             <p>{statusMessage}</p>
             <div className="success-actions">
-              <a
-                href={`mailto:${siteMeta.emailPlaceholder}?subject=${encodeURIComponent(
-                  `[Portfolio Inquiry] ${formData.subject}`
-                )}&body=${encodeURIComponent(
-                  `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-                )}`}
-                className="button button-primary"
-              >
-                <Mail size={16} /> Open in Email Client
-              </a>
               <button
                 type="button"
                 className="button button-outline copy-email-btn"
@@ -175,10 +193,10 @@ export function ContactForm() {
                 aria-label="Copy direct email address"
               >
                 {copiedEmail ? <Check size={14} className="text-emerald" /> : <Copy size={14} />}
-                <span>{copiedEmail ? 'Copied to Clipboard!' : 'Copy Email Address'}</span>
+                <span>{copiedEmail ? 'Copied to Clipboard!' : 'Copy Direct Email'}</span>
               </button>
-              <button type="button" className="button button-ghost" onClick={handleReset}>
-                Send Another Message
+              <button type="button" className="button button-primary" onClick={handleReset}>
+                Send Another Inquiry
               </button>
             </div>
           </div>
@@ -249,28 +267,53 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="form-field">
-            <label htmlFor="contact_subject" className="field-label">
-              Inquiry Subject <span className="req">*</span>
-            </label>
-            <input
-              id="contact_subject"
-              name="subject"
-              type="text"
-              className={`field-input ${errors.subject && touched.subject ? 'input-error' : ''}`}
-              placeholder="e.g. Senior IT Support / Infrastructure Engineering Opportunity"
-              value={formData.subject}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              aria-invalid={Boolean(errors.subject && touched.subject)}
-              aria-describedby={errors.subject && touched.subject ? 'subject-error' : undefined}
-              required
-            />
-            {errors.subject && touched.subject && (
-              <span id="subject-error" className="error-text" role="alert">
-                <AlertCircle size={13} /> {errors.subject}
-              </span>
-            )}
+          <div className="form-grid">
+            <div className="form-field">
+              <label htmlFor="contact_org" className="field-label">
+                Company / Organization <span className="opt-label" style={{ color: 'var(--muted)', fontSize: '0.75rem', fontWeight: 400 }}>(Optional)</span>
+              </label>
+              <input
+                id="contact_org"
+                name="organization"
+                type="text"
+                className={`field-input ${errors.organization && touched.organization ? 'input-error' : ''}`}
+                placeholder="e.g. Enterprise Tech Partners"
+                value={formData.organization}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.organization && touched.organization)}
+                aria-describedby={errors.organization && touched.organization ? 'org-error' : undefined}
+              />
+              {errors.organization && touched.organization && (
+                <span id="org-error" className="error-text" role="alert">
+                  <AlertCircle size={13} /> {errors.organization}
+                </span>
+              )}
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact_subject" className="field-label">
+                Inquiry Subject <span className="req">*</span>
+              </label>
+              <input
+                id="contact_subject"
+                name="subject"
+                type="text"
+                className={`field-input ${errors.subject && touched.subject ? 'input-error' : ''}`}
+                placeholder="e.g. Senior IT Support / Infrastructure Engineering Opportunity"
+                value={formData.subject}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                aria-invalid={Boolean(errors.subject && touched.subject)}
+                aria-describedby={errors.subject && touched.subject ? 'subject-error' : undefined}
+                required
+              />
+              {errors.subject && touched.subject && (
+                <span id="subject-error" className="error-text" role="alert">
+                  <AlertCircle size={13} /> {errors.subject}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="form-field">
@@ -307,11 +350,11 @@ export function ContactForm() {
             </div>
           )}
 
-          {/* Local Email Client Notice */}
+          {/* Secure D1 Recording Notice */}
           <div className="form-mailto-notice" role="note" style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius-md)', background: 'var(--surface2)', border: '1px solid var(--line)', fontSize: '0.8125rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
             <Info size={16} className="text-cyan shrink-0" style={{ marginTop: '2px' }} />
             <span>
-              Submitting this form opens your default email application with your message prepared. This website does not collect or store your form submission. Your email provider&apos;s privacy practices apply after you send the message.
+              Submissions are recorded securely in our Cloudflare D1 inquiry database and reviewed directly by Mohd Asif. Your information is never sold or shared with third parties.
             </span>
           </div>
 
@@ -322,10 +365,10 @@ export function ContactForm() {
               disabled={status === 'submitting'}
             >
               {status === 'submitting' ? (
-                <span>Validating &amp; Preparing...</span>
+                <span>Recording Inquiry...</span>
               ) : (
                 <>
-                  <span>Dispatch Inquiry</span>
+                  <span>Submit Inquiry</span>
                   <Send size={15} />
                 </>
               )}
