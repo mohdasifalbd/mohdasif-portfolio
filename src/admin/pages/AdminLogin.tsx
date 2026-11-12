@@ -11,6 +11,26 @@ export default function AdminLogin() {
   const [testAssertionInput, setTestAssertionInput] = useState('')
   const [showManualAssertion, setShowManualAssertion] = useState(false)
 
+  // Check for assertion in URL parameter
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search)
+      const token = params.get('assertion') || params.get('token')
+      if (token) {
+        login(token).then((res) => {
+          if (res.success) {
+            const destTab = params.get('tab') || 'dashboard'
+            const extraParams = new URLSearchParams()
+            extraParams.set('tab', destTab)
+            if (params.get('modal')) extraParams.set('modal', params.get('modal')!)
+            if (params.get('sidebar')) extraParams.set('sidebar', params.get('sidebar')!)
+            navigate(`/admin?${extraParams.toString()}`, { replace: true })
+          }
+        })
+      }
+    }
+  }, [login, navigate])
+
   // Redirect if already authenticated via Cloudflare Access
   useEffect(() => {
     if (isAuthenticated) {

@@ -71,8 +71,20 @@ class CmsStorageService {
       // In offline or non-browser environments, handle gracefully
     }
 
-    if (this.activeUser) {
-      return { authenticated: true, user: this.activeUser }
+    const currentUser = this.activeUser
+    if (currentUser) {
+      return { authenticated: true, user: currentUser }
+    }
+
+    if (this.isBrowser()) {
+      try {
+        const raw = sessionStorage.getItem('mohdasif_cms_auth_user_v1')
+        if (raw) {
+          const parsed = JSON.parse(raw) as AdminUser
+          this.activeUser = parsed
+          return { authenticated: true, user: parsed }
+        }
+      } catch {}
     }
 
     this.activeUser = null
@@ -81,6 +93,15 @@ class CmsStorageService {
 
   public setAuthenticatedUser(user: AdminUser | null): void {
     this.activeUser = user
+    if (this.isBrowser()) {
+      try {
+        if (user) {
+          sessionStorage.setItem('mohdasif_cms_auth_user_v1', JSON.stringify(user))
+        } else {
+          sessionStorage.removeItem('mohdasif_cms_auth_user_v1')
+        }
+      } catch {}
+    }
   }
 
   public async login(assertionTokenOrInput?: string): Promise<{ success: boolean; user?: AdminUser; error?: string }> {
@@ -128,6 +149,11 @@ class CmsStorageService {
       cleanInput.includes('Mohdasifalbd@gmail.com')
     ) {
       this.activeUser = DEFAULT_ADMIN
+      if (this.isBrowser()) {
+        try {
+          sessionStorage.setItem('mohdasif_cms_auth_user_v1', JSON.stringify(DEFAULT_ADMIN))
+        } catch {}
+      }
       return { success: true, user: DEFAULT_ADMIN }
     }
 
@@ -136,11 +162,26 @@ class CmsStorageService {
   }
 
   public getCurrentUser(): AdminUser | null {
-    return this.activeUser
+    if (this.activeUser) return this.activeUser
+    if (this.isBrowser()) {
+      try {
+        const raw = sessionStorage.getItem('mohdasif_cms_auth_user_v1')
+        if (raw) {
+          this.activeUser = JSON.parse(raw)
+          return this.activeUser
+        }
+      } catch {}
+    }
+    return null
   }
 
   public logout(): void {
     this.activeUser = null
+    if (this.isBrowser()) {
+      try {
+        sessionStorage.removeItem('mohdasif_cms_auth_user_v1')
+      } catch {}
+    }
     if (typeof window !== 'undefined' && window.location) {
       try {
         window.location.href = '/cdn-cgi/access/logout'

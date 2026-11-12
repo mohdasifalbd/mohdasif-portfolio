@@ -1,0 +1,835 @@
+{
+  "specialTargets": [
+    {
+      "target": ".resume-sheet",
+      "matches": [
+        [
+          ".resume-sheet",
+          [
+            {
+              "file": "styles/print.css",
+              "line": 32,
+              "media": "@media print {",
+              "declarations": "border: none !important; box-shadow: none !important; padding: 0 !important; background: #ffffff !important; color: #000000 !important;"
+            },
+            {
+              "file": "styles/public/navigation.css",
+              "line": 399,
+              "media": "@media (max-width: 768px) {",
+              "declarations": "padding: 24px;"
+            },
+            {
+              "file": "styles/public/pages.css",
+              "line": 1301,
+              "media": null,
+              "declarations": "background: var(--surface-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 48px; box-shadow: 0 16px 42px -6px rgba(0, 0, 0, 0.4);"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "target": ".terminal-input",
+      "matches": [
+        [
+          ".app-root.light .powershell-terminal-wrapper .terminal-input-bar",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 403,
+              "media": null,
+              "declarations": "display: flex; align-items: center; gap: 10px; border-top: 1px solid rgba(148, 163, 184, 0.15) !important; background: #090e1b !important; padding: 12px 16px;"
+            }
+          ]
+        ],
+        [
+          ".app-root.light .powershell-terminal-wrapper .terminal-input",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 423,
+              "media": null,
+              "declarations": "flex: 1; background: transparent !important; border: none; color: #f8fafc !important; font-family: var(--font-mono); font-size: 0.8125rem;"
+            }
+          ]
+        ],
+        [
+          ".app-root.light .powershell-terminal-wrapper .terminal-input:focus:not(:focus-visible)",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 434,
+              "media": null,
+              "declarations": "outline: none;"
+            }
+          ]
+        ],
+        [
+          ".powershell-terminal-wrapper .terminal-input:focus-visible",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 438,
+              "media": null,
+              "declarations": "outline: 2px solid var(--cyan-bright) !important; outline-offset: 2px !important; border-radius: 2px;"
+            }
+          ]
+        ],
+        [
+          ".app-root.light .powershell-terminal-wrapper .terminal-input::placeholder",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 446,
+              "media": null,
+              "declarations": "color: #64748b !important;"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "target": ".admin-modal-card",
+      "matches": [
+        [
+          ".admin-modal-card",
+          [
+            {
+              "file": "styles/admin/components.css",
+              "line": 26,
+              "media": null,
+              "declarations": "background: var(--surface2); border: 1px solid var(--line); box-shadow: var(--shadow-lg); border-radius: var(--radius-xl);"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "target": ".admin-nav-item",
+      "matches": []
+    },
+    {
+      "target": ".button",
+      "matches": [
+        [
+          ".button",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 90,
+              "media": null,
+              "declarations": "display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap;"
+            }
+          ]
+        ],
+        [
+          ".button:hover",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 104,
+              "media": null,
+              "declarations": "transform: translateY(-2px);"
+            }
+          ]
+        ],
+        [
+          ".button-primary",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 108,
+              "media": null,
+              "declarations": "background: linear-gradient(135deg, var(--blue), #1d4ed8); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, var(--shadow-blue); letter-spacing: 0.02em;"
+            }
+          ]
+        ],
+        [
+          ".button-primary:hover",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 116,
+              "media": null,
+              "declarations": "background: linear-gradient(135deg, #1d4ed8, #1e40af); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 12px 36px rgba(37, 99, 235, 0.45);"
+            }
+          ]
+        ],
+        [
+          ".button-ghost",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 121,
+              "media": null,
+              "declarations": "background: var(--surface2); color: var(--text); border: 1px solid var(--border-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);"
+            }
+          ]
+        ],
+        [
+          ".button-ghost:hover",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 129,
+              "media": null,
+              "declarations": "background: var(--surface-hover); border-color: var(--line-strong);"
+            }
+          ]
+        ],
+        [
+          ".button-outline",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 134,
+              "media": null,
+              "declarations": "background: transparent; color: var(--cyan); border: 1px solid var(--line-strong);"
+            }
+          ]
+        ],
+        [
+          ".button-outline:hover",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 140,
+              "media": null,
+              "declarations": "background: rgba(37, 99, 235, 0.12); border-color: var(--cyan-bright);"
+            }
+          ]
+        ],
+        [
+          ".hero-actions .button",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 492,
+              "media": "@media (max-width: 640px) {",
+              "declarations": "width: 100%; justify-content: center;"
+            }
+          ]
+        ],
+        [
+          ".app-root.light .powershell-terminal-wrapper .button-copy-code",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 366,
+              "media": null,
+              "declarations": "display: inline-flex; align-items: center; gap: 5px; background: rgba(148, 163, 184, 0.12) !important; border: 1px solid rgba(148, 163, 184, 0.25) !important; border-radius: 6px; padding: 4px 10px; color: #cbd5e1 !important; font-size: 0.6875rem; cursor: pointer; transition: all 0.15s ease;"
+            }
+          ]
+        ],
+        [
+          ".powershell-terminal-wrapper .button-copy-code:hover",
+          [
+            {
+              "file": "styles/public/terminal.css",
+              "line": 380,
+              "media": null,
+              "declarations": "color: #ffffff !important; background: rgba(148, 163, 184, 0.25) !important;"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "target": ".card",
+      "matches": [
+        [
+          ".card-explore-pill",
+          [
+            {
+              "file": "styles/public/components.css",
+              "line": 386,
+              "media": null,
+              "declarations": "display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--cyan);"
+            }
+          ]
+        ],
+        [
+          ".card-verified-border",
+          [
+            {
+              "file": "styles/public/pages.css",
+              "line": 608,
+              "media": null,
+              "declarations": "border-left: 3px solid var(--success);"
+            }
+          ]
+        ],
+        [
+          ".card-pending-border",
+          [
+            {
+              "file": "styles/public/pages.css",
+              "line": 612,
+              "media": null,
+              "declarations": "border-left: 3px solid var(--warning);"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "target": ".field-input",
+      "matches": []
+    }
+  ],
+  "sameFileDuplicates": [
+    {
+      "sel": ".privacy-guarantee-card",
+      "list": [
+        {
+          "file": "styles/public/pages.css",
+          "line": 1812,
+          "media": null,
+          "declarations": "background: var(--surface-glass-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1924,
+          "media": null,
+          "declarations": "border-left: 3px solid var(--cyan);"
+        }
+      ]
+    }
+  ],
+  "crossFileDuplicates": [
+    {
+      "sel": ".admin-tab-btn:focus-visible",
+      "list": [
+        {
+          "file": "styles/admin/components.css",
+          "line": 7,
+          "media": null,
+          "declarations": "outline: 2px solid var(--cyan-bright) !important; outline-offset: 2px !important;"
+        },
+        {
+          "file": "styles/reset.css",
+          "line": 122,
+          "media": null,
+          "declarations": "outline: 2px solid var(--cyan-bright) !important; outline-offset: 2px !important;"
+        }
+      ]
+    },
+    {
+      "sel": "to",
+      "list": [
+        {
+          "file": "styles/admin/dashboard.css",
+          "line": 7,
+          "media": null,
+          "declarations": "opacity: 1; transform: translateY(0); }"
+        },
+        {
+          "file": "styles/public/components.css",
+          "line": 470,
+          "media": null,
+          "declarations": "opacity: 1; transform: translateY(0);"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 2106,
+          "media": null,
+          "declarations": "transform: rotate(360deg); }"
+        }
+      ]
+    },
+    {
+      "sel": ".site-container",
+      "list": [
+        {
+          "file": "styles/layout.css",
+          "line": 7,
+          "media": null,
+          "declarations": "width: 100%; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px;"
+        },
+        {
+          "file": "styles/print.css",
+          "line": 26,
+          "media": "@media print {",
+          "declarations": "max-width: 100% !important; padding: 0 !important; margin: 0 !important;"
+        }
+      ]
+    },
+    {
+      "sel": ".container-narrow",
+      "list": [
+        {
+          "file": "styles/layout.css",
+          "line": 19,
+          "media": null,
+          "declarations": "max-width: 860px;"
+        },
+        {
+          "file": "styles/print.css",
+          "line": 26,
+          "media": "@media print {",
+          "declarations": "max-width: 100% !important; padding: 0 !important; margin: 0 !important;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-bottom-cta",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 17,
+          "media": "@media print {",
+          "declarations": "display: none !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1586,
+          "media": null,
+          "declarations": "background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; text-align: center; margin-top: 36px;"
+        }
+      ]
+    },
+    {
+      "sel": "body",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 21,
+          "media": "@media print {",
+          "declarations": "background: #ffffff !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/reset.css",
+          "line": 162,
+          "media": null,
+          "declarations": "margin: 0; padding: 0; min-width: 320px; background-color: var(--bg); color: var(--text); overflow-x: hidden;"
+        }
+      ]
+    },
+    {
+      "sel": "html",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 21,
+          "media": "@media print {",
+          "declarations": "background: #ffffff !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/reset.css",
+          "line": 132,
+          "media": null,
+          "declarations": "scroll-behavior: smooth; font-family: var(--font-body); color: var(--text); background-color: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;"
+        },
+        {
+          "file": "styles/reset.css",
+          "line": 156,
+          "media": "@media (prefers-reduced-motion: reduce) {",
+          "declarations": "scroll-behavior: auto !important;"
+        }
+      ]
+    },
+    {
+      "sel": ".app-root",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 21,
+          "media": "@media print {",
+          "declarations": "background: #ffffff !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/navigation.css",
+          "line": 7,
+          "media": null,
+          "declarations": "min-height: 100vh; display: flex; flex-direction: column; background-color: var(--bg); background-image: radial-gradient(ellipse 70% 45% at 50% -5%, var(--glow-hero) 0%, transparent 65%), radial-gradient(circle at 90% 25%, var(--glow-cyan) 0%, transparent 45%), radial-gradient(circle at 10% 60%, rgba(37, 99, 235, 0.06) 0%, transparent 50%), linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px; background-position: 0 0, 0 0, 0 0, -1px -1px, -1px -1px;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-sheet",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 32,
+          "media": "@media print {",
+          "declarations": "border: none !important; box-shadow: none !important; padding: 0 !important; background: #ffffff !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/navigation.css",
+          "line": 399,
+          "media": "@media (max-width: 768px) {",
+          "declarations": "padding: 24px;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1301,
+          "media": null,
+          "declarations": "background: var(--surface-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: 48px; box-shadow: 0 16px 42px -6px rgba(0, 0, 0, 0.4);"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-header",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 40,
+          "media": "@media print {",
+          "declarations": "border-bottom: 2px solid #000000 !important;"
+        },
+        {
+          "file": "styles/public/navigation.css",
+          "line": 403,
+          "media": "@media (max-width: 768px) {",
+          "declarations": "flex-direction: column; gap: 16px;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1311,
+          "media": null,
+          "declarations": "display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; border-bottom: 2px solid var(--line); margin-bottom: 32px; gap: 24px;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-name",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 44,
+          "media": "@media print {",
+          "declarations": "color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1321,
+          "media": null,
+          "declarations": "font-size: 32px; margin: 0 0 4px; letter-spacing: -0.02em;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-title",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 48,
+          "media": "@media print {",
+          "declarations": "color: #1d4ed8 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1327,
+          "media": null,
+          "declarations": "display: block; font-size: 15px; font-weight: 600; color: var(--cyan); margin-bottom: 4px;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-section .section-title",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 48,
+          "media": "@media print {",
+          "declarations": "color: #1d4ed8 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1366,
+          "media": null,
+          "declarations": "display: flex; align-items: center; gap: 8px; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyan); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 16px;"
+        }
+      ]
+    },
+    {
+      "sel": ".exp-period",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 48,
+          "media": "@media print {",
+          "declarations": "color: #1d4ed8 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1444,
+          "media": null,
+          "declarations": "font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap;"
+        }
+      ]
+    },
+    {
+      "sel": ".contact-line.verified-tag",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 48,
+          "media": "@media print {",
+          "declarations": "color: #1d4ed8 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1357,
+          "media": null,
+          "declarations": "color: var(--success); font-weight: 600;"
+        }
+      ]
+    },
+    {
+      "sel": ".skill-cell",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 52,
+          "media": "@media print {",
+          "declarations": "background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1392,
+          "media": null,
+          "declarations": "background: var(--surface2); border-radius: var(--radius-sm); padding: 12px 14px;"
+        }
+      ]
+    },
+    {
+      "sel": ".timeline-accomplishments",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 52,
+          "media": "@media print {",
+          "declarations": "background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 192,
+          "media": null,
+          "declarations": "background: var(--surface2); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 18px;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-governance-box",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 52,
+          "media": "@media print {",
+          "declarations": "background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1564,
+          "media": null,
+          "declarations": "background: var(--surface2); border-radius: var(--radius-md); padding: 18px; font-size: 12px; line-height: 1.7;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-cred-item",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 52,
+          "media": "@media print {",
+          "declarations": "background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1482,
+          "media": null,
+          "declarations": "display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--surface2); border: 1px solid var(--line); border-radius: var(--radius-md);"
+        }
+      ]
+    },
+    {
+      "sel": ".add-cell",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 52,
+          "media": "@media print {",
+          "declarations": "background: #f8fafc !important; border: 1px solid #cbd5e1 !important; color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1520,
+          "media": null,
+          "declarations": "background: var(--surface2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-cred-item strong",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 58,
+          "media": "@media print {",
+          "declarations": "color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1501,
+          "media": null,
+          "declarations": "display: block; font-size: 13.5px; color: var(--text);"
+        }
+      ]
+    },
+    {
+      "sel": ".add-cell strong",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 58,
+          "media": "@media print {",
+          "declarations": "color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1527,
+          "media": null,
+          "declarations": "display: block; font-size: 13px; color: var(--text); margin-bottom: 4px;"
+        }
+      ]
+    },
+    {
+      "sel": ".exp-role",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 58,
+          "media": "@media print {",
+          "declarations": "color: #000000 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1430,
+          "media": null,
+          "declarations": "font-size: 16px; font-weight: 700; color: var(--text); margin: 0 0 2px;"
+        }
+      ]
+    },
+    {
+      "sel": ".cred-sub",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 62,
+          "media": "@media print {",
+          "declarations": "color: #334155 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1507,
+          "media": null,
+          "declarations": "display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px;"
+        }
+      ]
+    },
+    {
+      "sel": ".add-cell span",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 62,
+          "media": "@media print {",
+          "declarations": "color: #334155 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1534,
+          "media": null,
+          "declarations": "font-size: 12px; color: var(--muted); line-height: 1.6;"
+        }
+      ]
+    },
+    {
+      "sel": ".exp-company",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 62,
+          "media": "@media print {",
+          "declarations": "color: #334155 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1437,
+          "media": null,
+          "declarations": "display: block; font-size: 13px; font-weight: 600; color: var(--cyan);"
+        }
+      ]
+    },
+    {
+      "sel": ".exp-bullets",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 62,
+          "media": "@media print {",
+          "declarations": "color: #334155 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1464,
+          "media": null,
+          "declarations": "margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.65;"
+        }
+      ]
+    },
+    {
+      "sel": ".resume-exp-item",
+      "list": [
+        {
+          "file": "styles/print.css",
+          "line": 66,
+          "media": "@media print {",
+          "declarations": "border-left: 2px solid #1d4ed8 !important;"
+        },
+        {
+          "file": "styles/public/pages.css",
+          "line": 1417,
+          "media": null,
+          "declarations": "padding-left: 16px; border-left: 2px solid var(--cyan);"
+        }
+      ]
+    },
+    {
+      "sel": "0%",
+      "list": [
+        {
+          "file": "styles/public/components.css",
+          "line": 9,
+          "media": null,
+          "declarations": "transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);"
+        },
+        {
+          "file": "styles/public/hero.css",
+          "line": 129,
+          "media": null,
+          "declarations": "opacity: 0.65; transform: scale(0.96);"
+        }
+      ]
+    },
+    {
+      "sel": "100%",
+      "list": [
+        {
+          "file": "styles/public/components.css",
+          "line": 17,
+          "media": null,
+          "declarations": "transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);"
+        },
+        {
+          "file": "styles/public/hero.css",
+          "line": 129,
+          "media": null,
+          "declarations": "opacity: 0.65; transform: scale(0.96);"
+        }
+      ]
+    }
+  ]
+}

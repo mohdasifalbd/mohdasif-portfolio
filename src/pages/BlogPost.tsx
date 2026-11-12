@@ -105,12 +105,12 @@ export default function BlogPost() {
 
             {/* Architecture Flow Diagram */}
             {post.diagramInfo && (
-              <div className="p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-slate-800 my-6 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase font-semibold">
+              <div className="blog-diagram-card">
+                <div className="blog-diagram-header">
                   <Network size={16} />
                   <span>Architecture &amp; Protocol Pipeline Flow</span>
                 </div>
-                <div className="p-3.5 rounded-lg bg-slate-950/80 border border-slate-800/80 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed">
+                <div className="blog-diagram-pre">
                   {post.diagramInfo}
                 </div>
               </div>
@@ -125,11 +125,11 @@ export default function BlogPost() {
 
             {/* Practical Enterprise Code Snippet */}
             {post.codeSnippet && (
-              <div className="rounded-xl overflow-hidden border border-slate-800 bg-[#070b14] my-8 shadow-xl">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 text-xs font-mono text-slate-300">
+              <div className="blog-code-card">
+                <div className="blog-code-header">
                   <div className="flex items-center gap-2">
                     <Terminal size={15} className="text-blue-400" />
-                    <span className="font-semibold text-slate-200">{post.codeSnippet.title}</span>
+                    <span className="blog-code-title">{post.codeSnippet.title}</span>
                   </div>
                   <button
                     type="button"
@@ -138,7 +138,7 @@ export default function BlogPost() {
                       setCopiedCode(true);
                       setTimeout(() => setCopiedCode(false), 2000);
                     }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors text-[11px]"
+                    className="blog-code-copy-btn"
                     aria-label="Copy code snippet"
                   >
                     {copiedCode ? (
@@ -154,7 +154,7 @@ export default function BlogPost() {
                     )}
                   </button>
                 </div>
-                <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed bg-[#050912]">
+                <pre className="blog-code-pre">
                   <code>{post.codeSnippet.code}</code>
                 </pre>
               </div>

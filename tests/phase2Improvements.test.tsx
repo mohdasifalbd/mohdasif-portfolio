@@ -147,7 +147,7 @@ describe('Phase 2 Improvements Verification Suite', () => {
     const slaMetric = impactMetrics.find((m) => m.value === '95%+')
     expect(slaMetric).toBeDefined()
     expect(slaMetric?.verifiedStatus).toBe('Internal Performance Metric (OTRS)')
-    expect(slaMetric?.subtext).toMatch(/candidate-reported operational metric/i)
+    expect(slaMetric?.subtext).toMatch(/candidate-reported internal performance metric/i)
   })
 
   // 8. Footer Links Verification Test

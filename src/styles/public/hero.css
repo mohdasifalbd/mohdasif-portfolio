@@ -1,0 +1,314 @@
+/* ==========================================================================
+   PUBLIC HERO SECTION
+   Hero Monogram Art, Ambient Glow Mesh, Executive CTA & Telemetry Strip
+   ========================================================================== */
+
+/* Hero Section */
+.hero-section {
+  padding-top: 72px;
+  padding-bottom: 60px;
+  position: relative;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-title {
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.02;
+  margin: 18px 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.hero-role-subline {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.2vw, 22px);
+  color: var(--blue-accent);
+  margin: 0 0 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-role-subline .role-divider {
+  flex: 1;
+  max-width: 72px;
+  height: 2px;
+  background: linear-gradient(to right, var(--blue-accent), transparent);
+}
+
+.hero-tagline {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--cyan);
+  margin: 0 0 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-btn-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%) ;
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.4) ;
+  border: none ;
+}
+
+.hero-btn-gradient:hover {
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.55) ;
+  transform: translateY(-2px);
+}
+
+.hero-channels-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.channel-link-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.channel-link-btn:hover {
+  color: var(--fg);
+  background: rgba(37, 99, 235, 0.15);
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.hero-stats-strip {
+  display: flex;
+  gap: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.stat-node strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  color: var(--text);
+}
+
+.stat-node span {
+  font-size: 11px;
+  color: var(--muted-dark);
+}
+
+/* Monogram Visual Art with Ambient Glow & Floating Card */
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+.hero-art-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.hero-aura-glow {
+  position: absolute;
+  width: 340px;
+  height: 400px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.35) 0%, rgba(37, 99, 235, 0.35) 50%, rgba(56, 189, 248, 0.25) 100%);
+  filter: blur(48px);
+  opacity: 0.7;
+  z-index: 1;
+  animation: glow-breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-portrait-card {
+  position: relative;
+  z-index: 2;
+  width: 340px;
+  border-radius: 28px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 51, 234, 0.35);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 35px rgba(124, 58, 237, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-portrait-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.portrait-emblem-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(37, 99, 235, 0.25));
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+.portrait-emblem-img {
+  max-width: 68px;
+  height: auto;
+  object-fit: contain;
+}
+
+.portrait-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0 0 4px;
+}
+
+.portrait-role {
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+
+.portrait-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.hero-floating-pill {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.hero-floating-pill.pill-top {
+  top: 20px;
+  right: -14px;
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+.hero-floating-pill.pill-bottom {
+  bottom: 20px;
+  left: -14px;
+  border-color: rgba(147, 51, 234, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(147, 51, 234, 0.25);
+}
+
+.hero-art {
+  height: 420px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hero-emblem-img {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 35px rgba(37, 99, 235, 0.45)) drop-shadow(0 0 70px rgba(56, 189, 248, 0.2));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.hero-emblem-img:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 45px rgba(37, 99, 235, 0.6)) drop-shadow(0 0 90px rgba(56, 189, 248, 0.3));
+}
+
+.avatar-emblem {
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.hero-monogram {
+  font-family: var(--font-heading);
+  font-size: clamp(140px, 18vw, 220px);
+  font-weight: 800;
+  letter-spacing: -0.15em;
+  color: var(--text);
+  text-shadow: 0 0 50px rgba(96, 165, 250, 0.2);
+  z-index: 2;
+  user-select: none;
+}
+
+.hero-monogram span {
+  color: var(--cyan);
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.caption-line {
+  width: 30px;
+  height: 1px;
+  background: var(--cyan);
+}
+

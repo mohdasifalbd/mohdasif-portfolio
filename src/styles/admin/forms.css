@@ -1,0 +1,47 @@
+/* ==========================================================================
+   ADMIN CMS FORM CONTROLS & FOCUS ACCESSIBILITY
+   Step 4 Focus Selector Conflict Resolution
+   ========================================================================== */
+
+/* Admin Form Controls & Interactive Inputs */
+.admin-cms input,
+.admin-cms textarea,
+.admin-cms select,
+.admin-form-input,
+.admin-form-textarea,
+.admin-form-select {
+  font-family: var(--font-body);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Admin Form Focus Rings - scoped cleanly without suppressing universal keyboard focus */
+.admin-cms input:focus,
+.admin-cms textarea:focus,
+.admin-cms select:focus,
+.admin-form-input:focus,
+.admin-form-textarea:focus,
+.admin-form-select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+/* Accessible Keyboard Focus Visible - preserves WCAG 2.1 AA across form controls */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan-bright) !important;
+  outline-offset: 2px !important;
+}
+
+/* Non-keyboard mouse clicks do not display persistent distracting outline */
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+select:focus:not(:focus-visible) {
+  outline: none;
+}

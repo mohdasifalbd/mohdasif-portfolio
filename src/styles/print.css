@@ -1,0 +1,70 @@
+/* ==========================================================================
+   PRINT STYLESHEET (@media print)
+   Clean High-Contrast Executive Resume Formatting
+   ========================================================================== */
+
+/* ==========================================================================
+   Print Stylesheet (@media print)
+   ========================================================================== */
+@media print {
+  .no-print,
+  .site-header,
+  .site-footer,
+  .mobile-nav-backdrop,
+  .button,
+  .resume-toolbar,
+  .notice-banner,
+  .resume-bottom-cta {
+    display: none !important;
+  }
+
+  body, html, .app-root {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .site-container, .container-narrow {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .resume-header {
+    border-bottom: 2px solid #000000 !important;
+  }
+
+  .resume-name {
+    color: #000000 !important;
+  }
+
+  .resume-title, .resume-section .section-title, .exp-period, .contact-line.verified-tag {
+    color: #1d4ed8 !important;
+  }
+
+  .skill-cell, .timeline-accomplishments, .resume-governance-box, .resume-cred-item, .add-cell {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #000000 !important;
+  }
+
+  .resume-cred-item strong, .add-cell strong, .exp-role {
+    color: #000000 !important;
+  }
+
+  .cred-sub, .add-cell span, .exp-company, .exp-bullets {
+    color: #334155 !important;
+  }
+
+  .resume-exp-item {
+    border-left: 2px solid #1d4ed8 !important;
+  }
+}
+

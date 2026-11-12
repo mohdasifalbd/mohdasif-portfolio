@@ -148,7 +148,7 @@ export function ContactForm() {
 
       <p className="form-subtext">
         For enterprise opportunities, infrastructure discussions, or technical inquiries. Messages are transmitted
-        directly to <strong className="text-white">{siteMeta.emailPlaceholder}</strong> without intermediate third-party tracking.
+        directly to <strong className="contact-email-highlight">{siteMeta.emailPlaceholder}</strong> without intermediate third-party tracking.
       </p>
 
       {status === 'ready_to_send' ? (

@@ -1,0 +1,1520 @@
+{
+  "topColors": [
+    [
+      "#ffffff",
+      {
+        "count": 15,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 22,
+            "text": "background: #ffffff !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 36,
+            "text": "background: #ffffff !important;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 110,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 714,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 914,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1334,
+            "text": "background: #ffffff;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 353,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 917,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 988,
+            "text": "color: #ffffff;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 150,
+            "text": "color: #ffffff !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 381,
+            "text": "color: #ffffff !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 458,
+            "text": "color: #ffffff !important;"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 23,
+            "text": "color: #ffffff !important;"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 36,
+            "text": "outline: 2px solid #ffffff !important;"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 191,
+            "text": "color: #ffffff;"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(37, 99, 235, 0.12)",
+      {
+        "count": 12,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 141,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 589,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 954,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1064,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 561,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 682,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 754,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1211,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1292,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1756,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1886,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1974,
+            "text": "background: rgba(37, 99, 235, 0.12);"
+          }
+        ]
+      }
+    ],
+    [
+      "#cbd5e1",
+      {
+        "count": 9,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 54,
+            "text": "border: 1px solid #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 22,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 51,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 166,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 227,
+            "text": "color: #cbd5e1;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 288,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 345,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 374,
+            "text": "color: #cbd5e1 !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 30,
+            "text": ".text-slate-300 { color: #cbd5e1 !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "#38bdf8",
+      {
+        "count": 8,
+        "occurrences": [
+          {
+            "file": "styles/admin/forms.css",
+            "line": 30,
+            "text": "border-color: #38bdf8;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 282,
+            "text": ".mark-1 { color: #38bdf8; }"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2417,
+            "text": "color: #38bdf8;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 256,
+            "text": "color: #38bdf8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 263,
+            "text": "color: #38bdf8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 328,
+            "text": "color: #38bdf8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 360,
+            "text": "color: #38bdf8 !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 33,
+            "text": ".text-cyan-400 { color: #38bdf8 !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "#f8fafc",
+      {
+        "count": 7,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 53,
+            "text": "background: #f8fafc !important;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1349,
+            "text": "background: #f8fafc;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1459,
+            "text": "background: #f8fafc;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 198,
+            "text": "color: #f8fafc !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 241,
+            "text": "color: #f8fafc !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 427,
+            "text": "color: #f8fafc !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 27,
+            "text": ".text-white { color: #f8fafc !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(37, 99, 235, 0.35)",
+      {
+        "count": 7,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 916,
+            "text": "box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 955,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1065,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1119,
+            "text": "border: 1px solid rgba(37, 99, 235, 0.35);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 152,
+            "text": "background: linear-gradient(135deg, rgba(147, 51, 234, 0.35) 0%, rgba(37, 99, 235, 0.35) 50%, rgba(56, 189, 248, 0.25) 100%);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 476,
+            "text": "border: 1px solid rgba(37, 99, 235, 0.35);"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 190,
+            "text": "background: rgba(37, 99, 235, 0.35);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(96, 165, 250, 0.35)",
+      {
+        "count": 7,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 1391,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 265,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 377,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 546,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 735,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1827,
+            "text": "border-color: rgba(96, 165, 250, 0.35);"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 20,
+            "text": "border: 1px solid rgba(96, 165, 250, 0.35) !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#000000",
+      {
+        "count": 6,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 23,
+            "text": "color: #000000 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 37,
+            "text": "color: #000000 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 41,
+            "text": "border-bottom: 2px solid #000000 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 45,
+            "text": "color: #000000 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 55,
+            "text": "color: #000000 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 59,
+            "text": "color: #000000 !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#60a5fa",
+      {
+        "count": 6,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 281,
+            "text": ".mark-0 { color: #60a5fa; }"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 831,
+            "text": "color: #60a5fa;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1118,
+            "text": "color: #60a5fa;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 190,
+            "text": "color: #60a5fa !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 280,
+            "text": "color: #60a5fa !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 415,
+            "text": "color: #60a5fa !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#34d399",
+      {
+        "count": 6,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 284,
+            "text": ".mark-3 { color: #34d399; }"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 817,
+            "text": "color: #34d399;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1214,
+            "text": "color: #34d399;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 316,
+            "text": "color: #34d399 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 322,
+            "text": "color: #34d399 !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 35,
+            "text": ".text-emerald-400 { color: #34d399 !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(0, 0, 0, 0.4)",
+      {
+        "count": 6,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 575,
+            "text": "box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.4), 0 0 16px -2px var(--glow-cyan);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 804,
+            "text": "box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 955,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1065,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1308,
+            "text": "box-shadow: 0 16px 42px -6px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 145,
+            "text": ".shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4) !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "#94a3b8",
+      {
+        "count": 6,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 845,
+            "text": "color: #94a3b8;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 38,
+            "text": "color: #94a3b8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 113,
+            "text": "color: #94a3b8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 249,
+            "text": "color: #94a3b8 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 302,
+            "text": "color: #94a3b8 !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 31,
+            "text": ".text-slate-400 { color: #94a3b8 !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "#1d4ed8",
+      {
+        "count": 5,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 49,
+            "text": "color: #1d4ed8 !important;"
+          },
+          {
+            "file": "styles/print.css",
+            "line": 67,
+            "text": "border-left: 2px solid #1d4ed8 !important;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 109,
+            "text": "background: linear-gradient(135deg, var(--blue), #1d4ed8);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 117,
+            "text": "background: linear-gradient(135deg, #1d4ed8, #1e40af);"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 468,
+            "text": "background: #1d4ed8 !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#10b981",
+      {
+        "count": 5,
+        "occurrences": [
+          {
+            "file": "styles/public/terminal.css",
+            "line": 70,
+            "text": ".control-dot.maximize, .powershell-terminal-wrapper .dot-maximize { background: #10b981; }"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 77,
+            "text": "color: #10b981 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 90,
+            "text": "background: #10b981;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 91,
+            "text": "box-shadow: 0 0 8px #10b981;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 487,
+            "text": "color: #10b981;"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(56, 189, 248, 0.2)",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/admin/forms.css",
+            "line": 31,
+            "text": "box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 266,
+            "text": "filter: drop-shadow(0 0 35px rgba(37, 99, 235, 0.45)) drop-shadow(0 0 70px rgba(56, 189, 248, 0.2));"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 46,
+            "text": ".bg-cyan-500\\/20 { background-color: rgba(56, 189, 248, 0.2) !important; }"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 59,
+            "text": ".border-cyan-500\\/20 { border-color: rgba(56, 189, 248, 0.2) !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(37, 99, 235, 0.15)",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 61,
+            "text": "background: rgba(37, 99, 235, 0.15);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 830,
+            "text": "background: rgba(37, 99, 235, 0.15);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1117,
+            "text": "background: rgba(37, 99, 235, 0.15);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 103,
+            "text": "background: rgba(37, 99, 235, 0.15);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(37, 99, 235, 0.3)",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 63,
+            "text": "border: 1px solid rgba(37, 99, 235, 0.3);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 716,
+            "text": "box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 832,
+            "text": "border: 1px solid rgba(37, 99, 235, 0.3);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1329,
+            "text": "box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px -5px rgba(37, 99, 235, 0.3);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(16, 185, 129, 0.3)",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 552,
+            "text": "border: 1px solid rgba(16, 185, 129, 0.3);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 818,
+            "text": "border: 1px solid rgba(16, 185, 129, 0.3);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 482,
+            "text": "border: 1px solid rgba(16, 185, 129, 0.3);"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 81,
+            "text": "border: 1px solid rgba(16, 185, 129, 0.3) !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#2563eb",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 71,
+            "text": "background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%) !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 149,
+            "text": "background: #2563eb !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 457,
+            "text": "background: #2563eb !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 24,
+            "text": ".bg-blue-600 { background-color: #2563eb !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(56, 189, 248, 0.25)",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 152,
+            "text": "background: linear-gradient(135deg, rgba(147, 51, 234, 0.35) 0%, rgba(37, 99, 235, 0.35) 50%, rgba(56, 189, 248, 0.25) 100%);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 244,
+            "text": "box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.25);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2314,
+            "text": "border: 1px solid rgba(56, 189, 248, 0.25);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2458,
+            "text": "border: 1px solid rgba(56, 189, 248, 0.25);"
+          }
+        ]
+      }
+    ],
+    [
+      "#64748b",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/terminal.css",
+            "line": 205,
+            "text": "color: #64748b !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 447,
+            "text": "color: #64748b !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 483,
+            "text": "color: #64748b !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 32,
+            "text": ".text-slate-500 { color: #64748b !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(96, 165, 250, 0.22)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 36,
+            "text": "border: 1px solid rgba(96, 165, 250, 0.22);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 393,
+            "text": "border: 1px solid rgba(96, 165, 250, 0.22);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2015,
+            "text": "border: 1px solid rgba(96, 165, 250, 0.22);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(0, 0, 0, 0.3)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 425,
+            "text": "background: rgba(0, 0, 0, 0.3);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1122,
+            "text": "box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1628,
+            "text": "box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(148, 163, 184, 0.15)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 844,
+            "text": "background: rgba(148, 163, 184, 0.15);"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 37,
+            "text": "border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 407,
+            "text": "border-top: 1px solid rgba(148, 163, 184, 0.15) !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "#fbbf24",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 1104,
+            "text": "color: #fbbf24;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2368,
+            "text": "color: #fbbf24;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 40,
+            "text": ".text-amber-400 { color: #fbbf24 !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(0, 0, 0, 0.2)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 1336,
+            "text": "box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.2);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1345,
+            "text": "background: rgba(0, 0, 0, 0.2);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1452,
+            "text": "background: rgba(0, 0, 0, 0.2);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(0, 0, 0, 0.5)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 233,
+            "text": "box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 244,
+            "text": "box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.25);"
+          },
+          {
+            "file": "styles/public/hero.css",
+            "line": 251,
+            "text": "box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(147, 51, 234, 0.25);"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(37, 99, 235, 0.18)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/pages.css",
+            "line": 474,
+            "text": "background: rgba(37, 99, 235, 0.18);"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 136,
+            "text": "background: rgba(37, 99, 235, 0.18) !important;"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 109,
+            "text": "box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18) !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "rgba(148, 163, 184, 0.12)",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/terminal.css",
+            "line": 105,
+            "text": "border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 370,
+            "text": "background: rgba(148, 163, 184, 0.12) !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 55,
+            "text": ".border-slate-800 { border-color: rgba(148, 163, 184, 0.12) !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "#f1f5f9",
+      {
+        "count": 3,
+        "occurrences": [
+          {
+            "file": "styles/public/terminal.css",
+            "line": 233,
+            "text": "color: #f1f5f9 !important;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 308,
+            "text": "color: #f1f5f9 !important;"
+          },
+          {
+            "file": "styles/utilities.css",
+            "line": 28,
+            "text": ".text-slate-100 { color: #f1f5f9 !important; }"
+          }
+        ]
+      }
+    ]
+  ],
+  "topShadows": [
+    [
+      "0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4)",
+      {
+        "count": 2,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 955,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1065,
+            "text": "box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35), 0 10px 24px -4px rgba(0, 0, 0, 0.4);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 12px 36px rgba(0, 0, 0, 0.3)",
+      {
+        "count": 2,
+        "occurrences": [
+          {
+            "file": "styles/public/pages.css",
+            "line": 1122,
+            "text": "box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1628,
+            "text": "box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 2px rgba(56, 189, 248, 0.2)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/admin/forms.css",
+            "line": 31,
+            "text": "box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);"
+          }
+        ]
+      }
+    ],
+    [
+      "none !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/print.css",
+            "line": 34,
+            "text": "box-shadow: none !important;"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 0 rgba(56, 189, 248, 0.7)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 11,
+            "text": "box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 7px rgba(56, 189, 248, 0)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 15,
+            "text": "box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 0 rgba(56, 189, 248, 0)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 19,
+            "text": "box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 12px 36px rgba(37, 99, 235, 0.45)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 118,
+            "text": "box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 12px 36px rgba(37, 99, 235, 0.45);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 14px var(--glow-cyan)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 418,
+            "text": "box-shadow: 0 0 14px var(--glow-cyan);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 10px 24px -6px rgba(0, 0, 0, 0.4), 0 0 16px -2px var(--glow-cyan)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 575,
+            "text": "box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.4), 0 0 16px -2px var(--glow-cyan);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 8px var(--success)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 600,
+            "text": "box-shadow: 0 0 8px var(--success);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 4px 12px rgba(37, 99, 235, 0.3)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 716,
+            "text": "box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 0 0 3px rgba(37, 99, 235, 0.25)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 747,
+            "text": "box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 8px 20px -4px rgba(0, 0, 0, 0.4)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 804,
+            "text": "box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4);"
+          }
+        ]
+      }
+    ],
+    [
+      "0 4px 14px rgba(37, 99, 235, 0.35)",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 916,
+            "text": "box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);"
+          }
+        ]
+      }
+    ]
+  ],
+  "topRadii": [
+    [
+      "50%",
+      {
+        "count": 11,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 42,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 307,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 598,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/navigation.css",
+            "line": 159,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 106,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1131,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1495,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 1843,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 2100,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 65,
+            "text": "border-radius: 50%;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 89,
+            "text": "border-radius: 50%;"
+          }
+        ]
+      }
+    ],
+    [
+      "4px",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/components.css",
+            "line": 427,
+            "text": "border-radius: 4px;"
+          },
+          {
+            "file": "styles/public/components.css",
+            "line": 1430,
+            "text": "border-radius: 4px;"
+          },
+          {
+            "file": "styles/public/pages.css",
+            "line": 321,
+            "text": "border-radius: 4px;"
+          },
+          {
+            "file": "styles/reset.css",
+            "line": 181,
+            "text": "border-radius: 4px;"
+          }
+        ]
+      }
+    ],
+    [
+      "6px",
+      {
+        "count": 4,
+        "occurrences": [
+          {
+            "file": "styles/public/pages.css",
+            "line": 2315,
+            "text": "border-radius: 6px;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 138,
+            "text": "border-radius: 6px;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 372,
+            "text": "border-radius: 6px;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 459,
+            "text": "border-radius: 6px;"
+          }
+        ]
+      }
+    ],
+    [
+      "2px",
+      {
+        "count": 2,
+        "occurrences": [
+          {
+            "file": "styles/public/navigation.css",
+            "line": 147,
+            "text": "border-radius: 2px;"
+          },
+          {
+            "file": "styles/public/terminal.css",
+            "line": 441,
+            "text": "border-radius: 2px;"
+          }
+        ]
+      }
+    ],
+    [
+      "36px",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 151,
+            "text": "border-radius: 36px;"
+          }
+        ]
+      }
+    ],
+    [
+      "28px",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 164,
+            "text": "border-radius: 28px;"
+          }
+        ]
+      }
+    ],
+    [
+      "22px",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/hero.css",
+            "line": 185,
+            "text": "border-radius: 22px;"
+          }
+        ]
+      }
+    ],
+    [
+      "8px",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/public/terminal.css",
+            "line": 391,
+            "text": "border-radius: 8px;"
+          }
+        ]
+      }
+    ],
+    [
+      "0.375rem !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 133,
+            "text": ".rounded-md { border-radius: 0.375rem !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "0.5rem !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 134,
+            "text": ".rounded-lg { border-radius: 0.5rem !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "0.75rem !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 135,
+            "text": ".rounded-xl { border-radius: 0.75rem !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "1rem !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 136,
+            "text": ".rounded-2xl { border-radius: 1rem !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "1.5rem !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 137,
+            "text": ".rounded-3xl { border-radius: 1.5rem !important; }"
+          }
+        ]
+      }
+    ],
+    [
+      "9999px !important",
+      {
+        "count": 1,
+        "occurrences": [
+          {
+            "file": "styles/utilities.css",
+            "line": 138,
+            "text": ".rounded-full { border-radius: 9999px !important; }"
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -23,7 +23,12 @@ interface AdminTopBarProps {
 export const AdminTopBar: React.FC<AdminTopBarProps> = ({ onToggleSidebar }) => {
   const { hasDraftChanges, discardDraft, setIsPreviewOpen, activeTab, setActiveTab } = useCmsData()
   const { showToast } = useToast()
-  const [isPublishOpen, setIsPublishOpen] = useState(false)
+  const [isPublishOpen, setIsPublishOpen] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('modal') === 'publish'
+    }
+    return false
+  })
   const [isDiscardConfirmOpen, setIsDiscardConfirmOpen] = useState(false)
   const envInfo = getAdminEnvironment()
 

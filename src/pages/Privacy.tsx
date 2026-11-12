@@ -121,7 +121,7 @@ export default function Privacy() {
                   href="https://www.cloudflare.com/privacypolicy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-cyan hover:underline"
+                  className="privacy-external-link"
                 >
                   <span>https://www.cloudflare.com/privacypolicy/</span>
                   <ExternalLink size={11} />
@@ -200,11 +200,11 @@ export default function Privacy() {
               </p>
 
               <div className="privacy-footer-action">
-                <div className="flex items-center gap-2 text-xs text-muted">
+                <div className="privacy-footer-status">
                   <CheckCircle2 size={14} className="text-emerald" />
                   <span>&copy; {new Date().getFullYear()} Mohd Asif. All rights reserved.</span>
                 </div>
-                <Link to="/contact" className="btn btn-primary text-xs py-2 px-4 inline-flex items-center gap-1.5">
+                <Link to="/contact" className="btn btn-primary privacy-footer-btn">
                   <span>Send Direct Inquiry</span>
                   <ChevronRight size={14} />
                 </Link>

@@ -1,0 +1,172 @@
+/* ==========================================================================
+   DESIGN TOKENS & THEMING SYSTEM
+   MOHD ASIF Personal Portfolio | https://mohdasif.co.in
+   Phase 5 Modernized Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Color Palette - Premium Dark Technical */
+  --bg: #0b1220;
+  --bg-secondary: #111c2e;
+  --surface: #111c2e;
+  --surface2: #162235;
+  --surface-hover: #1e2e46;
+  --surface-glass: rgba(17, 28, 46, 0.75);
+  --surface-glass-card: rgba(17, 28, 46, 0.65);
+  --surface-glass-hover: rgba(22, 34, 53, 0.85);
+
+  /* Lines & Borders */
+  --line: rgba(148, 163, 184, 0.14);
+  --line-light: rgba(148, 163, 184, 0.07);
+  --line-strong: rgba(96, 165, 250, 0.38);
+  --line-cyan: rgba(34, 211, 238, 0.25);
+  --ring-cyan: rgba(34, 211, 238, 0.4);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(148, 163, 184, 0.038);
+
+  /* Typography Colors */
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --muted-dark: #64748b;
+  --text-inverse: #0b1220;
+
+  /* Accent & Electric Highlights */
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --cyan: #60a5fa;
+  --cyan-bright: #38bdf8;
+  --cyan-electric: #22d3ee;
+  --violet: #8b7cf6;
+  --violet-glow: rgba(139, 92, 246, 0.18);
+  --accent-glow: rgba(37, 99, 235, 0.22);
+  --glow-hero: rgba(37, 99, 235, 0.28);
+  --glow-cyan: rgba(56, 189, 248, 0.15);
+
+  /* Status Colors */
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+
+  /* Typography Fonts */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing Scale (4px-based) */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Type Scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Glass / Backdrop Blur */
+  --glass-blur: 14px;
+  --glass-blur-heavy: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-blue: 0 8px 30px rgba(37, 99, 235, 0.28);
+  --shadow-cyan: 0 8px 30px rgba(34, 211, 238, 0.2);
+  --shadow-card-hover: 0 20px 42px -10px rgba(0, 0, 0, 0.55), 0 0 28px -4px rgba(37, 99, 235, 0.22);
+
+  /* Terminal Dedicated Palette (Fixed High-Contrast Theme) */
+  --term-bg: #060a12;
+  --term-surface: #0b1220;
+  --term-fg: #f8fafc;
+  --term-prompt: #38bdf8;
+  --term-success: #34d399;
+  --term-border: rgba(56, 189, 248, 0.2);
+  --term-line: #1e293b;
+  --term-muted: #64748b;
+
+  /* Admin CMS Theme Tokens */
+  --admin-sidebar-bg: #0b1220;
+  --admin-sidebar-surface: #111c2e;
+  --admin-sidebar-border: #1e293b;
+  --admin-sidebar-text: #f8fafc;
+  --admin-sidebar-muted: #94a3b8;
+  --admin-workspace-bg: #f8fafc;
+  --admin-card-bg: #ffffff;
+  --admin-card-border: #e2e8f0;
+  --admin-text-main: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-accent: #0891b2;
+  --admin-accent-hover: #0e7490;
+  --admin-accent-subtle: #ecfeff;
+}
+
+/* Light Mode Overrides for Public Site */
+.app-root.light,
+html.light-mode {
+  --bg: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --surface-glass-card: rgba(255, 255, 255, 0.78);
+  --surface-glass-hover: rgba(248, 250, 252, 0.95);
+
+  --line: rgba(15, 23, 42, 0.12);
+  --line-light: rgba(15, 23, 42, 0.06);
+  --line-strong: rgba(37, 99, 235, 0.35);
+  --line-cyan: rgba(8, 145, 178, 0.25);
+  --ring-cyan: rgba(8, 145, 178, 0.35);
+  --border-glass: rgba(15, 23, 42, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.035);
+
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-dark: #64748b;
+  --text-inverse: #f8fafc;
+
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --cyan: #0284c7;
+  --cyan-bright: #0ea5e9;
+  --cyan-electric: #0891b2;
+  --violet: #7c3aed;
+  --violet-glow: rgba(124, 58, 237, 0.12);
+  --accent-glow: rgba(37, 99, 235, 0.1);
+  --glow-hero: rgba(37, 99, 235, 0.12);
+  --glow-cyan: rgba(14, 165, 233, 0.08);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.12);
+  --shadow-blue: 0 8px 24px rgba(37, 99, 235, 0.16);
+  --shadow-cyan: 0 8px 24px rgba(8, 145, 178, 0.12);
+  --shadow-card-hover: 0 18px 36px -8px rgba(15, 23, 42, 0.12), 0 0 20px -2px rgba(37, 99, 235, 0.1);
+}

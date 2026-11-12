@@ -1,0 +1,30 @@
+/* ==========================================================================
+   MOHD ASIF PROFESSIONAL PORTFOLIO - MODULAR DESIGN SYSTEM
+   Brand: MOHD ASIF | https://mohdasif.co.in
+   Orchestrator Entry Point (Loaded by src/main.tsx)
+   ========================================================================== */
+
+/* 1. Core Foundation */
+@import './tokens.css';
+@import './reset.css';
+@import './typography.css';
+@import './layout.css';
+
+/* 2. Public Website Experience */
+@import './public/components.css';
+@import './public/navigation.css';
+@import './public/hero.css';
+@import './public/terminal.css';
+@import './public/pages.css';
+
+/* 3. Authenticated Admin CMS */
+@import './admin/layout.css';
+@import './admin/dashboard.css';
+@import './admin/forms.css';
+@import './admin/components.css';
+
+/* 4. Utility Overrides */
+@import './utilities.css';
+
+/* 5. Print Media */
+@import './print.css';

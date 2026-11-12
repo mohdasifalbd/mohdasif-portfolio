@@ -98,11 +98,11 @@ export const DashboardOverview: React.FC = () => {
 
         <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
           <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-medium">SLA Resolution</span>
+            <span className="text-xs font-medium">95%+ SLA Compliance</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
-          <span className="text-2xl font-bold text-white block">95%+ Verified</span>
-          <span className="text-[11px] text-slate-500 mt-1 block">Enterprise ITSM Standard</span>
+          <span className="text-2xl font-bold text-white block">95%+</span>
+          <span className="text-[11px] text-slate-500 mt-1 block">Candidate-reported internal performance metric recorded through OTRS at Prose Technologies.</span>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">

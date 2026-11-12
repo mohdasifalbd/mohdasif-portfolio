@@ -238,8 +238,8 @@ export default function Home() {
       {announcementsSection && announcementsSection.content?.headline && (
         <section className="announcement-section py-4 bg-cyan-950/40 border-y border-cyan-800/40 my-6" aria-label="Operational Announcement">
           <Container size="default">
-            <div className="flex items-center gap-3 text-cyan-300 text-xs">
-              <Bell size={16} className="text-cyan-400 shrink-0" />
+            <div className="home-announcement-bar">
+              <Bell size={16} className="home-announcement-icon" />
               <div>
                 <strong>{announcementsSection.content.headline}:</strong>{' '}
                 <span>{announcementsSection.content.bodyMarkdown}</span>
@@ -449,14 +449,14 @@ export default function Home() {
       {customSections.map((sec) => (
         <section key={sec.id} className="content-section" aria-label={sec.title}>
           <Container size="default">
-            <div className="p-8 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-xl">
-              <div className="flex items-center gap-2 mb-2 text-xs font-mono uppercase text-cyan-400">
+            <div className="home-custom-section-card">
+              <div className="home-custom-section-header">
                 <Sparkles size={14} />
                 <span>{sec.title}</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">{sec.content?.headline || sec.title}</h2>
               {sec.content?.bodyMarkdown && (
-                <p className="text-sm text-slate-300 leading-relaxed mb-4 whitespace-pre-line">
+                <p className="home-custom-section-body">
                   {sec.content.bodyMarkdown}
                 </p>
               )}

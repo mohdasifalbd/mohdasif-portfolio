@@ -300,7 +300,7 @@ export const journeyMilestones: JourneyMilestone[] = [
     isVerified: true,
   },
   {
-    period: 'Nov 2020 – June 2022',
+    period: 'November 2020 – June 2022',
     title: 'Desktop Support Engineer',
     scope: 'Excel IT Services Pvt Ltd, Pune',
     summary:
@@ -551,8 +551,8 @@ export const impactMetrics: OperationalMetric[] = [
   },
   {
     value: '95%+',
-    label: 'SLA Compliance Rate',
-    subtext: 'Candidate-reported operational metric maintained across enterprise support tickets via OTRS at Prose Technologies.',
+    label: '95%+ SLA Compliance',
+    subtext: 'Candidate-reported internal performance metric recorded through OTRS at Prose Technologies.',
     verifiedStatus: 'Internal Performance Metric (OTRS)',
     iconName: 'ShieldCheck',
   },

@@ -103,7 +103,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'Navigation',
       icon: <Layers className="w-4 h-4 text-emerald-400" />,
       action: () => { navigate('/journey'); onClose(); },
-      keywords: ['career', 'experience', 'timeline', 'employment', 'rca', 'incidents'],
+      keywords: ['journey', 'career', 'experience', 'timeline', 'employment', 'rca', 'incidents'],
       navKey: 'journey',
     },
     {
@@ -113,7 +113,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'Navigation',
       icon: <Cpu className="w-4 h-4 text-cyan-400" />,
       action: () => { navigate('/skills'); onClose(); },
-      keywords: ['technologies', 'tools', 'active directory', 'windows', 'm365', 'powershell', 'diagrams'],
+      keywords: ['skills', 'technologies', 'tools', 'active directory', 'windows', 'm365', 'powershell', 'diagrams'],
       navKey: 'skills',
     },
     {
@@ -133,7 +133,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'Navigation',
       icon: <Award className="w-4 h-4 text-amber-400" />,
       action: () => { navigate('/achievements'); onClose(); },
-      keywords: ['certifications', 'awards', 'milestones', 'credentials'],
+      keywords: ['achievements', 'certifications', 'awards', 'milestones', 'credentials'],
       navKey: 'achievements',
     },
     {
@@ -143,7 +143,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'Navigation',
       icon: <BookOpen className="w-4 h-4 text-indigo-400" />,
       action: () => { navigate('/blog'); onClose(); },
-      keywords: ['articles', 'guides', 'runbooks', 'posts', 'tutorials'],
+      keywords: ['blog', 'articles', 'guides', 'runbooks', 'posts', 'tutorials', 'knowledge'],
       navKey: 'blog',
     },
     {
@@ -298,7 +298,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             return activeNavKeys.has('journey') || activeNavKeys.has('experience');
           }
           if (cmd.navKey === 'skills') {
-            return activeNavKeys.has('skills') || activeNavKeys.has('projects');
+            return activeNavKeys.has('skills');
+          }
+          if (cmd.navKey === 'projects') {
+            return activeNavKeys.has('projects');
+          }
+          if (cmd.navKey === 'about') {
+            return activeNavKeys.has('about') || activeNavKeys.has('education');
           }
           if (cmd.navKey === 'achievements') {
             return activeNavKeys.has('achievements') || activeNavKeys.has('certifications');
@@ -365,18 +371,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
+      className="cmd-palette-backdrop animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Executive Command Palette"
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-700/60 bg-[#0c1322] text-slate-100 shadow-2xl shadow-blue-950/40"
+        className="cmd-palette-modal"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800 bg-[#090e1b]/90">
+        <div className="cmd-search-header">
           <Search className="w-5 h-5 text-blue-400 shrink-0" />
           <input
             ref={inputRef}
@@ -384,19 +390,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search commands, runbooks, architecture diagrams, or jump to page..."
-            className="w-full bg-transparent text-sm sm:text-base text-slate-100 placeholder-slate-400 focus:outline-none"
+            className="cmd-search-input"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="text-slate-400 hover:text-slate-200 p-1 rounded-md transition-colors"
+              className="cmd-search-clear"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono tracking-wider font-semibold text-slate-400 bg-slate-800/80 rounded border border-slate-700">
+            <kbd className="cmd-kbd-badge">
               ESC
             </kbd>
           )}
@@ -405,57 +411,40 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {/* Results List */}
         <div
           ref={listRef}
-          className="max-h-[60vh] sm:max-h-[420px] overflow-y-auto p-2 divide-y divide-slate-800/40"
+          className="cmd-results-list"
         >
           {filteredCommands.length === 0 ? (
-            <div className="px-6 py-12 text-center text-slate-400">
-              <Search className="w-8 h-8 mx-auto text-slate-600 mb-2 stroke-1" />
+            <div className="cmd-empty-state">
+              <Search className="cmd-empty-icon stroke-1" />
               <p className="text-sm font-medium text-slate-300">No matching enterprise resources found</p>
               <p className="text-xs text-slate-500 mt-1">Try querying "AD", "Kerberos", "PowerShell", "Theme", or "Resume"</p>
             </div>
           ) : (
             filteredCommands.map((cmd, idx) => {
               const isSelected = idx === selectedIndex;
+              const catClass = cmd.category === 'Navigation' ? 'nav' : cmd.category === 'Actions' ? 'act' : cmd.category === 'Architecture' ? 'arch' : 'case';
               return (
                 <div
                   key={cmd.id}
                   data-active={isSelected}
                   onClick={cmd.action}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all ${
-                    isSelected
-                      ? 'bg-blue-600/20 text-white border border-blue-500/30'
-                      : 'text-slate-300 hover:bg-slate-800/50 border border-transparent'
-                  }`}
+                  className={`cmd-item-row ${isSelected ? 'selected' : ''}`}
                 >
-                  <div
-                    className={`p-2 rounded-lg shrink-0 mt-0.5 ${
-                      isSelected ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-800/80 text-slate-300'
-                    }`}
-                  >
+                  <div className="cmd-item-icon">
                     {cmd.icon}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-sm tracking-wide truncate text-slate-100">
+                  <div className="cmd-item-info">
+                    <div className="cmd-item-title-row">
+                      <span className="cmd-item-title">
                         {cmd.title}
                       </span>
-                      <span
-                        className={`text-[10px] uppercase font-mono px-2 py-0.5 rounded shrink-0 font-medium ${
-                          cmd.category === 'Navigation'
-                            ? 'bg-blue-900/40 text-blue-300 border border-blue-800/50'
-                            : cmd.category === 'Actions'
-                            ? 'bg-amber-900/40 text-amber-300 border border-amber-800/50'
-                            : cmd.category === 'Architecture'
-                            ? 'bg-cyan-900/40 text-cyan-300 border border-cyan-800/50'
-                            : 'bg-emerald-900/40 text-emerald-300 border border-emerald-800/50'
-                        }`}
-                      >
+                      <span className={`cmd-item-cat-tag ${catClass}`}>
                         {cmd.category}
                       </span>
                     </div>
                     {cmd.subtitle && (
-                      <p className="text-xs text-slate-400 truncate mt-0.5">
+                      <p className="cmd-item-sub">
                         {cmd.subtitle}
                       </p>
                     )}
@@ -470,7 +459,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts hint */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-800 bg-[#090e1b] text-[11px] text-slate-400 font-mono">
+        <div className="cmd-footer-shortcuts">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">↑</kbd>
