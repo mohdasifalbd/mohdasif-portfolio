@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckSquare, Cloud, Cpu, Info, Laptop, Layers, Mail, Netw
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
 import { TechEcosystem } from '../components/TechEcosystem'
+import { ArchitectureDiagrams } from '../components/ArchitectureDiagrams'
 import { skillCategories as defaultSkillCategories } from '../data/site'
 import { usePublicContent } from '../hooks/usePublicContent'
 
@@ -158,6 +159,13 @@ export default function Skills() {
               </div>
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Interactive Infrastructure Architecture Blueprints */}
+      <section className="content-section" aria-label="Enterprise Infrastructure Architecture Blueprints" id="architecture-diagrams-section">
+        <Container size="default">
+          <ArchitectureDiagrams />
         </Container>
       </section>
 

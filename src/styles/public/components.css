@@ -924,6 +924,228 @@
   margin-bottom: 20px;
 }
 
+/* Interactive Topology SVG Blueprint & Full-Screen Modal */
+.topology-svg-wrapper {
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px 18px 18px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.light-mode .topology-svg-wrapper,
+.app-root.light .topology-svg-wrapper {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.topology-svg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.topology-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+}
+
+.topology-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+  animation: pulse 2s infinite;
+}
+
+.diagram-fullscreen-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(37, 99, 235, 0.15);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #60a5fa;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.diagram-fullscreen-trigger:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.light-mode .diagram-fullscreen-trigger,
+.app-root.light .diagram-fullscreen-trigger {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.light-mode .diagram-fullscreen-trigger:hover,
+.app-root.light .diagram-fullscreen-trigger:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.topology-svg-canvas {
+  width: 100%;
+  overflow-x: auto;
+  cursor: pointer;
+}
+
+/* Full-Screen Topology Modal */
+.diagram-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(3, 7, 18, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.diagram-modal-window {
+  width: 100%;
+  max-width: 1100px;
+  height: 90vh;
+  background: #0b1220;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(37, 99, 235, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.light-mode .diagram-modal-window,
+.app-root.light .diagram-modal-window {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+}
+
+.diagram-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.light-mode .diagram-modal-header,
+.app-root.light .diagram-modal-header {
+  background: #f8fafc;
+}
+
+.diagram-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diagram-ctrl-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.diagram-ctrl-btn:hover {
+  background: var(--surface-hover);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.diagram-zoom-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cyan);
+  padding: 4px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.diagram-modal-close-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  margin-left: 6px;
+  transition: all 0.15s ease;
+}
+
+.diagram-modal-close-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.diagram-modal-canvas-area {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+  user-select: none;
+}
+
+.diagram-modal-canvas-area.dragging {
+  cursor: grabbing;
+}
+
+.diagram-modal-transform-container {
+  width: 100%;
+  max-width: 960px;
+  padding: 20px;
+}
+
+.diagram-modal-footer-inspector {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.8125rem;
+}
+
+.light-mode .diagram-modal-footer-inspector,
+.app-root.light .diagram-modal-footer-inspector {
+  background: #f8fafc;
+}
+
 .diagram-nodes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1311,13 +1533,14 @@
 .cmd-palette-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 99999;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 80px 16px 20px 16px;
-  background: rgba(3, 7, 18, 0.75);
-  backdrop-filter: blur(10px);
+  padding: 96px 16px 24px 16px;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .cmd-palette-modal {
@@ -1543,21 +1766,6 @@
 
 
 /* Command Palette Additional Semantic Classes */
-.cmd-palette-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: clamp(3.5rem, 8vh, 6rem);
-  padding-left: 1rem;
-  padding-right: 1rem;
-  background: rgba(3, 7, 18, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
 .cmd-search-clear {
   color: var(--muted);
   padding: 4px;

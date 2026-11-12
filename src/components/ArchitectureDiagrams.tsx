@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Network,
   Server,
@@ -7,6 +8,11 @@ import {
   Cpu,
   Radio,
   Info,
+  Maximize2,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  X,
 } from 'lucide-react';
 import { architectureDiagrams } from '../data/site';
 import type { ArchitectureDiagram, ArchitectureDiagramNode } from '../data/site';
@@ -15,6 +21,23 @@ interface ArchitectureDiagramsProps {
   initialDiagramId?: string;
 }
 
+const DIAGRAM_COORDINATES: Record<string, Record<string, { x: number; y: number }>> = {
+  'ad-hybrid-flow': {
+    'onprem-dc': { x: 50, y: 140 },
+    'entra-connect': { x: 270, y: 40 },
+    'entra-cloud': { x: 490, y: 40 },
+    'm365-apps': { x: 710, y: 40 },
+    'endpoints': { x: 270, y: 240 },
+  },
+  'dns-dhcp-resilience': {
+    'client-node': { x: 50, y: 140 },
+    'l2-switch': { x: 270, y: 140 },
+    'dhcp-cluster': { x: 490, y: 40 },
+    'dns-ad-integrated': { x: 490, y: 240 },
+    'fw-gateway': { x: 710, y: 140 },
+  },
+};
+
 export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
   initialDiagramId,
 }) => {
@@ -22,6 +45,14 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
     initialDiagramId || architectureDiagrams[0]?.id || ''
   );
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+
+  // Full-screen zoom/pan modal states
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
 
   const activeDiagram: ArchitectureDiagram =
     architectureDiagrams.find((d) => d.id === activeDiagramId) || architectureDiagrams[0];
@@ -35,6 +66,43 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
     if (targetDiag && targetDiag.nodes.length > 0) {
       setSelectedNodeId(targetDiag.nodes[0].id);
     }
+    // Reset zoom and pan when switching diagrams
+    setZoomLevel(1);
+    setPanOffset({ x: 0, y: 0 });
+  };
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        setIsModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen]);
+
+  // Zoom helpers
+  const handleZoomIn = () => setZoomLevel((z) => Math.min(2.5, +(z + 0.2).toFixed(2)));
+  const handleZoomOut = () => setZoomLevel((z) => Math.max(0.6, +(z - 0.2).toFixed(2)));
+  const handleResetZoom = () => {
+    setZoomLevel(1);
+    setPanOffset({ x: 0, y: 0 });
+  };
+
+  // Drag-to-pan handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setDragStart({ x: e.clientX - panOffset.x, y: e.clientY - panOffset.y });
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    setPanOffset({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
   };
 
   const getCategoryBadgeStyle = (category: ArchitectureDiagramNode['category']) => {
@@ -52,6 +120,216 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
       default:
         return { background: 'rgba(148, 163, 184, 0.15)', color: '#94a3b8', borderColor: 'rgba(148, 163, 184, 0.35)' };
     }
+  };
+
+  const getNodeCoords = (nodeId: string, index: number) => {
+    const coordsMap = DIAGRAM_COORDINATES[activeDiagram.id];
+    if (coordsMap && coordsMap[nodeId]) {
+      return coordsMap[nodeId];
+    }
+    return { x: 50 + (index % 4) * 220, y: 50 + Math.floor(index / 4) * 150 };
+  };
+
+  const renderTopologySvg = (isModalView: boolean) => {
+    const nodeWidth = 176;
+    const nodeHeight = 84;
+
+    return (
+      <svg
+        viewBox="0 0 940 370"
+        className="diagram-topology-svg"
+        style={{
+          width: '100%',
+          height: isModalView ? '100%' : 'auto',
+          maxHeight: isModalView ? '70vh' : '420px',
+          display: 'block',
+        }}
+      >
+        <defs>
+          <marker
+            id="topo-arrow"
+            viewBox="0 0 10 10"
+            refX="6"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+          </marker>
+          <filter id="topo-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        {/* Connections Layer */}
+        {activeDiagram.connections.map((conn, idx) => {
+          const fromIdx = activeDiagram.nodes.findIndex((n) => n.id === conn.from);
+          const toIdx = activeDiagram.nodes.findIndex((n) => n.id === conn.to);
+          const fromPos = getNodeCoords(conn.from, fromIdx >= 0 ? fromIdx : 0);
+          const toPos = getNodeCoords(conn.to, toIdx >= 0 ? toIdx : 1);
+
+          const startX = fromPos.x + nodeWidth;
+          const startY = fromPos.y + nodeHeight / 2;
+          const endX = toPos.x;
+          const endY = toPos.y + nodeHeight / 2;
+
+          // Midpoint curve calculation
+          const midX = (startX + endX) / 2;
+          const midY = (startY + endY) / 2;
+          const isHighlighted =
+            activeNode.id === conn.from ||
+            activeNode.id === conn.to ||
+            hoveredNodeId === conn.from ||
+            hoveredNodeId === conn.to;
+
+          const pathD = `M ${startX} ${startY} C ${midX} ${startY}, ${midX} ${endY}, ${endX - 8} ${endY}`;
+
+          return (
+            <g key={idx} className="topology-conn-group">
+              <path
+                d={pathD}
+                fill="none"
+                stroke={isHighlighted ? '#22d3ee' : 'var(--line-strong)'}
+                strokeWidth={isHighlighted ? 2.5 : 1.5}
+                strokeDasharray={isHighlighted ? '6 3' : 'none'}
+                markerEnd="url(#topo-arrow)"
+                filter={isHighlighted ? 'url(#topo-glow)' : 'none'}
+                style={{ transition: 'stroke 0.2s, stroke-width 0.2s' }}
+              />
+              <rect
+                x={midX - 52}
+                y={midY - 10}
+                width="104"
+                height="20"
+                rx="4"
+                fill="var(--surface)"
+                stroke={isHighlighted ? '#22d3ee' : 'var(--line)'}
+                strokeWidth="1"
+              />
+              <text
+                x={midX}
+                y={midY + 3.5}
+                textAnchor="middle"
+                fontSize="9"
+                fontFamily="var(--font-mono)"
+                fill={isHighlighted ? '#38bdf8' : 'var(--muted)'}
+                fontWeight="600"
+              >
+                {conn.label ? (conn.label.length > 18 ? conn.label.slice(0, 16) + '..' : conn.label) : 'Flow'}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Nodes Layer */}
+        {activeDiagram.nodes.map((node, idx) => {
+          const pos = getNodeCoords(node.id, idx);
+          const isSelected = activeNode.id === node.id;
+          const isHovered = hoveredNodeId === node.id;
+          const badgeStyle = getCategoryBadgeStyle(node.category);
+
+          return (
+            <g
+              key={node.id}
+              transform={`translate(${pos.x}, ${pos.y})`}
+              className={`topology-node-group ${isSelected ? 'selected' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedNodeId(node.id);
+              }}
+              onMouseEnter={() => setHoveredNodeId(node.id)}
+              onMouseLeave={() => setHoveredNodeId(null)}
+              style={{ cursor: 'pointer' }}
+            >
+              <rect
+                width={nodeWidth}
+                height={nodeHeight}
+                rx="10"
+                fill="var(--surface)"
+                stroke={isSelected ? '#22d3ee' : isHovered ? '#60a5fa' : 'var(--line)'}
+                strokeWidth={isSelected ? 2 : 1}
+                filter={isSelected ? 'url(#topo-glow)' : 'none'}
+                style={{ transition: 'all 0.18s ease' }}
+              />
+
+              {/* Node Category Pill */}
+              <rect
+                x="10"
+                y="10"
+                width="64"
+                height="16"
+                rx="3"
+                fill={badgeStyle.background}
+                stroke={badgeStyle.borderColor}
+                strokeWidth="1"
+              />
+              <text
+                x="42"
+                y="21.5"
+                textAnchor="middle"
+                fontSize="8.5"
+                fontFamily="var(--font-mono)"
+                fontWeight="700"
+                fill={badgeStyle.color}
+                style={{ textTransform: 'uppercase' }}
+              >
+                {node.category}
+              </text>
+
+              {/* Node ID */}
+              <text
+                x={nodeWidth - 10}
+                y="21"
+                textAnchor="end"
+                fontSize="9"
+                fontFamily="var(--font-mono)"
+                fill="var(--muted)"
+              >
+                {node.id}
+              </text>
+
+              {/* Node Label */}
+              <text
+                x="10"
+                y="43"
+                fontSize="12.5"
+                fontWeight="700"
+                fontFamily="var(--font-heading)"
+                fill="var(--fg)"
+              >
+                {node.label.length > 19 ? node.label.slice(0, 18) + '…' : node.label}
+              </text>
+
+              {/* Node Sublabel */}
+              <text
+                x="10"
+                y="58"
+                fontSize="9.5"
+                fontFamily="var(--font-mono)"
+                fill="var(--cyan)"
+              >
+                {node.sublabel.length > 24 ? node.sublabel.slice(0, 23) + '…' : node.sublabel}
+              </text>
+
+              {/* Port pill */}
+              {node.portsProtocols && (
+                <text
+                  x="10"
+                  y="74"
+                  fontSize="8.5"
+                  fontFamily="var(--font-mono)"
+                  fill="var(--muted)"
+                >
+                  {node.portsProtocols.length > 25 ? node.portsProtocols.slice(0, 24) + '…' : node.portsProtocols}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    );
   };
 
   return (
@@ -74,7 +352,7 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 'var(--radius-lg)', background: 'var(--surface2)', border: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--muted)', maxWidth: '340px' }}>
             <Info size={16} className="text-cyan shrink-0" />
-            <span>Click any node to inspect operational protocols, ports, and resilience controls.</span>
+            <span>Click any node to inspect protocols, or click Full-Screen to zoom and pan.</span>
           </div>
         </div>
 
@@ -109,6 +387,32 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
           <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--muted)', lineHeight: 1.5, maxWidth: '820px' }}>
             {activeDiagram.description}
           </p>
+        </div>
+
+        {/* Interactive SVG Topology Blueprint Canvas */}
+        <div className="topology-svg-wrapper">
+          <div className="topology-svg-header">
+            <span className="topology-status-pill">
+              <span className="topology-pulse-dot" /> LIVE TOPOLOGY BLUEPRINT
+            </span>
+            <button
+              type="button"
+              className="diagram-fullscreen-trigger"
+              onClick={() => setIsModalOpen(true)}
+              aria-label="Open Full-Screen Zoomable Architecture Modal"
+            >
+              <Maximize2 size={13} />
+              <span>Full-Screen Blueprint</span>
+            </button>
+          </div>
+
+          <div
+            className="topology-svg-canvas"
+            onClick={() => setIsModalOpen(true)}
+            title="Click to view full-screen zoomable blueprint"
+          >
+            {renderTopologySvg(false)}
+          </div>
         </div>
 
         {/* Nodes Grid Canvas */}
@@ -274,6 +578,135 @@ export const ArchitectureDiagrams: React.FC<ArchitectureDiagramsProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Full-Screen Zoomable Architecture Modal */}
+      {isModalOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          className="diagram-modal-backdrop animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full-Screen Architecture Topology Viewer"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="diagram-modal-window"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="diagram-modal-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Cpu size={18} className="text-cyan" />
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: 'var(--text)' }}>
+                    {activeDiagram.title}
+                  </h3>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--muted)' }}>
+                    Enterprise Topology Viewer · Drag to Pan · Click Nodes to Inspect
+                  </p>
+                </div>
+              </div>
+
+              {/* Zoom & Action Controls */}
+              <div className="diagram-modal-controls">
+                <button
+                  type="button"
+                  className="diagram-ctrl-btn"
+                  onClick={handleZoomOut}
+                  title="Zoom Out (-)"
+                  aria-label="Zoom Out"
+                >
+                  <ZoomOut size={15} />
+                </button>
+
+                <span className="diagram-zoom-badge">
+                  {Math.round(zoomLevel * 100)}%
+                </span>
+
+                <button
+                  type="button"
+                  className="diagram-ctrl-btn"
+                  onClick={handleZoomIn}
+                  title="Zoom In (+)"
+                  aria-label="Zoom In"
+                >
+                  <ZoomIn size={15} />
+                </button>
+
+                <button
+                  type="button"
+                  className="diagram-ctrl-btn"
+                  onClick={handleResetZoom}
+                  title="Reset Zoom & Pan (1:1)"
+                  aria-label="Reset Zoom and Pan"
+                >
+                  <RotateCcw size={14} />
+                </button>
+
+                <button
+                  type="button"
+                  className="diagram-modal-close-btn"
+                  onClick={() => setIsModalOpen(false)}
+                  aria-label="Close Full-Screen View (ESC)"
+                  title="Close (ESC)"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Interactive Canvas Body */}
+            <div
+              className={`diagram-modal-canvas-area ${isDragging ? 'dragging' : ''}`}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+            >
+              <div
+                className="diagram-modal-transform-container"
+                style={{
+                  transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoomLevel})`,
+                  transformOrigin: 'center center',
+                  transition: isDragging ? 'none' : 'transform 0.15s ease-out',
+                }}
+              >
+                {renderTopologySvg(true)}
+              </div>
+            </div>
+
+            {/* Modal Bottom Inspector Drawer */}
+            <div className="diagram-modal-footer-inspector">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span
+                  style={{
+                    ...getCategoryBadgeStyle(activeNode.category),
+                    fontSize: '0.625rem',
+                    fontFamily: 'var(--font-mono)',
+                    padding: '2px 8px',
+                    borderRadius: 'var(--radius-full)',
+                    borderWidth: 1,
+                    borderStyle: 'solid',
+                    textTransform: 'uppercase',
+                    fontWeight: 700,
+                  }}
+                >
+                  {activeNode.category}
+                </span>
+                <strong style={{ fontSize: '0.9375rem', color: 'var(--text)' }}>
+                  {activeNode.label}
+                </strong>
+                <span style={{ fontSize: '0.8125rem', fontFamily: 'var(--font-mono)', color: 'var(--cyan)' }}>
+                  ({activeNode.sublabel})
+                </span>
+              </div>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.8125rem', color: 'var(--muted)', lineHeight: 1.4 }}>
+                {activeNode.description} {activeNode.portsProtocols && <span>· <strong>Ports:</strong> {activeNode.portsProtocols}</span>}
+              </p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 };

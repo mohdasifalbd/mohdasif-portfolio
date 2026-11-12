@@ -118,22 +118,37 @@ html.light-mode .light-only {
 }
 
 .nav-link {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--muted);
-  padding: 6px 3px;
+  color: #94a3b8;
+  padding: 6px 4px;
   position: relative;
-  transition: color 0.2s;
+  transition: color 0.18s ease;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  color: var(--text);
+  color: var(--text-bright);
+}
+
+.light-mode .nav-link,
+.app-root.light .nav-link {
+  color: #475569;
+}
+
+.light-mode .nav-link:hover,
+.app-root.light .nav-link:hover {
+  color: #0f172a;
 }
 
 .nav-link.active {
   color: var(--cyan);
   font-weight: 600;
+}
+
+.light-mode .nav-link.active,
+.app-root.light .nav-link.active {
+  color: #0284c7;
 }
 
 .nav-link.active::after {
@@ -145,6 +160,11 @@ html.light-mode .light-only {
   height: 2px;
   background: var(--cyan);
   border-radius: 2px;
+}
+
+.light-mode .nav-link.active::after,
+.app-root.light .nav-link.active::after {
+  background: #0284c7;
 }
 
 .header-actions {

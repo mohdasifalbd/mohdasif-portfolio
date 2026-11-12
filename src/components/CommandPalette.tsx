@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Search,
@@ -366,16 +367,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   // Scroll active item into view
   useEffect(() => {
     if (listRef.current) {
-      const activeEl = listRef.current.querySelector('[data-active="true"]');
-      if (activeEl && typeof activeEl.scrollIntoView === 'function') {
-        activeEl.scrollIntoView({ block: 'nearest' });
+      if (selectedIndex === 0) {
+        listRef.current.scrollTop = 0;
+      } else {
+        const activeEl = listRef.current.querySelector('[data-active="true"]');
+        if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+          activeEl.scrollIntoView({ block: 'nearest' });
+        }
       }
     }
   }, [selectedIndex]);
 
   if (!isOpen) return null;
 
-  return (
+  const modalElement = (
     <div
       className="cmd-palette-backdrop animate-fade-in"
       onClick={onClose}
@@ -505,4 +510,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalElement, document.body) : modalElement;
 };

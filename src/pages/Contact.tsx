@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowUpRight, Check, CheckCircle2, Clock, Copy, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { ArrowUpRight, Check, CheckCircle2, Clock, Copy, Globe, Linkedin, Lock, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/Container'
 import { SEO } from '../components/SEO'
@@ -10,6 +10,30 @@ import { usePublicContent } from '../hooks/usePublicContent'
 export default function Contact() {
   const content = usePublicContent()
   const [copiedEmail, setCopiedEmail] = useState(false)
+  const [currentTimeIST, setCurrentTimeIST] = useState<string>(() => {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date())
+  })
+
+  useEffect(() => {
+    const updateTime = () => {
+      setCurrentTimeIST(
+        new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date())
+      )
+    }
+
+    const timer = setInterval(updateTime, 1000)
+    return () => clearInterval(timer)
+  }, [])
   const email = content.contact?.email || content.profile?.emailPlaceholder || siteMeta.emailPlaceholder
   const linkedinDisplay =
     content.contact?.linkedinDisplay || content.profile?.linkedinDisplay || siteMeta.linkedinDisplay
@@ -85,12 +109,22 @@ export default function Contact() {
                   <span className="avail-pulse" />
                   <strong>Current Status: Available</strong>
                 </div>
-                <p>
-                  Actively considering senior IT support, system administration, and infrastructure engineering opportunities.
+
+                <div className="live-clock-badge">
+                  <Clock size={13} className="text-cyan animate-pulse" />
+                  <span>Current Time: <strong>{currentTimeIST} IST</strong></span>
+                </div>
+
+                <p className="avail-statement">
+                  Availability: Monitored daily for senior enterprise IT opportunities.
                 </p>
+
                 <div className="avail-meta">
                   <span className="meta-pill">
-                    <Clock size={12} /> Response within 24-48 hours
+                    <Globe size={12} /> Pune, India (UTC+5:30)
+                  </span>
+                  <span className="meta-pill">
+                    <Clock size={12} /> Typical Response: &lt; 24h
                   </span>
                 </div>
               </div>
