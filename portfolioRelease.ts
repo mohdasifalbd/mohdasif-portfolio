@@ -21,7 +21,7 @@ export function portfolioRelease(): Plugin {
 
 const textFiles: Record<string, string[]> = {
   "_redirects": [
-    "/resume    /portfolio-v5?view=resume    302\n",
+    "/resume    /Mohd-Asif-Resume.pdf    302\n",
     "/Mohd_Asif_Resume_Verified.pdf    /Mohd-Asif-Resume.pdf    302\n",
     "/    /portfolio-v5.html    200\n",
     "/*    /index.html    200\n"
