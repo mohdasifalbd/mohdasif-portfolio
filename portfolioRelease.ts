@@ -1,6 +1,7 @@
 // Generated static release. Source files below are UTF-8 text or binary assets.
 // Only the home route is rewritten. Existing Pages Functions and SPA fallback stay in place.
 import type { Plugin } from 'vite'
+declare function atob(data: string): string
 
 export function portfolioRelease(): Plugin {
   return {
