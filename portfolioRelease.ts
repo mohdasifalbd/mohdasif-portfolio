@@ -21,6 +21,8 @@ export function portfolioRelease(): Plugin {
 
 const textFiles: Record<string, string[]> = {
   "_redirects": [
+    "/resume    /portfolio-v5?view=resume    302\n",
+    "/Mohd_Asif_Resume_Verified.pdf    /Mohd-Asif-Resume.pdf    302\n",
     "/    /portfolio-v5.html    200\n",
     "/*    /index.html    200\n"
   ],
@@ -203,11 +205,11 @@ const textFiles: Record<string, string[]> = {
     "<link rel=stylesheet href=design.css>\n",
     "<link rel=stylesheet href=v3.css><link rel=stylesheet href=studio.css><link rel=stylesheet href=network.css><meta name=\"theme-color\" content=\"#070e19\"><meta property=\"og:title\" content=\"Mohd Asif | IT Infrastructure & L2 Support\"><meta property=\"og:d",
     "escription\" content=\"Three remote sites connected to one Main Plant. Explore my IT deployments, troubleshooting labs and resume.\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:image\" content=\"https://mohdasif.co.in/share.png\"><meta na",
-    "me=\"twitter:card\" content=\"summary_large_image\"><link rel=\"manifest\" href=\"app.webmanifest\"><link rel=\"icon\" href=\"ma192.png\"><link rel=\"apple-touch-icon\" href=\"ma192.png\"><link rel=\"stylesheet\" href=\"lab.css\"><header id=top><a href=#top class=logo a",
-    "ria-label=\"Mohd Asif home\"><svg viewBox=\"0 0 62 36\" width=\"53\" height=\"32\" aria-hidden=true><path d=\"M3 32L14 5 22 22 34 5 29 32M34 32L49 5 59 32M41 23H54\" fill=none stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg></a><nav id=li",
-    "nks><a href=#top>Home</a><a href=#projects>Projects</a><a href=#skills>Skills</a><a href=#experience>Experience</a><a href=#lab>Labs</a><a href=#console>Terminal</a></nav><div class=actions><button id=lang aria-label=\"Switch to Hindi\">हिं</button><bu",
-    "tton id=searchBtn aria-label=\"Quick search\" title=\"Search (Ctrl K)\">⌕</button><button id=theme aria-label=\"Change theme\">☼</button><a class=btn href=#contact>Get in touch</a><button id=menu aria-label=\"Navigation\" aria-expanded=false>☰</button></div>",
-    "</header>\n",
+    "me=\"twitter:card\" content=\"summary_large_image\"><link rel=\"manifest\" href=\"app.webmanifest\"><link rel=\"icon\" href=\"ma192.png\"><link rel=\"apple-touch-icon\" href=\"ma192.png\"><link rel=\"stylesheet\" href=\"lab.css\"><div id=top aria-hidden=true></div><head",
+    "er><a href=#top class=logo aria-label=\"Mohd Asif home\"><svg viewBox=\"0 0 62 36\" width=\"53\" height=\"32\" aria-hidden=true><path d=\"M3 32L14 5 22 22 34 5 29 32M34 32L49 5 59 32M41 23H54\" fill=none stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"",
+    "round\"/></svg></a><nav id=links><a href=#top>Home</a><a href=#projects>Projects</a><a href=#skills>Skills</a><a href=#experience>Experience</a><a href=#lab>Labs</a><a href=#console>Terminal</a></nav><div class=actions><button id=lang aria-label=\"Swit",
+    "ch to Hindi\">हिं</button><button id=searchBtn aria-label=\"Quick search\" title=\"Search (Ctrl K)\">⌕</button><button id=theme aria-label=\"Change theme\">☼</button><a class=btn href=#contact>Get in touch</a><button id=menu aria-label=\"Navigation\" aria-exp",
+    "anded=false>☰</button></div></header>\n",
     "<main><div class=hero><div class=intro><small><i></i>Open to infrastructure roles</small>\n",
     "<h1>Mohd Asif<b>.</b></h1><h3>IT Infrastructure &amp; L2 Support</h3>\n",
     "<p>I support 200+ users across Windows and Microsoft 365. I connected the Mumbai and Delhi sales offices and Pune warehouse to the Main Plant through firewall tunnels.</p>\n",
@@ -280,7 +282,9 @@ const textFiles: Record<string, string[]> = {
     ":none}nav.show a{padding:5px}}\n",
     "@media print{dialog[open] *{animation:none!important}dialog[open] p{font:11pt/1.35 M;margin:9pt 0;color:black}dialog[open] h3{font-size:14pt}dialog[open] h2{font-size:24pt}}\n",
     "@media(pointer:fine) and (prefers-reduced-motion:no-preference){.city button:hover{cursor:crosshair}.logo svg{transition:transform .3s}.logo:hover svg{transform:perspective(150px) rotateY(-30deg) rotateX(12deg)}}\n",
-    "html:lang(hi) :is(h1,h2,h3,small){letter-spacing:0;line-height:1.4}html:lang(hi) h1{font-size:clamp(36px,5.6vw,80px)}@media(max-width:440px){header .actions{gap:4px}header .btn{display:none}#lang{padding:3px}.city .plant{top:84%}}\n"
+    "html:lang(hi) :is(h1,h2,h3,small){letter-spacing:0;line-height:1.4}html:lang(hi) h1{font-size:clamp(36px,5.6vw,80px)}@media(max-width:440px){header .actions{gap:4px}header .btn{display:none}#lang{padding:3px}.city .plant{top:84%}}\n",
+    "#top{height:1px;margin-bottom:-1px;pointer-events:none}\n",
+    "@media(max-width:600px){html:lang(hi) .city .plant{white-space:nowrap}dialog .actions .btn{max-width:100%}#lab .tools button{font-size:13px}#lab h2{overflow-wrap:anywhere}}\n"
   ],
   "lab.js": [
     "const labs=[\n",
@@ -369,7 +373,9 @@ const textFiles: Record<string, string[]> = {
     " const terms=words(question)\n",
     " const score=corpus.map(([n,a])=>{const t=words(n+' '+a);return [Array.from(terms).filter(w=>t.has(w)).length/Math.sqrt(t.size||1),a]}).sort((a,b)=>b[0]-a[0])[0]\n",
     " return score[0] ? score[1] : 'Try skills, projects, Main Plant connectivity or a troubleshooting topic.'\n",
-    "}\n"
+    "}\n",
+    "if(new URLSearchParams(location.search).get('view')==='resume')actions.resume()\n",
+    "document.querySelectorAll('a[href=\"#top\"]').forEach(link=>link.addEventListener('click',()=>window.scrollTo({top:0,behavior:still?'instant':'smooth'})))\n"
   ],
   "land.js": [
     "const land=[[[[-59.57,-80.04],[-59.87,-80.55],[-60.16,-81],[-62.25,-80.86],[-64.49,-80.92],[-65.74,-80.59],[-65.74,-80.55],[-66.29,-80.26],[-64.04,-80.29],[-61.88,-80.39],[-61.14,-79.98],[-60.61,-79.63],[-59.57,-80.04]]],[[[-159.21,-79.5],[-161.13,-7",
@@ -1020,9 +1026,9 @@ const textFiles: Record<string, string[]> = {
     "@media(max-width:850px){.city{margin-top:20px}.city button{padding-block:9px}.mumbai{left:68%}}\n"
   ],
   "sw.js": [
-    "const version='ma-portfolio-v5-01'\n",
-    "const files=['./','./app.webmanifest','./ma192.png','./ma512.png','./profile-qr.png','./Mohd-Asif.vcf','./Mohd-Asif-Resume.pdf','./design.css','./studio.css','./v3.css','./lab.css','./network.css','./manrope.woff2','./space-grotesk.woff2','./land.js'",
-    ",'./globe.js','./profile.js','./city.js','./network.js','./v3.js','./lab.js','./language.js']\n",
+    "const version='ma-portfolio-v5-02'\n",
+    "const files=['./',...(location.hostname.endsWith('chatgpt.site')||location.hostname==='127.0.0.1'?[]:['./portfolio-v5']),'./app.webmanifest','./ma192.png','./ma512.png','./profile-qr.png','./Mohd-Asif.vcf','./Mohd-Asif-Resume.pdf','./design.css','./s",
+    "tudio.css','./v3.css','./lab.css','./network.css','./manrope.woff2','./space-grotesk.woff2','./land.js','./globe.js','./profile.js','./city.js','./network.js','./v3.js','./lab.js','./language.js']\n",
     "const allowed=new Set(files.map(f=>new URL(f,self.location).href))\n",
     "self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files))))\n",
     "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ma-portfolio-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))\n",
