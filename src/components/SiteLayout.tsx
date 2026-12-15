@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Sun, Moon, ArrowUpRight, ArrowUp, ShieldCheck, Mail, Linkedin, Search } from 'lucide-react'
+import { Server, BookOpen, Menu, X, Sun, Moon, ArrowUpRight, ArrowUp, ShieldCheck, Mail, Linkedin, Search } from 'lucide-react'
 import { siteMeta } from '../data/site'
 import { CommandPalette } from './CommandPalette'
 
@@ -35,7 +35,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = localStorage.getItem('asif_portfolio_theme')
+    const saved = localStorage.getItem('portfolioTheme') || localStorage.getItem('asif_portfolio_theme')
     if (saved === 'dark' || saved === 'light') return saved
     return 'dark'
   })
@@ -105,9 +105,50 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   }, [theme])
 
   const toggleTheme = () => {
+    localStorage.setItem('portfolioTheme',theme==='dark'?'light':'dark')
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
+  const pages = [
+    ['/contact','Contact','Get in touch','For IT roles, infrastructure projects or technical enquiries, send a message or choose a direct channel.',Mail,'contact'],
+    ['/privacy','Privacy','Privacy policy','What this site collects, how your data is used and how to reach me about your information.',ShieldCheck,'privacy'],
+    ['/projects','Runbooks','Technical runbooks','Follow simulated incidents from the first symptom to root cause, recovery and verification.',Server,'projects'],
+    ['/blog','Technical notes','Technical notes','Practical guides to Windows, Microsoft 365 and network troubleshooting.',BookOpen,'blog']
+  ] as const
+  const route=location.pathname.replace(/\/+$/,'')
+  const current=pages.find(([path])=>route===path || (path==='/blog' && route.startsWith('/blog/')))
+  const [quiet,setQuiet]=useState(()=>localStorage.getItem('maReadingMotion')==='off'||(!localStorage.getItem('maReadingMotion')&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+  if(current){
+    const [,label,title,subtitle,Icon]=current
+    const links=pages.filter(([, , , , ,key])=>key==='privacy'||rawNavItems.find(n=>n.key===key)?.isEnabled!==false).map(([path,name])=><NavLink key={path} to={path}>{name}</NavLink>)
+    return <div className={'app-root folio '+theme+(quiet?' calm':'')}>
+      <style>{folioStyles}</style>
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
+      <header className="fbar">
+        <a href="/" aria-label="Mohd Asif home"><svg viewBox="0 0 62 36" width="49" height="30" aria-hidden="true"><path d="M3 32L14 5 22 22 34 5 29 32M34 32L49 5 59 32M41 23H54" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round"/></svg></a>
+        <nav aria-label="Portfolio"><a href="/">Home</a>{links}</nav>
+        <div className="ftools"><button aria-label="Search portfolio" onClick={()=>setIsCommandPaletteOpen(true)}><Search size={18}/></button><button aria-label="Switch theme" onClick={toggleTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button></div>
+      </header>
+      <main id="main-content" tabIndex={-1}>
+        <div className="fintro"><div><div className="ftrail"><a href="/">Mohd Asif</a> / {label}</div><h1>{title}<span>.</span></h1><p>{subtitle}</p></div>
+        <svg className="fart" viewBox="0 0 360 210" aria-hidden="true" fill="none" stroke="currentColor">
+          <defs><pattern id="dotsMA" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="currentColor" stroke="none" opacity=".35"/></pattern>
+          <linearGradient id="glassMA" x2="1" y2="1"><stop stopColor="currentColor" stopOpacity=".3"/><stop offset="1" stopColor="currentColor" stopOpacity=".04"/></linearGradient></defs>
+          <rect width="360" height="210" stroke="none" fill="url(#dotsMA)"/>
+          <g opacity=".6"><path d="M8 57h58l55 31m126 30 48 28h56M35 161h34l42-24m138-54 40-23h39"/>{[[8,57],[351,146],[35,161],[328,60]].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="var(--paper)"/>)}</g>
+          {[2,1,0].map(i=><g key={i} transform={'translate(0 '+i*22+')'} opacity={1-i*.22}>
+           <path d="M85 83 180 32 275 83V92L180 144 85 92Z" fill="var(--paper)"/>
+           <path d="M85 83 180 32 275 83 180 135Z" fill="url(#glassMA)"/>
+           <path d="M180 135v9m62-33 18-10" strokeWidth="2"/>
+          </g>)}<Icon x={155} y={58} width={50} height={50} strokeWidth={1.4}/>
+        </svg></div>
+        {children}
+      </main>
+      <footer className="ffoot"><a href="/">← Back to portfolio</a>{links}<button aria-pressed={quiet} onClick={()=>{localStorage.setItem('maReadingMotion',quiet?'on':'off');setQuiet(!quiet)}}>{quiet?'Enable motion':'Reduce motion'}</button><span>© Mohd Asif</span></footer>
+      <CommandPalette isOpen={isCommandPaletteOpen} onClose={()=>setIsCommandPaletteOpen(false)} theme={theme} toggleTheme={toggleTheme} activeNavKeys={new Set(activeNavItems.map(n=>n.key))}/>
+      {showBackToTop&&<button className="fup" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:quiet?'instant':'smooth'})}><ArrowUp size={19}/></button>}
+    </div>
+  }
   return (
     <div className={`app-root ${theme === 'light' ? 'light' : 'dark'}`}>
       {/* Scroll Reading Progress Bar */}
@@ -383,3 +424,62 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
     </div>
   )
 }
+const folioStyles = `
+.folio.app-root{--paper:#060c16;--ink:#f1f6ff;--muted:#acbfd4;--cyan:#52e3ff;--line:#21354a;--surface2:#101e30;--surface:#0c1726;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+.folio.app-root.light{--paper:#f3f8ff;--ink:#0b2038;--muted:#415773;--cyan:#006984;--line:#cad6e4;--surface:#fff;--surface2:#eaf2fc}
+.folio :is(.fbar,.ffoot,.fintro,.content-section>div:first-child,.article-header-band>div:first-child,.article-body-section>div:first-child){width:min(88%,1200px);padding-inline:0;margin-inline:auto;max-width:1200px;box-sizing:border-box}
+.folio #main-content{padding:0;margin:0;max-width:none;width:100%;background:transparent}
+.folio :is(.fbar,.ftools,.fbar nav,.ffoot){display:flex;align-items:center;gap:clamp(16px,3vw,42px);font:600 14px Arial}
+.folio .fbar{justify-content:space-between;min-height:84px;border-bottom:1px solid var(--line)}
+.folio :is(.fbar,.ffoot) a{color:var(--muted);white-space:nowrap;text-decoration:none}
+.folio .fbar>a{color:var(--ink);display:flex}
+.folio :is(.fbar,.ffoot) a:is(.active,:hover),.folio .ffoot button,.folio .ftrail a,.folio .fintro span{color:var(--cyan)}
+.folio .ftools{gap:9px}
+.folio .ftools button,.folio .fup{cursor:pointer;display:grid;place-items:center;color:var(--ink);width:42px;height:42px;border:1px solid var(--line);background:var(--surface);border-radius:12px}
+.folio .ftools button:hover,.folio .fup:hover{border-color:var(--cyan)}
+.folio .fup{position:fixed;bottom:24px;right:20px;z-index:30}
+.folio .ffoot{flex-wrap:wrap;justify-content:space-between;padding:30px 0 50px;border-top:1px solid var(--line)}
+.folio .ffoot button{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.folio .fintro{display:none}
+.folio main:has(.page-header-wrap) .fintro{display:flex;align-items:center;justify-content:space-between;gap:26px;padding-block:clamp(38px,4vw,64px);border-bottom:1px solid var(--line)}
+.folio .ftrail{font:600 12px monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.folio .fintro h1,.folio .article-main-title{color:var(--ink);font:bold clamp(40px,5.3vw,76px)/1.06 Arial;letter-spacing:-.055em;margin:18px 0;background:none;-webkit-text-fill-color:currentColor}
+.folio .fintro p,.folio .article-summary-lead{color:var(--muted);font:normal clamp(16px,1.5vw,19px)/1.65 Arial;max-width:610px;margin:0}
+.folio .fart{width:32%;max-width:360px;color:var(--cyan);flex:none}
+.folio .page-header-wrap:not(:has(.privacy-meta-strip)),.folio .page-header-wrap :is(.page-title,.page-lead,.eyebrow,.back-link){display:none}
+.folio .page-header-wrap:has(.privacy-meta-strip){background:none;padding:16px 0 0;border:0}
+.folio .content-section{padding:36px 0 66px;background:none}
+.folio :is(.contact-card-box,.availability-card,.channels-card,.privacy-guarantee-card,.blog-card,.case-study-select-card,.rca-step-card,.privacy-section,.next-card,.article-author-card,.takeaways-box){background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:none;padding:clamp(20px,2.2vw,32px);min-width:0}
+.folio :is(.contact-layout-grid,.blog-posts-grid,.case-studies-selector-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.folio .contact-layout-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.folio :is(.blog-card:hover,.case-study-select-card:hover,.case-study-select-card.active,.case-study-select-card[aria-pressed=true],.field-input:focus){border-color:var(--cyan);background:var(--surface2)}
+.folio :is(.blog-title,.form-heading,.privacy-section-header h2,.case-study-select-card h3){color:var(--ink);font:700 clamp(21px,2vw,27px)/1.23 Arial;letter-spacing:-.032em}
+.folio :is(.field-input,.field-textarea){font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.folio .privacy-doc-card{padding:0;background:none;border:none;box-shadow:none;max-width:860px;margin:auto}
+.folio .privacy-section{margin:0 0 18px;line-height:1.8}
+.folio .privacy-section p,.folio .article-prose p,.folio .blog-summary{font-size:16px;line-height:1.75;color:var(--muted)}
+.folio .article-header-band{padding:52px 0;background:linear-gradient(120deg,var(--paper),var(--surface));border-bottom:1px solid var(--line)}
+.folio .article-main-title{max-width:950px;font-size:clamp(34px,4vw,58px)}
+.folio .article-body-section>div:first-child{max-width:820px}
+.folio main :is(article,section,div,form){min-width:0;overflow-wrap:anywhere}
+.folio main pre{max-width:100%;overflow:auto;overflow-wrap:normal}
+.folio :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.folio.calm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:850px){
+.folio :is(.contact-layout-grid,.blog-posts-grid,.case-studies-selector-grid){grid-template-columns:minmax(0,1fr)}
+.folio .fbar{flex-wrap:wrap;gap:10px;padding:14px 0}
+.folio .fbar nav{order:3;flex:0 0 100%;justify-content:space-between;gap:5px;font-size:clamp(11px,3vw,14px);flex-wrap:wrap}
+.folio .fbar nav a{padding:10px 0}
+.folio .fintro h1{font-size:clamp(36px,7vw,52px)}
+.folio .ffoot{display:grid;grid-template-columns:1fr 1fr;gap:24px;justify-items:start}
+.folio .content-section{padding:22px 0 40px}
+}
+@media(max-width:620px){
+.folio .fart{position:absolute;top:11px;right:0;width:86px}
+.folio main:has(.page-header-wrap) .fintro{position:relative;padding-block:30px}
+.folio .ftrail{font-size:10px;letter-spacing:.06em}
+.folio .fintro h1{margin-top:24px}
+.folio :is(.form-grid,.rca-pipeline-grid,.next-grid,.rca-lessons-grid){grid-template-columns:minmax(0,1fr)!important}
+.folio :is(.blog-card-meta,.filter-pill-group,.privacy-meta-strip,.form-actions,.article-meta-row){flex-wrap:wrap;gap:10px}
+.folio .article-header-band{padding:28px 0}
+}`
