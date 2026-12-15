@@ -92,8 +92,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             {
               status: 200,
               headers: {
-                'Content-Type': 'application/json',
-                'Cache-Control': 'public, max-age=60, s-maxage=300',
+                'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff',
+                'Cache-Control': 'no-store',
                 'Access-Control-Allow-Origin': '*',
               },
             }
@@ -163,8 +163,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       {
         status: 200,
         headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=60, s-maxage=300',
+          'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'no-store',
           'Access-Control-Allow-Origin': '*',
         },
       }
@@ -177,7 +177,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       }),
       {
         status: 500,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
       }
     )
   }
